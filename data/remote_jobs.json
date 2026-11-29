@@ -1,0 +1,781 @@
+[
+  {
+    "id": "match_jpv_01",
+    "title": "Senior Data Analyst & BI Specialist (Power BI / DAX / SQL)",
+    "company": "DataBridge Analytics Global",
+    "company_logo": "",
+    "url": "https://remotive.com/remote-jobs/data",
+    "location": "100% Remoto (LATAM & Worldwide)",
+    "salary": "$4,800 - $7,200 USD / mes",
+    "tags": [
+      "Power BI",
+      "DAX",
+      "SQL Server",
+      "Kimball Star Schema",
+      "Español"
+    ],
+    "description": "Modelado dimensional en estrella, diseño de dashboards ejecutivos en Power BI con medidas DAX de alto rendimiento, optimización de queries analíticas sobre SQL Server y flujos ETL en Power Query. Idioma: Español como idioma primario e inglés técnico escrito.",
+    "published_at": "2026-11-29",
+    "source": "Remotive LATAM",
+    "categories": [
+      "ANALISTA_DATOS"
+    ],
+    "score": 98,
+    "tier": "TIER_S",
+    "badge_label": "🔥 MATCH 98% (SEGURO - ESPAÑOL)",
+    "badge_color": "#FF2A55",
+    "matched_skills": [
+      "POWER BI",
+      "DAX",
+      "SQL SERVER",
+      "KIMBALL",
+      "ETL",
+      "ESPAÑOL",
+      "FABRIC"
+    ]
+  },
+  {
+    "id": "match_jpv_02",
+    "title": "Lead Commercial Analyst & Revenue Operations (FMCG / Retail)",
+    "company": "OmniCommerce Partners LATAM",
+    "company_logo": "",
+    "url": "https://remotive.com/remote-jobs/data",
+    "location": "100% Remoto (República Dominicana & LATAM)",
+    "salary": "$5,000 - $7,500 USD / mes",
+    "tags": [
+      "Commercial Analytics",
+      "Sales Ops",
+      "Pricing",
+      "Facturación",
+      "KPIs"
+    ],
+    "description": "Análisis de márgenes comerciales, pricing, pronóstico de ventas (Forecasting), métricas de recaudación, liquidación de rutas y dashboards Bento Grid para alta gerencia. Idioma: 100% Español.",
+    "published_at": "2026-11-29",
+    "source": "LATAM Retail Network",
+    "categories": [
+      "ANALISTA_COMERCIAL",
+      "ANALISTA_DATOS"
+    ],
+    "score": 96,
+    "tier": "TIER_S",
+    "badge_label": "🔥 MATCH 96% (SEGURO - ESPAÑOL)",
+    "badge_color": "#FF2A55",
+    "matched_skills": [
+      "COMMERCIAL",
+      "VENTAS",
+      "FACTURACIÓN",
+      "POWER BI",
+      "SQL SERVER",
+      "KPIS",
+      "ERP"
+    ]
+  },
+  {
+    "id": "match_jpv_03",
+    "title": "Data Analyst – Power BI & Data Warehouse (LATAM Remote)",
+    "company": "DaCodes / dti digital",
+    "company_logo": "",
+    "url": "https://remotive.com/remote-jobs/data",
+    "location": "100% Remoto (LATAM / Argentina / México / Colombia / Caribe)",
+    "salary": "$4,000 - $5,800 USD / mes",
+    "tags": [
+      "Power BI",
+      "T-SQL",
+      "Power Query M",
+      "Data Warehouse",
+      "Git"
+    ],
+    "description": "Construcción de soluciones de Business Intelligence End-to-End, flujos ETL en Power Query (M), queries T-SQL complejas y tableros interactivos para toma de decisiones. Idioma: Español nativo/fluido.",
+    "published_at": "2026-11-29",
+    "source": "DaCodes LATAM",
+    "categories": [
+      "ANALISTA_DATOS"
+    ],
+    "score": 95,
+    "tier": "TIER_S",
+    "badge_label": "🔥 MATCH 95% (SEGURO - ESPAÑOL)",
+    "badge_color": "#FF2A55",
+    "matched_skills": [
+      "POWER BI",
+      "T-SQL",
+      "POWER QUERY",
+      "STAR SCHEMA",
+      "PYTHON",
+      "GIT"
+    ]
+  },
+  {
+    "id": "match_jpv_04",
+    "title": "BI Consultant & Fabric Analytics Architect",
+    "company": "We Are TIMS (Microsoft Cloud Partner)",
+    "company_logo": "",
+    "url": "https://weworkremotely.com/",
+    "location": "100% Remoto (LATAM Region)",
+    "salary": "$5,200 - $7,800 USD / mes",
+    "tags": [
+      "Microsoft Fabric",
+      "Power BI",
+      "DAX",
+      "SQL Server",
+      "ETL"
+    ],
+    "description": "Diseño de arquitecturas analíticas con Microsoft Fabric, Power BI Service, modelado semántico TMDL y dataflows. Comunicación en español y coordinación técnica escrita.",
+    "published_at": "2026-11-29",
+    "source": "WeWorkRemotely",
+    "categories": [
+      "ANALISTA_DATOS",
+      "INGENIERO_DATOS"
+    ],
+    "score": 94,
+    "tier": "TIER_S",
+    "badge_label": "🔥 MATCH 94% (SEGURO - ESPAÑOL)",
+    "badge_color": "#FF2A55",
+    "matched_skills": [
+      "MICROSOFT FABRIC",
+      "POWER BI",
+      "DAX",
+      "SQL SERVER",
+      "DATA GATEWAYS",
+      "AZURE"
+    ]
+  },
+  {
+    "id": "match_jpv_05",
+    "title": "Senior Data Engineer & Cloud ETL Pipelines",
+    "company": "Nexus Data Cloud Inc.",
+    "company_logo": "",
+    "url": "https://remotive.com/remote-jobs/data",
+    "location": "100% Remoto (Worldwide / Anywhere)",
+    "salary": "$6,000 - $9,000 USD / mes",
+    "tags": [
+      "Python",
+      "ETL",
+      "SQL Server",
+      "BigQuery",
+      "Pipelines"
+    ],
+    "description": "Diseño y automatización de pipelines ETL/ELT con Python, SQL Server y BigQuery. Curación de datos, control de calidad y Lakehouse moderno. Idioma: Inglés técnico escrito (Slack/GitHub).",
+    "published_at": "2026-11-29",
+    "source": "Nexus Global",
+    "categories": [
+      "INGENIERO_DATOS"
+    ],
+    "score": 92,
+    "tier": "TIER_S",
+    "badge_label": "⚡ MATCH 92% (INGLÉS TÉCNICO)",
+    "badge_color": "#00F0FF",
+    "matched_skills": [
+      "PYTHON",
+      "SQL SERVER",
+      "POSTGRESQL",
+      "ETL",
+      "PYSPARK",
+      "BIGQUERY"
+    ]
+  },
+  {
+    "id": "match_jpv_06",
+    "title": "Commercial Finance & Inventory Operations Analyst (FMCG)",
+    "company": "LatAm FMCG Solutions Group",
+    "company_logo": "",
+    "url": "https://remotive.com/remote-jobs/data",
+    "location": "100% Remoto (América Latina)",
+    "salary": "$4,500 - $6,500 USD / mes",
+    "tags": [
+      "Inventarios",
+      "Facturación",
+      "FMCG",
+      "Power BI",
+      "SQL"
+    ],
+    "description": "Supervisión analítica de cuadres de inventarios, despachos, rotación de productos, liquidación de rutas y auditoría de facturación comercial. 100% en Español.",
+    "published_at": "2026-11-29",
+    "source": "LATAM FMCG Portal",
+    "categories": [
+      "ANALISTA_COMERCIAL",
+      "ANALISTA_DATOS"
+    ],
+    "score": 91,
+    "tier": "TIER_S",
+    "badge_label": "🔥 MATCH 91% (SEGURO - ESPAÑOL)",
+    "badge_color": "#FF2A55",
+    "matched_skills": [
+      "INVENTARIOS",
+      "FACTURACIÓN",
+      "SAP / MACOLA",
+      "POWER BI",
+      "EXCEL",
+      "SQL"
+    ]
+  },
+  {
+    "id": "match_jpv_07",
+    "title": "Full Stack & Mobile Software Developer (Flutter / .NET / Python)",
+    "company": "Kuroshio Tech Labs",
+    "company_logo": "",
+    "url": "https://remotive.com",
+    "location": "100% Remoto (Worldwide)",
+    "salary": "$5,500 - $8,200 USD / mes",
+    "tags": [
+      "Flutter",
+      "Dart",
+      ".NET 9",
+      "Python",
+      "Clean Architecture"
+    ],
+    "description": "Desarrollo de apps multiplataforma con Flutter 3.x a 120 FPS, APIs en .NET 9 con Dapper/EF, microservicios en Python y arquitectura desacoplada.",
+    "published_at": "2026-11-29",
+    "source": "Portal Tech Global",
+    "categories": [
+      "DESARROLLADOR"
+    ],
+    "score": 90,
+    "tier": "TIER_S",
+    "badge_label": "⚡ MATCH 90% (ESPAÑOL / TÉCNICO)",
+    "badge_color": "#00F0FF",
+    "matched_skills": [
+      "FLUTTER",
+      "DART",
+      ".NET",
+      "C#",
+      "PYTHON",
+      "SQL SERVER"
+    ]
+  },
+  {
+    "id": "match_jpv_08",
+    "title": "Data Analyst & BI Specialist (Python & SQL)",
+    "company": "Looqbox Global Analytics",
+    "company_logo": "",
+    "url": "https://remotive.com/remote-jobs/data",
+    "location": "100% Remoto (Contractor, Worldwide)",
+    "salary": "$4,200 - $6,200 USD / mes",
+    "tags": [
+      "Python",
+      "SQL",
+      "Pandas",
+      "EDA",
+      "Business Intelligence"
+    ],
+    "description": "Análisis exploratorio de datos (EDA), automatización de scripts en Python con Pandas, validación de métricas de negocio y reportes en dashboards. Idioma: Español e inglés técnico.",
+    "published_at": "2026-11-29",
+    "source": "Remotive Worldwide",
+    "categories": [
+      "ANALISTA_DATOS"
+    ],
+    "score": 88,
+    "tier": "TIER_A",
+    "badge_label": "⚡ MATCH 88% (ESPAÑOL / INGLÉS TÉCNICO)",
+    "badge_color": "#00F0FF",
+    "matched_skills": [
+      "PYTHON",
+      "SQL",
+      "PANDAS",
+      "EDA",
+      "DASHBOARDS"
+    ]
+  },
+  {
+    "id": "remotive_1680495",
+    "title": "Remote Office Assistant",
+    "company": "Coalition Technologies ",
+    "company_logo": "https://remotive.com/job/1680495/logo",
+    "url": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495",
+    "location": "Worldwide",
+    "salary": "$35,3k- $52k",
+    "tags": [
+      "CSS",
+      "excel",
+      "frontend",
+      "git"
+    ],
+    "description": "Coalition Technologies is seeking a reliable, detail-oriented, and highly organized Remote Office Assistant to support administrative, bookkeeping, billing, reporting, data entry, and internal operations tasks. This role is ideal for someone with strong communication skills, discretion, attention to detail, and a willingness to learn and grow withi...",
+    "published_at": "2026-11-11",
+    "source": "Remotive",
+    "categories": [
+      "DESARROLLADOR"
+    ],
+    "score": 99,
+    "tier": "TIER_S",
+    "badge_label": "🔥 MATCH ÉPICO (TIER S)",
+    "badge_color": "#FF2A55",
+    "matched_skills": [
+      "EXCEL",
+      "AI",
+      "SQL"
+    ]
+  },
+  {
+    "id": "remotive_2091137",
+    "title": "Senior Data Engineer",
+    "company": "Lemon.io",
+    "company_logo": "https://remotive.com/job/2091137/logo",
+    "url": "https://remotive.com/remote-jobs/data/senior-data-engineer-2091137",
+    "location": "LATAM, Europe, USA, Canada, APAC",
+    "salary": "USD Competitivo",
+    "tags": [
+      ".Net",
+      "android",
+      "apache",
+      "AWS"
+    ],
+    "description": "Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015, and more than 1,500 companies have hired engineers through us. New roles for Senior React Full-stack Engineers come in all the time, and several are open right now. Two ways to...",
+    "published_at": "2026-11-11",
+    "source": "Remotive",
+    "categories": [
+      "DESARROLLADOR",
+      "INGENIERO_DATOS"
+    ],
+    "score": 99,
+    "tier": "TIER_S",
+    "badge_label": "🔥 MATCH ÉPICO (TIER S)",
+    "badge_color": "#FF2A55",
+    "matched_skills": [
+      "AI",
+      "FLUTTER",
+      ".NET",
+      "SQL",
+      "C#"
+    ]
+  },
+  {
+    "id": "remotive_2091136",
+    "title": "Senior React Full-stack Developer",
+    "company": "Lemon.io",
+    "company_logo": "https://remotive.com/job/2091136/logo",
+    "url": "https://remotive.com/remote-jobs/software-development/senior-react-full-stack-developer-2091136",
+    "location": "LATAM, Europe, USA, Canada, APAC",
+    "salary": "USD Competitivo",
+    "tags": [
+      ".Net",
+      "android",
+      "AWS",
+      "azure"
+    ],
+    "description": "Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015, and more than 1,500 companies have hired engineers through us. New roles for Senior React Full-stack Engineers come in all the time, and several are open right now. Two ways to...",
+    "published_at": "2026-11-10",
+    "source": "Remotive",
+    "categories": [
+      "DESARROLLADOR",
+      "INGENIERO_DATOS"
+    ],
+    "score": 99,
+    "tier": "TIER_S",
+    "badge_label": "🔥 MATCH ÉPICO (TIER S)",
+    "badge_color": "#FF2A55",
+    "matched_skills": [
+      "AI",
+      "FLUTTER",
+      ".NET",
+      "C#",
+      "PYTHON"
+    ]
+  },
+  {
+    "id": "remotive_1749306",
+    "title": "Freelance Copywriter",
+    "company": "Coalition Technologies ",
+    "company_logo": "https://remotive.com/job/1749306/logo",
+    "url": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306",
+    "location": "Worldwide",
+    "salary": "$20k -$35k",
+    "tags": [
+      "accounting",
+      "excel",
+      "research",
+      "data analysis"
+    ],
+    "description": "CT Marketing Agency is seeking skilled Freelance Copywriters to write high-quality, SEO-driven content for eCommerce and lead generation websites. This is a freelance, project-based writing role. The ideal candidate has excellent English writing skills, strong research ability, and experience writing content that follows detailed, client-specific g...",
+    "published_at": "2026-11-02",
+    "source": "Remotive",
+    "categories": [
+      "DESARROLLADOR"
+    ],
+    "score": 98,
+    "tier": "TIER_S",
+    "badge_label": "🔥 MATCH ÉPICO (TIER S)",
+    "badge_color": "#FF2A55",
+    "matched_skills": [
+      "EXCEL",
+      "AI"
+    ]
+  },
+  {
+    "id": "remotive_2086540",
+    "title": "Inside Sales Contractor",
+    "company": "Credit Wellness, LLC",
+    "company_logo": "https://remotive.com/job/2086540/logo",
+    "url": "https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540",
+    "location": "Worldwide",
+    "salary": "OTE $25k - $35k",
+    "tags": [
+      "CRM",
+      "google sheets",
+      "financial services",
+      "Inside Sales"
+    ],
+    "description": "About Us We are a financial services start up focusing on helping to improve consumer credit profiles. We are currently seeking KPI driven sales representatives looking to earn up to 45K in their first year while working remotely. We offer comprehensive training and continuous sales coaching to help you meet your financial goals. During our trainin...",
+    "published_at": "2026-11-08",
+    "source": "Remotive",
+    "categories": [
+      "ANALISTA_COMERCIAL"
+    ],
+    "score": 89,
+    "tier": "TIER_S",
+    "badge_label": "🔥 MATCH ÉPICO (TIER S)",
+    "badge_color": "#FF2A55",
+    "matched_skills": [
+      "AI"
+    ]
+  },
+  {
+    "id": "remotive_2091165",
+    "title": "Full-Stack Developer",
+    "company": "Fluence International, Inc.",
+    "company_logo": "https://remotive.com/job/2091165/logo",
+    "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+    "location": "Worldwide",
+    "salary": "$3.5k–$5k/month",
+    "tags": [
+      "admin",
+      "api",
+      "AWS",
+      "backend"
+    ],
+    "description": "We’re looking for a pragmatic, security-minded Full-Stack Developer to help build and scale Fluence’s B2B products used by clinicians, researchers, and organizations in psychedelic-assisted therapy and mental health. You’ll work closely with and report to our Senior AI &amp; Design Lead to turn product requirements into robust, secure, and well-doc...",
+    "published_at": "2026-10-29",
+    "source": "Remotive",
+    "categories": [
+      "DESARROLLADOR"
+    ],
+    "score": 89,
+    "tier": "TIER_S",
+    "badge_label": "🔥 MATCH ÉPICO (TIER S)",
+    "badge_color": "#FF2A55",
+    "matched_skills": [
+      "AI"
+    ]
+  },
+  {
+    "id": "arbeit_0319657a",
+    "title": "Software Engineer, Clinical AI Devices",
+    "company": "DeepHealth",
+    "company_logo": "",
+    "url": "https://www.arbeitnow.fr/jobs/companies/deephealth/remote-software-engineer-clinical-ai-devices-paris-414322",
+    "location": "100% Remoto (Global)",
+    "salary": "Salario Internacional USD/EUR",
+    "tags": [
+      "R&D",
+      "Remote"
+    ],
+    "description": "Job Summary In the Clinical AI Devices team, the Software Engineer is primarily responsible for building and maintaining software in the Clinical AI domain, from wrapping deep learning models into containerized medical devices, to integration with other systems. This work spans all of the company's medical devices, across the main radiology modalit...",
+    "published_at": "2026-11-29",
+    "source": "Arbeitnow",
+    "categories": [
+      "DESARROLLADOR"
+    ],
+    "score": 82,
+    "tier": "TIER_A",
+    "badge_label": "⚡ ALTA AFINIDAD (TIER A)",
+    "badge_color": "#00F0FF",
+    "matched_skills": [
+      "AI"
+    ]
+  },
+  {
+    "id": "remotive_2091179",
+    "title": "WordPress Theme & Plugin Developer",
+    "company": "Steward Web Development",
+    "company_logo": "https://remotive.com/job/2091179/logo",
+    "url": "https://remotive.com/remote-jobs/software-development/wordpress-theme-plugin-developer-2091179",
+    "location": "Americas, LATAM, Canada, USA timezones",
+    "salary": "$57K - $67K",
+    "tags": [
+      "fullstack",
+      "wordpress",
+      "OOP",
+      "themes"
+    ],
+    "description": "About the Role We're seeking a talented Fullstack WordPress Developer with strong expertise in custom theme and plugin development. You'll work on WordPress projects, including theme and plugin development, and potentially some Joomla projects (with appropriate support, depending on your familiarity). This is a contract role for full-time work over...",
+    "published_at": "2026-11-24",
+    "source": "Remotive",
+    "categories": [
+      "DESARROLLADOR"
+    ],
+    "score": 80,
+    "tier": "TIER_A",
+    "badge_label": "⚡ ALTA AFINIDAD (TIER A)",
+    "badge_color": "#00F0FF",
+    "matched_skills": []
+  },
+  {
+    "id": "remotive_1185979",
+    "title": "Freelance Writer",
+    "company": "IAPWE",
+    "company_logo": "https://remotive.com/job/1185979/logo",
+    "url": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979",
+    "location": "Worldwide",
+    "salary": "$50-$75 /hour",
+    "tags": [
+      "REST"
+    ],
+    "description": "Our organization is seeking content writers to create articles and blog posts on a variety of topics. The rate of pay is $20 per 100 words (this comes out to approximately $100 per article or $50 per hour). Some topics you may be asked to write about include the following (you can always turn down a topic if you do not feel comfortable writing abou...",
+    "published_at": "2026-11-04",
+    "source": "Remotive",
+    "categories": [
+      "DESARROLLADOR"
+    ],
+    "score": 80,
+    "tier": "TIER_A",
+    "badge_label": "⚡ ALTA AFINIDAD (TIER A)",
+    "badge_color": "#00F0FF",
+    "matched_skills": []
+  },
+  {
+    "id": "remotive_2091045",
+    "title": "Tier III Service Desk Engineer",
+    "company": "Unio Digital",
+    "company_logo": "https://remotive.com/job/2091045/logo",
+    "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
+    "location": "Worldwide",
+    "salary": "USD Competitivo",
+    "tags": [
+      "azure",
+      "cisco",
+      "security",
+      "video"
+    ],
+    "description": "Unió Digital is an Arizona-based managed service provider (MSP) delivering Managed IT Services, Low Voltage Cabling, Access Control, Video Surveillance, and Intrusion Services. We believe technology should be intuitive, not intimidating. We are looking for an experienced Tier 3 Service Desk Technician with exceptional problem-solving skills. You wi...",
+    "published_at": "2026-11-07",
+    "source": "Remotive",
+    "categories": [
+      "INGENIERO_DATOS"
+    ],
+    "score": 72,
+    "tier": "TIER_A",
+    "badge_label": "⚡ ALTA AFINIDAD (TIER A)",
+    "badge_color": "#00F0FF",
+    "matched_skills": []
+  },
+  {
+    "id": "arbeit_9321921a",
+    "title": "Account Executive, Product Sales Specialist (SAAS) - DACH",
+    "company": "Rubrik",
+    "company_logo": "",
+    "url": "https://www.arbeitnow.com/jobs/companies/rubrik/remote-account-executive-product-sales-specialist-saas-dach-497523",
+    "location": "100% Remoto (Global)",
+    "salary": "Salario Internacional USD/EUR",
+    "tags": [
+      "Sales"
+    ],
+    "description": "&lt;h3 data-lfile-container=&quot;b6691f93-9ae2-494a-93b0-4dbe41437188&quot; data-pm-slice=&quot;1 3 []&quot;&gt;&amp;nbsp;&lt;/h3&gt; &lt;h3 data-lfile-container=&quot;b6691f93-9ae2-494a-93b0-4dbe41437188&quot; data-pm-slice=&quot;1 3 []&quot;&gt;About the Team &amp;amp; Role&lt;/h3&gt; &lt;p&gt;Rubrik&#39;s Product Line Sales organisation drives ...",
+    "published_at": "2026-11-29",
+    "source": "Arbeitnow",
+    "categories": [
+      "ANALISTA_COMERCIAL"
+    ],
+    "score": 69,
+    "tier": "TIER_B",
+    "badge_label": "🎯 COMPATIBLE (TIER B)",
+    "badge_color": "#FFE600",
+    "matched_skills": [
+      "AI"
+    ]
+  },
+  {
+    "id": "arbeit_1726ab2c",
+    "title": "Market Lead DACH / Senior Account Executive",
+    "company": "Aquablu B.V",
+    "company_logo": "",
+    "url": "https://www.arbeitnow.com/jobs/companies/aquablu-bv/remote-market-lead-dach-senior-account-executive-frankfurt-139266",
+    "location": "100% Remoto (Global)",
+    "salary": "Salario Internacional USD/EUR",
+    "tags": [
+      "Sales",
+      "Remote"
+    ],
+    "description": "🌊 Who are we? We're a smart hydration company rebuilding an industry that still runs on sugar water and single-use packaging. Filtered water, functional flavors, zero bottles. Still, sparkling, cold, and hot. All poured from one tap. We create hydration people want to reach for, starting with the workplace where we help teams thrive. As an AI-nativ...",
+    "published_at": "2026-11-29",
+    "source": "Arbeitnow",
+    "categories": [
+      "ANALISTA_COMERCIAL"
+    ],
+    "score": 69,
+    "tier": "TIER_B",
+    "badge_label": "🎯 COMPATIBLE (TIER B)",
+    "badge_color": "#FFE600",
+    "matched_skills": [
+      "AI"
+    ]
+  },
+  {
+    "id": "arbeit_a28f089c",
+    "title": "Enterprise Account Executive - FR/BNL/SE (m/f/x)",
+    "company": "Makersite GmbH",
+    "company_logo": "",
+    "url": "https://www.arbeitnow.com/jobs/companies/makersite-gmbh/remote-enterprise-account-executive-fr-bnl-se-berlin-381716",
+    "location": "100% Remoto (Global)",
+    "salary": "Salario Internacional USD/EUR",
+    "tags": [
+      "Sales",
+      "Remote"
+    ],
+    "description": "Account Executive (m/f/x) (French Speaking)&nbsp; Location: EU&nbsp; (Remote)&nbsp; Comp: 120k EUR base&nbsp; Territories: France / Benelux / Southern Europe&nbsp; &nbsp; Who You’ll Work For: &nbsp; &nbsp; At Makersite, we're pioneering the future of sustainable product development and digital collaboration. As a leading platform for product lifecy...",
+    "published_at": "2026-11-29",
+    "source": "Arbeitnow",
+    "categories": [
+      "ANALISTA_COMERCIAL"
+    ],
+    "score": 69,
+    "tier": "TIER_B",
+    "badge_label": "🎯 COMPATIBLE (TIER B)",
+    "badge_color": "#FFE600",
+    "matched_skills": [
+      "AI"
+    ]
+  },
+  {
+    "id": "arbeit_7976b27b",
+    "title": "Enterprise Account Executive - UKI/Nordics (m/f/x)",
+    "company": "Makersite GmbH",
+    "company_logo": "",
+    "url": "https://www.arbeitnow.com/jobs/companies/makersite-gmbh/remote-enterprise-account-executive-uki-nordics-berlin-232661",
+    "location": "100% Remoto (Global)",
+    "salary": "Salario Internacional USD/EUR",
+    "tags": [
+      "Sales",
+      "Remote"
+    ],
+    "description": "Account Executive (m/f/x) (English Speaking)&nbsp; Location: EU&nbsp; (Remote)&nbsp; Comp: 120k EUR base&nbsp; Territories: UKI/Nordics&nbsp; &nbsp; Who You’ll Work For : &nbsp; &nbsp; At Makersite, we're pioneering the future of sustainable product development and digital collaboration. As a leading platform for product lifecycle management (PLM),...",
+    "published_at": "2026-11-29",
+    "source": "Arbeitnow",
+    "categories": [
+      "ANALISTA_COMERCIAL"
+    ],
+    "score": 69,
+    "tier": "TIER_B",
+    "badge_label": "🎯 COMPATIBLE (TIER B)",
+    "badge_color": "#FFE600",
+    "matched_skills": [
+      "AI"
+    ]
+  },
+  {
+    "id": "remotive_2091212",
+    "title": "Produktspezialist:in (German-speaking)",
+    "company": "Creative Force ",
+    "company_logo": "https://remotive.com/job/2091212/logo",
+    "url": "https://remotive.com/remote-jobs/customer-service/produktspezialist-in-german-speaking-2091212",
+    "location": "Europe, EMEA, Germany, European timezones",
+    "salary": "USD Competitivo",
+    "tags": [
+      "api",
+      "CSS",
+      "html",
+      "javascript"
+    ],
+    "description": "You know SaaS. You like helping people get it right. And you'd rather have a real conversation than a hard sell. Do you speak German natively and want to help organisations get the most from a world-class SaaS platform? Then this might be the role you're looking for. Join a lean-by-design, globally recognised B2B SaaS company as the German-speaking...",
+    "published_at": "2026-11-25",
+    "source": "Remotive",
+    "categories": [
+      "DESARROLLADOR"
+    ],
+    "score": 60,
+    "tier": "TIER_B",
+    "badge_label": "🎯 COMPATIBLE (TIER B)",
+    "badge_color": "#FFE600",
+    "matched_skills": []
+  },
+  {
+    "id": "arbeit_5ee6ea20",
+    "title": "Senior Medical Writer/Principal Medical Writer",
+    "company": "Precisionmedicinegroup",
+    "company_logo": "",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/precisionmedicinegroup/remote-senior-medical-writer-principal-medical-writer-44616",
+    "location": "100% Remoto (Global)",
+    "salary": "Salario Internacional USD/EUR",
+    "tags": [
+      "Clinical Solutions"
+    ],
+    "description": "&lt;p&gt;&lt;strong&gt;&lt;span data-contrast=&quot;auto&quot;&gt;&lt;span data-ccp-parastyle=&quot;Body Text&quot;&gt;Position Summary:&lt;/span&gt;&lt;/span&gt;&lt;span data-ccp-props=&quot;{&amp;quot;134245417&amp;quot;:false,&amp;quot;201341983&amp;quot;:0,&amp;quot;335559685&amp;quot;:504,&amp;quot;335559739&amp;quot;:0,&amp;quot;335559740&amp...",
+    "published_at": "2026-11-29",
+    "source": "Arbeitnow",
+    "categories": [
+      "DESARROLLADOR"
+    ],
+    "score": 60,
+    "tier": "TIER_B",
+    "badge_label": "🎯 COMPATIBLE (TIER B)",
+    "badge_color": "#FFE600",
+    "matched_skills": []
+  },
+  {
+    "id": "arbeit_541e4680",
+    "title": "Senior Clinical Research Associate",
+    "company": "Precisionmedicinegroup",
+    "company_logo": "",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/precisionmedicinegroup/remote-senior-clinical-research-associate-365398",
+    "location": "100% Remoto (Global)",
+    "salary": "Salario Internacional USD/EUR",
+    "tags": [
+      "Clinical Solutions"
+    ],
+    "description": "&lt;p&gt;&amp;nbsp;&lt;/p&gt; &lt;p&gt;Precision for Medicine is not your typical CRO. We are passionate about cultivating our culture and are proud to share extremely high CRA retention rates compared to industry averages.&lt;/p&gt; &lt;p&gt;CRAs join us, love their jobs, and stay because of the amazing people and enjoyable quality of life. You wi...",
+    "published_at": "2026-11-29",
+    "source": "Arbeitnow",
+    "categories": [
+      "DESARROLLADOR"
+    ],
+    "score": 60,
+    "tier": "TIER_B",
+    "badge_label": "🎯 COMPATIBLE (TIER B)",
+    "badge_color": "#FFE600",
+    "matched_skills": []
+  },
+  {
+    "id": "arbeit_bb5f02f7",
+    "title": "Principal/Senior Clinical Data Scientist",
+    "company": "Precisionmedicinegroup",
+    "company_logo": "",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/precisionmedicinegroup/remote-principal-senior-clinical-data-scientist-400100",
+    "location": "100% Remoto (Global)",
+    "salary": "Salario Internacional USD/EUR",
+    "tags": [
+      "Clinical Solutions"
+    ],
+    "description": "&lt;p&gt;&lt;strong&gt;Position Summary:&lt;/strong&gt;&lt;/p&gt; &lt;p&gt;The Principal/Senior Clinical Scientist is responsible for leading the clinical science function across assigned &lt;strong&gt;Oncology, Rare Diseases, and/or Autoimmune&lt;/strong&gt; clinical development programs, from study start-up through database lock, in alignment wit...",
+    "published_at": "2026-11-29",
+    "source": "Arbeitnow",
+    "categories": [
+      "DESARROLLADOR"
+    ],
+    "score": 60,
+    "tier": "TIER_B",
+    "badge_label": "🎯 COMPATIBLE (TIER B)",
+    "badge_color": "#FFE600",
+    "matched_skills": []
+  },
+  {
+    "id": "arbeit_a17d4f36",
+    "title": "Clinical Research Associate II/ Senior Clinical Research Associate",
+    "company": "Precisionmedicinegroup",
+    "company_logo": "",
+    "url": "https://www.arbeitnow.fr/jobs/companies/precisionmedicinegroup/remote-clinical-research-associate-ii-senior-clinical-research-associate-369028",
+    "location": "100% Remoto (Global)",
+    "salary": "Salario Internacional USD/EUR",
+    "tags": [
+      "Clinical Solutions"
+    ],
+    "description": "&lt;p&gt;&amp;nbsp;&lt;/p&gt; &lt;p&gt;Precision for Medicine is not your typical CRO.&amp;nbsp; At Precision for Medicine we have brought together new technologies, expertise and operational scale to help the life sciences improve the speed, cost and success rate of bringing life-changing therapies to patients.&amp;nbsp; What sets us apart is the ...",
+    "published_at": "2026-11-29",
+    "source": "Arbeitnow",
+    "categories": [
+      "DESARROLLADOR"
+    ],
+    "score": 60,
+    "tier": "TIER_B",
+    "badge_label": "🎯 COMPATIBLE (TIER B)",
+    "badge_color": "#FFE600",
+    "matched_skills": []
+  }
+]
