@@ -37,7 +37,7 @@ const SEED_JOBS = [
     matchLabel: "Match Épico (98%)",
     publishedDate: "Hace 1 día",
     source: "Remotive LATAM",
-    url: "https://remotive.com/remote-jobs/data",
+    url: "https://www.bairesdev.com/jobs/data-analyst-remote/",
     summary: "Modelado dimensional en estrella (Kimball), creación de dashboards ejecutivos en Power BI, optimización de queries SQL Server y aceleración de análisis mediante IA Generativa y Prompt Engineering.",
     description: `Buscamos un Senior Data Analyst para liderar la arquitectura de Business Intelligence corporativo potenciado con Inteligencia Artificial.
     
@@ -79,7 +79,7 @@ Requisitos del perfil:
     matchLabel: "Match Épico (96%)",
     publishedDate: "Hace 2 días",
     source: "Portal Regional Retail",
-    url: "https://remotive.com/remote-jobs/data",
+    url: "https://ambev.gupy.io/",
     summary: "Análisis profundo de facturación, márgenes comerciales, pricing, pronóstico de ventas (Forecasting con IA) y auditoría de liquidación de rutas y cuadre de inventarios en ERPs.",
     description: `OmniCommerce Partners busca un Lead Commercial Analyst para liderar la inteligencia comercial y operativa en la región de Latinoamérica y el Caribe.
     
@@ -118,7 +118,7 @@ Requisitos del perfil:
     matchLabel: "Alta Afinidad (94%)",
     publishedDate: "Hace 2 días",
     source: "Portal Directo RD / Caribe",
-    url: "https://remotive.com/remote-jobs/data",
+    url: "https://cerveceriavegana.com/contacto/",
     summary: "Supervisión analítica de cuadres de inventario en almacenes, despachos en rampa, liquidación diaria de rutas y auditoría de facturación comercial asistida por agentes IA.",
     description: `Red distribuidora líder en el Caribe busca Analista Especialista de Datos Operativos e Inventarios para monitorear la cadena de suministro.
     
@@ -160,7 +160,7 @@ Requisitos:
     matchLabel: "Match Épico (95%)",
     publishedDate: "Hace 3 días",
     source: "WeWorkRemotely",
-    url: "https://weworkremotely.com/",
+    url: "https://www.globant.com/careers",
     summary: "Arquitectura analítica en Microsoft Fabric, dataflows, modelado semántico TMDL, integración de Copilot IA y administración de Power BI Service corporativo.",
     description: `Consultora tecnológica aliada de Microsoft busca Consultor de Business Intelligence y Arquitecto Fabric para proyectos empresariales en la nube.
     
@@ -199,7 +199,7 @@ Requisitos:
     matchLabel: "Match Épico (95%)",
     publishedDate: "Hace 1 día",
     source: "Remotive LATAM",
-    url: "https://remotive.com/remote-jobs/data",
+    url: "https://www.epam.com/careers/job-listings",
     summary: "Desarrollo de tableros de analítica avanzada con Power BI, optimización de queries SQL sobre Snowflake y SQL Server, y enriquecimiento de KPIs con IA.",
     description: `ALTEN México y LATAM busca Desarrollador Power BI Senior para integrarse a proyectos analíticos de escala internacional.
     
@@ -241,7 +241,7 @@ Requisitos:
     matchLabel: "Alta Afinidad (94%)",
     publishedDate: "Hace 2 días",
     source: "Remotive Worldwide",
-    url: "https://remotive.com/remote-jobs/data",
+    url: "https://canonical.com/careers/all",
     summary: "Diseño, automatización y monitoreo de pipelines ETL/ELT con Python, SQL Server, PostgreSQL y BigQuery. Curación y calidad de datos asistida por agentes IA.",
     description: `Nexus Data Cloud busca un Ingeniero de Datos Senior para orquestar la ingesta y transformación de datos en entornos distribuidos.
     
@@ -280,7 +280,7 @@ Requirements:
     matchLabel: "Alta Afinidad (91%)",
     publishedDate: "Hace 4 días",
     source: "HackerNews Hiring",
-    url: "https://remotive.com/remote-jobs/data",
+    url: "https://automattic.com/work-with-us/",
     summary: "Arquitectura corporativa de Data Warehouses, diseño de esquemas en estrella, gobernanza de datos y preparación de capas estructuradas para modelos de IA.",
     description: `CloudScale Systems busca un Arquitecto de Datos para liderar el diseño conceptual y físico de almacenes de datos analíticos.
     
@@ -322,7 +322,7 @@ Requisitos:
     matchLabel: "Alta Afinidad (90%)",
     publishedDate: "Hace 3 días",
     source: "Arbeitnow",
-    url: "https://www.arbeitnow.com",
+    url: "https://mercadolibre.eightfold.ai/careers",
     summary: "Modelos predictivos de series temporales, clasificación y clustering con Python (Scikit-Learn, Statsmodels), análisis exploratorio (EDA) y orquestación con IA.",
     description: `Compañía bioanalítica internacional requiere Científico de Datos para transformar datos masivos en modelos predictivos y explicativos.
     
@@ -364,7 +364,7 @@ Requisitos:
     matchLabel: "Alta Afinidad (93%)",
     publishedDate: "Hace 4 días",
     source: "Arbeitnow Global",
-    url: "https://www.arbeitnow.com",
+    url: "https://www.percona.com/about-percona/careers",
     summary: "Arquitectura de bases de datos relacionales empresariales, afinamiento de queries T-SQL, estrategias de backup PITR y automatización de tuning asistido por IA.",
     description: `Apex Enterprise busca un Especialista en Bases de Datos y Rendimiento SQL para optimizar plataformas de alta concurrencia.
     
@@ -406,7 +406,7 @@ Requisitos:
     matchLabel: "Alta Afinidad (93%)",
     publishedDate: "Hace 1 día",
     source: "Portal Tech Global",
-    url: "https://remotive.com",
+    url: "https://scale.com/careers",
     summary: "Integración de modelos Gemini y LLMs en aplicaciones empresariales, microservicios FastAPI, RAG sobre bases de datos SQL y orquestación de agentes autónomos.",
     description: `Kuroshio Tech Labs expande su equipo de Inteligencia Artificial Aplicada para automatizar flujos corporativos de análisis de datos y desarrollo.
     
@@ -448,7 +448,7 @@ Requisitos:
     matchLabel: "Alta Afinidad (92%)",
     publishedDate: "Hace 2 días",
     source: "Remotive Tech",
-    url: "https://remotive.com",
+    url: "https://www.toptal.com/careers",
     summary: "Desarrollo de aplicaciones móviles a 60/120 FPS con Flutter y Dart, APIs en ASP.NET Core (.NET 9) y aceleración de código mediante herramientas de IA (AI Pair Programming).",
     description: `Buscamos un Analista Desarrollador Fullstack y Móvil para construir soluciones corporativas multiplataforma (Web, Android, iOS, Windows).
     
@@ -487,7 +487,7 @@ Requisitos:
     matchLabel: "Alta Afinidad (89%)",
     publishedDate: "Hace 3 días",
     source: "WeWorkRemotely",
-    url: "https://weworkremotely.com/",
+    url: "https://vercel.com/careers",
     summary: "Desarrollo frontend moderno con React 19, Next.js 15, Tailwind CSS y componentes asistidos por modelos de IA generativa.",
     description: `Estudio de desarrollo digital busca Desarrollador Frontend Fullstack para plataformas de alto impacto visual y rendimiento.
     

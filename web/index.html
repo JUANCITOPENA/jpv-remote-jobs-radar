@@ -70,6 +70,34 @@
       </p>
     </section>
 
+    <!-- BANNER DINÁMICO DE TASAS CAMBIARIAS OFICIALES (BANCO CENTRAL RD / RESERVAS / GOOGLE FINANCE) -->
+    <section class="exchange-rate-banner" id="exchangeRateBanner" aria-label="Tasas de cambio oficiales en tiempo real">
+      <div class="ticker-live-indicator">
+        <span class="live-dot-pulse"></span>
+        <span class="ticker-badge"><i class="fa-solid fa-building-columns"></i> MERCADO CAMBIARIO OFICIAL (BANCO CENTRAL RD / RESERVAS / GOOGLE FINANCE)</span>
+      </div>
+      <div class="ticker-rates-container">
+        <div class="ticker-currency-chip">
+          <span class="curr-flag">🇺🇸</span>
+          <span class="curr-pair">1 USD =</span>
+          <span class="curr-val" id="tickerUsdDop">RD$ 60.50 DOP</span>
+        </div>
+        <div class="ticker-currency-chip">
+          <span class="curr-flag">🇪🇺</span>
+          <span class="curr-pair">1 EUR =</span>
+          <span class="curr-val" id="tickerEurDop">RD$ 63.80 DOP</span>
+        </div>
+        <div class="ticker-currency-chip highlight">
+          <span class="curr-flag">🇩🇴</span>
+          <span class="curr-pair">RD$ 100K DOP =</span>
+          <span class="curr-val" id="tickerDopUsd">$1,652.89 USD</span>
+        </div>
+      </div>
+      <div class="ticker-source-tag">
+        <i class="fa-solid fa-arrows-rotate"></i> Actualizado en tiempo real • Conversión automática en todas las vacantes
+      </div>
+    </section>
+
     <!-- BARRA BENTO DE KPIS Y TELEMETRÍA DE EMPLEOS -->
     <section aria-label="Resumen de métricas de vacantes" class="bento-kpi-grid">
       <div class="bento-card blue">
@@ -431,8 +459,8 @@
         <button class="btn-secondary-action" onclick="closeJobDetailsModal()">
           <i class="fa-solid fa-arrow-left"></i> Volver al Radar
         </button>
-        <a id="modalApplyLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary-action" style="text-decoration: none;">
-          <i class="fa-solid fa-paper-plane"></i> Postularme en el Sitio Oficial ↗
+        <a id="modalApplyLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-direct-apply" style="font-size: 1.05rem; padding: 0.75rem 1.4rem;">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Postularme en el Sitio Oficial de la Empresa ↗
         </a>
       </div>
     </div>
