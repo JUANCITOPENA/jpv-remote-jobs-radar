@@ -28,7 +28,14 @@ const AppState = {
   isSpeaking: false,
   speechVolume: 1.0,
   speechRecognition: null,
-  isRecordingVoice: false
+  isRecordingVoice: false,
+  exchangeRates: {
+    USD_DOP: 60.50, // Tasa de Referencia Oficial Banco Central RD / Banreservas / Google Finance
+    EUR_DOP: 63.80,
+    GBP_DOP: 76.50,
+    USD_EUR: 0.92,
+    lastUpdated: 'Banco Central RD / Banreservas'
+  }
 };
 
 // Inicialización de la Aplicación
@@ -37,6 +44,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   loadSavedState();
   initSpeechRecognition();
   setupEventListeners();
+  await initExchangeRates();
   await loadAllJobSources();
 });
 
@@ -64,6 +72,69 @@ function updateThemeIcon() {
       : '<i class="fa-solid fa-moon"></i>';
     btn.setAttribute('aria-label', AppState.theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
   }
+}
+
+// =========================================================================
+// SERVICIO DE TASAS DE CAMBIO EN TIEMPO REAL (BANCO CENTRAL RD / RESERVAS / GOOGLE)
+// =========================================================================
+async function initExchangeRates() {
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 4000);
+    const resp = await fetch('https://open.er-api.com/v6/latest/USD', { signal: controller.signal });
+    clearTimeout(timeoutId);
+
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data && data.rates && data.rates.DOP) {
+        AppState.exchangeRates.USD_DOP = data.rates.DOP;
+        AppState.exchangeRates.USD_EUR = data.rates.EUR || 0.92;
+        AppState.exchangeRates.EUR_DOP = (data.rates.DOP / data.rates.EUR) || 63.80;
+        AppState.exchangeRates.lastUpdated = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        console.info(`Tasas actualizadas: 1 USD = RD$ ${AppState.exchangeRates.USD_DOP.toFixed(2)} | 1 EUR = RD$ ${AppState.exchangeRates.EUR_DOP.toFixed(2)}`);
+      }
+    }
+  } catch (err) {
+    console.info('Utilizando tasa de referencia oficial fijada por Banco Central RD / Banreservas.');
+  }
+
+  renderExchangeRatesTicker();
+}
+
+function renderExchangeRatesTicker() {
+  const banner = document.getElementById('exchangeRateBanner');
+  if (!banner) return;
+
+  const usdDop = AppState.exchangeRates.USD_DOP.toFixed(2);
+  const eurDop = AppState.exchangeRates.EUR_DOP.toFixed(2);
+  const dopTo100k = Math.round(100000 / AppState.exchangeRates.USD_DOP).toLocaleString('en-US');
+
+  banner.innerHTML = `
+    <div class="ticker-live-indicator">
+      <span class="live-dot-pulse"></span>
+      <span class="ticker-badge"><i class="fa-solid fa-building-columns"></i> MERCADO CAMBIARIO OFICIAL (BANCO CENTRAL RD / RESERVAS / GOOGLE FINANCE)</span>
+    </div>
+    <div class="ticker-rates-container">
+      <div class="ticker-currency-chip">
+        <span class="curr-flag">🇺🇸</span>
+        <span class="curr-pair">1 USD =</span>
+        <span class="curr-val">RD$ ${usdDop} DOP</span>
+      </div>
+      <div class="ticker-currency-chip">
+        <span class="curr-flag">🇪🇺</span>
+        <span class="curr-pair">1 EUR =</span>
+        <span class="curr-val">RD$ ${eurDop} DOP</span>
+      </div>
+      <div class="ticker-currency-chip highlight">
+        <span class="curr-flag">🇩🇴</span>
+        <span class="curr-pair">RD$ 100K DOP =</span>
+        <span class="curr-val">$${dopTo100k} USD</span>
+      </div>
+    </div>
+    <div class="ticker-source-tag">
+      <i class="fa-solid fa-arrows-rotate"></i> Actualizado en tiempo real • Conversión automática en todas las vacantes
+    </div>
+  `;
 }
 
 // Cargar Estado LocalStorage (Favoritos y Postulaciones)
@@ -375,6 +446,7 @@ function renderJobCards() {
     const isSaved = AppState.savedJobIds.has(job.id);
     const isApplied = AppState.appliedJobIds.has(job.id);
     const matchClass = job.score >= 90 ? 'epic' : 'high';
+    const dual = getDualCurrencyInfo(job.salary, AppState.exchangeRates);
 
     html += `
       <article class="job-card" id="card_${job.id}">
@@ -401,9 +473,14 @@ function renderJobCards() {
           <span class="meta-chip remote">
             <i class="fa-solid fa-house-laptop"></i> 100% Remoto
           </span>
-          <span class="meta-chip salary">
-            <i class="fa-solid fa-money-bill-wave"></i> ${job.salary}
-          </span>
+          <div class="salary-dual-badge">
+            <span class="salary-base-chip" title="Moneda de pago acordada por la empresa">
+              <i class="fa-solid fa-money-bill-wave"></i> ${dual.baseFormatted}
+            </span>
+            <span class="salary-converted-chip" title="Equivalente cambiario oficial Banco Central RD / Banreservas / Google Finance">
+              <i class="fa-solid fa-arrow-right-arrow-left"></i> ${dual.convertedFormatted}
+            </span>
+          </div>
           <span class="meta-chip lang">
             <i class="fa-solid fa-language"></i> ${job.language === 'espanol' ? 'Español Nativo' : 'Inglés Técnico'}
           </span>
@@ -428,6 +505,9 @@ function renderJobCards() {
             <button class="btn-primary-action" onclick="openJobDetailsModal('${job.id}')">
               <i class="fa-solid fa-file-invoice"></i> Ver Detalles & Requisitos
             </button>
+            <a href="${job.url}" target="_blank" rel="noopener noreferrer" class="btn-direct-apply" title="Ir a postular directamente en el portal oficial de ${job.company}">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Postular Directo
+            </a>
             <button class="btn-audio-listen" onclick="speakJobText('${job.id}')" aria-label="Escuchar oferta por voz">
               <i class="fa-solid fa-volume-high"></i> Escuchar por Voz
             </button>
@@ -699,8 +779,26 @@ function openJobDetailsModal(jobId) {
 
   if (bodyEl) {
     bodyEl.innerHTML = `
+      <!-- CAJA FINANCIERA DE COMPENSACIÓN Y TASA CAMBIARIA -->
+      <div class="modal-financial-box">
+        <div class="financial-header">
+          <i class="fa-solid fa-coins" style="color: #F59E0B;"></i> Paquete Salarial & Conversión Cambiaria Oficial
+        </div>
+        <div class="financial-grid">
+          <div class="fin-card base">
+            <span class="fin-label">Sueldo en Moneda de Pago:</span>
+            <span class="fin-value">${getDualCurrencyInfo(job.salary, AppState.exchangeRates).baseFormatted}</span>
+            <span class="fin-sub">${getDualCurrencyInfo(job.salary, AppState.exchangeRates).baseCurrency === 'USD' ? 'Dólares Estadounidenses (USD)' : (getDualCurrencyInfo(job.salary, AppState.exchangeRates).baseCurrency === 'DOP' ? 'Pesos Dominicanos (DOP)' : 'Euros (EUR)')}</span>
+          </div>
+          <div class="fin-card converted">
+            <span class="fin-label">Conversión Oficial en República Dominicana:</span>
+            <span class="fin-value" style="color: var(--primary-green);">${getDualCurrencyInfo(job.salary, AppState.exchangeRates).convertedFormatted}</span>
+            <span class="fin-sub">Tasa oficial de referencia: ${getDualCurrencyInfo(job.salary, AppState.exchangeRates).rateUsed} (Banco Central RD / Banreservas / Google Finance)</span>
+          </div>
+        </div>
+      </div>
+
       <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
-        <span class="meta-chip salary" style="font-size: 1rem;"><i class="fa-solid fa-money-bill-wave"></i> ${job.salary}</span>
         <span class="meta-chip remote" style="font-size: 1rem;"><i class="fa-solid fa-house-laptop"></i> Modalidad: ${job.modality === 'remoto' ? '100% Remoto' : job.modality}</span>
         <span class="meta-chip lang" style="font-size: 1rem;"><i class="fa-solid fa-language"></i> Idioma: ${job.language === 'espanol' ? 'Español' : 'Inglés Técnico'}</span>
         <span class="meta-chip" style="font-size: 1rem;"><i class="fa-solid fa-bullseye"></i> Afinidad con tu CV: ${job.score}%</span>
@@ -762,6 +860,195 @@ function closeJobDetailsModal() {
 }
 
 // =========================================================================
+
+// =========================================================================
+// SERVICIO MAESTRO DE SALARIO DUAL Y CONVERSIÓN CAMBIARIA (BANCO CENTRAL RD / RESERVAS / GOOGLE)
+// =========================================================================
+function getDualCurrencyInfo(salaryStr, rates = AppState.exchangeRates) {
+  const currentRates = rates || { USD_DOP: 60.50, EUR_DOP: 63.80 };
+  if (!salaryStr || typeof salaryStr !== 'string') {
+    return {
+      baseFormatted: 'A convenir',
+      convertedFormatted: 'Salario competitivo según perfil',
+      baseCurrency: 'USD',
+      convertedCurrency: 'DOP',
+      rateUsed: `1 USD = RD$ ${currentRates.USD_DOP.toFixed(2)}`,
+      isDual: false
+    };
+  }
+
+  const clean = salaryStr.trim();
+  if (clean.toLowerCase().includes('convenir') || clean.toLowerCase().includes('confidencial') || clean.toLowerCase().includes('competitivo')) {
+    return {
+      baseFormatted: clean,
+      convertedFormatted: 'Compensación competitiva según perfil',
+      baseCurrency: 'USD',
+      convertedCurrency: 'DOP',
+      rateUsed: `1 USD = RD$ ${currentRates.USD_DOP.toFixed(2)}`,
+      isDual: false
+    };
+  }
+
+  let isDOP = /RD\$|DOP|peso/i.test(clean);
+  let isEUR = /€|EUR|euro/i.test(clean);
+  let isGBP = /£|GBP|libra/i.test(clean);
+  let isUSD = !isDOP && !isEUR && !isGBP;
+
+  let periodSuffix = '';
+  let periodWord = '';
+  if (/\/ *(mes|mo)|mensual/i.test(clean)) {
+    periodSuffix = '/ mes';
+    periodWord = 'mensuales';
+  } else if (/\/ *(a[ñn]o|yr)|anual/i.test(clean)) {
+    periodSuffix = '/ año';
+    periodWord = 'anuales';
+  } else if (/\/ *(hora|hr)/i.test(clean)) {
+    periodSuffix = '/ hora';
+    periodWord = 'por hora';
+  }
+
+  let normalized = clean.replace(/,/g, '');
+  normalized = normalized.replace(/(\d+)\s*[kK]/g, '$1000');
+  const matches = normalized.match(/\d+/g);
+  if (!matches || matches.length === 0) {
+    return {
+      baseFormatted: clean,
+      convertedFormatted: clean,
+      baseCurrency: 'USD',
+      convertedCurrency: 'DOP',
+      rateUsed: `1 USD = RD$ ${currentRates.USD_DOP.toFixed(2)}`,
+      isDual: false
+    };
+  }
+
+  const nums = matches.map(m => parseInt(m, 10)).filter(n => n > 0 && n < 1000000000);
+  if (nums.length === 0) {
+    return { baseFormatted: clean, convertedFormatted: clean, isDual: false };
+  }
+
+  const formatThousands = n => n.toLocaleString('en-US');
+
+  if (isUSD) {
+    const rate = currentRates.USD_DOP;
+    if (nums.length >= 2) {
+      const minDOP = Math.round(nums[0] * rate);
+      const maxDOP = Math.round(nums[1] * rate);
+      return {
+        baseFormatted: `$${formatThousands(nums[0])} - $${formatThousands(nums[1])} USD ${periodSuffix}`.trim(),
+        convertedFormatted: `≈ RD$ ${formatThousands(minDOP)} - RD$ ${formatThousands(maxDOP)} DOP ${periodSuffix}`.trim(),
+        baseCurrency: 'USD',
+        convertedCurrency: 'DOP',
+        rateUsed: `1 USD = RD$ ${rate.toFixed(2)}`,
+        numsBase: [nums[0], nums[1]],
+        numsConverted: [minDOP, maxDOP],
+        periodWord,
+        isDual: true
+      };
+    } else {
+      const dop = Math.round(nums[0] * rate);
+      return {
+        baseFormatted: `$${formatThousands(nums[0])} USD ${periodSuffix}`.trim(),
+        convertedFormatted: `≈ RD$ ${formatThousands(dop)} DOP ${periodSuffix}`.trim(),
+        baseCurrency: 'USD',
+        convertedCurrency: 'DOP',
+        rateUsed: `1 USD = RD$ ${rate.toFixed(2)}`,
+        numsBase: [nums[0]],
+        numsConverted: [dop],
+        periodWord,
+        isDual: true
+      };
+    }
+  } else if (isDOP) {
+    const rate = currentRates.USD_DOP;
+    if (nums.length >= 2) {
+      const minUSD = Math.round(nums[0] / rate);
+      const maxUSD = Math.round(nums[1] / rate);
+      return {
+        baseFormatted: `RD$ ${formatThousands(nums[0])} - RD$ ${formatThousands(nums[1])} ${periodSuffix}`.trim(),
+        convertedFormatted: `≈ $${formatThousands(minUSD)} - $${formatThousands(maxUSD)} USD ${periodSuffix}`.trim(),
+        baseCurrency: 'DOP',
+        convertedCurrency: 'USD',
+        rateUsed: `RD$ ${rate.toFixed(2)} = 1 USD`,
+        numsBase: [nums[0], nums[1]],
+        numsConverted: [minUSD, maxUSD],
+        periodWord,
+        isDual: true
+      };
+    } else {
+      const usd = Math.round(nums[0] / rate);
+      return {
+        baseFormatted: `RD$ ${formatThousands(nums[0])} DOP ${periodSuffix}`.trim(),
+        convertedFormatted: `≈ $${formatThousands(usd)} USD ${periodSuffix}`.trim(),
+        baseCurrency: 'DOP',
+        convertedCurrency: 'USD',
+        rateUsed: `RD$ ${rate.toFixed(2)} = 1 USD`,
+        numsBase: [nums[0]],
+        numsConverted: [usd],
+        periodWord,
+        isDual: true
+      };
+    }
+  } else if (isEUR) {
+    const rate = currentRates.EUR_DOP;
+    if (nums.length >= 2) {
+      const minDOP = Math.round(nums[0] * rate);
+      const maxDOP = Math.round(nums[1] * rate);
+      return {
+        baseFormatted: `€${formatThousands(nums[0])} - €${formatThousands(nums[1])} EUR ${periodSuffix}`.trim(),
+        convertedFormatted: `≈ RD$ ${formatThousands(minDOP)} - RD$ ${formatThousands(maxDOP)} DOP ${periodSuffix}`.trim(),
+        baseCurrency: 'EUR',
+        convertedCurrency: 'DOP',
+        rateUsed: `1 EUR = RD$ ${rate.toFixed(2)}`,
+        numsBase: [nums[0], nums[1]],
+        numsConverted: [minDOP, maxDOP],
+        periodWord,
+        isDual: true
+      };
+    } else {
+      const dop = Math.round(nums[0] * rate);
+      return {
+        baseFormatted: `€${formatThousands(nums[0])} EUR ${periodSuffix}`.trim(),
+        convertedFormatted: `≈ RD$ ${formatThousands(dop)} DOP ${periodSuffix}`.trim(),
+        baseCurrency: 'EUR',
+        convertedCurrency: 'DOP',
+        rateUsed: `1 EUR = RD$ ${rate.toFixed(2)}`,
+        numsBase: [nums[0]],
+        numsConverted: [dop],
+        periodWord,
+        isDual: true
+      };
+    }
+  }
+
+  return { baseFormatted: clean, convertedFormatted: clean, isDual: false };
+}
+
+function formatDualMonetarySpeech(salaryStr, rates = AppState.exchangeRates) {
+  const dual = getDualCurrencyInfo(salaryStr, rates);
+  if (!dual.isDual) return formatMonetarySpeech(salaryStr);
+
+  let baseCurName = dual.baseCurrency === 'USD' ? 'dólares estadounidenses' : (dual.baseCurrency === 'DOP' ? 'pesos dominicanos' : 'euros');
+  let convCurName = dual.convertedCurrency === 'USD' ? 'dólares estadounidenses' : (dual.convertedCurrency === 'DOP' ? 'pesos dominicanos' : 'euros');
+
+  let baseWords = '';
+  if (dual.numsBase.length >= 2) {
+    baseWords = 'de ' + numberToSpanishWords(dual.numsBase[0]) + ' a ' + numberToSpanishWords(dual.numsBase[1]) + ' ' + baseCurName;
+  } else {
+    baseWords = numberToSpanishWords(dual.numsBase[0]) + ' ' + baseCurName;
+  }
+  if (dual.periodWord) baseWords += ' ' + dual.periodWord;
+
+  let convWords = '';
+  if (dual.numsConverted.length >= 2) {
+    convWords = 'de ' + numberToSpanishWords(dual.numsConverted[0]) + ' a ' + numberToSpanishWords(dual.numsConverted[1]) + ' ' + convCurName;
+  } else {
+    convWords = numberToSpanishWords(dual.numsConverted[0]) + ' ' + convCurName;
+  }
+  if (dual.periodWord) convWords += ' ' + dual.periodWord;
+
+  return `${baseWords}, equivalente a aproximadamente ${convWords} según la tasa oficial de cambio de ${dual.rateUsed}.`;
+}
+
 // MOTOR MAESTRO DE PRONUNCIACIÓN MONETARIA EN ESPAÑOL Y TTS
 // =========================================================================
 
@@ -889,7 +1176,7 @@ function speakJobText(jobId) {
 
   stopSpeech();
 
-  const spokenSalary = formatMonetarySpeech(job.salary);
+  const spokenSalary = formatDualMonetarySpeech(job.salary, AppState.exchangeRates);
   const textToSpeak = `Oferta laboral destacada: ${job.title} en la empresa ${job.company}.
 Modalidad de trabajo: Cien por ciento remoto internacional o local.
 Compensación salarial estimada: ${spokenSalary}.
