@@ -330,8 +330,17 @@ function applyFilters() {
     return true;
   });
 
-  // Ordenar por afinidad (Score) descendente por defecto
-  AppState.filteredJobs.sort((a, b) => b.score - a.score);
+  // Ordenar: Primero Análisis de Datos, Inteligencia de Negocio y Analítica (priorityRank 1 a 3),
+  // y de último Desarrollo de Software / Programación (priorityRank 8).
+  // A igual rango de categoría, ordenar por afinidad (Score) descendente.
+  AppState.filteredJobs.sort((a, b) => {
+    const rankA = a.priorityRank != null ? a.priorityRank : 99;
+    const rankB = b.priorityRank != null ? b.priorityRank : 99;
+    if (rankA !== rankB) {
+      return rankA - rankB;
+    }
+    return b.score - a.score;
+  });
 
   renderJobCards();
   updateKPIs();
@@ -753,6 +762,122 @@ function closeJobDetailsModal() {
 }
 
 // =========================================================================
+// MOTOR MAESTRO DE PRONUNCIACIÓN MONETARIA EN ESPAÑOL Y TTS
+// =========================================================================
+
+/**
+ * Convierte cualquier número entero (hasta cientos de millones) a palabras en español.
+ * Soporta unidades, decenas, centenas, unidades de mil, decenas de mil, centenas de mil,
+ * y millones (un millón / N millones), con concordancia gramatical exacta.
+ */
+function numberToSpanishWords(n) {
+  if (n === 0) return 'cero';
+  const units = ['', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez',
+                 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve'];
+  const tens = ['', '', 'veinte', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'];
+  const hundreds = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'];
+
+  function convertGroup(num) {
+    let res = '';
+    if (num === 100) return 'cien';
+    if (num >= 100) {
+      res += hundreds[Math.floor(num / 100)] + ' ';
+      num %= 100;
+    }
+    if (num >= 1 && num <= 19) {
+      res += units[num];
+    } else if (num >= 20 && num <= 29) {
+      if (num === 20) res += 'veinte';
+      else if (num === 21) res += 'veintiún';
+      else res += 'veinti' + units[num - 20];
+    } else if (num >= 30) {
+      res += tens[Math.floor(num / 10)];
+      if (num % 10 > 0) {
+        if (num % 10 === 1) res += ' y un';
+        else res += ' y ' + units[num % 10];
+      }
+    }
+    return res.trim();
+  }
+
+  let words = '';
+  const millions = Math.floor(n / 1000000);
+  const thousands = Math.floor((n % 1000000) / 1000);
+  const remainder = n % 1000;
+
+  if (millions > 0) {
+    if (millions === 1) words += 'un millón ';
+    else words += convertGroup(millions) + ' millones ';
+  }
+  if (thousands > 0) {
+    if (thousands === 1) words += 'mil ';
+    else words += convertGroup(thousands) + ' mil ';
+  }
+  if (remainder > 0) {
+    words += convertGroup(remainder);
+  }
+  return words.trim();
+}
+
+/**
+ * Interpreta y transforma rangos salariales en texto fonético natural en español.
+ * Diferencia con precisión:
+ * - Pesos dominicanos (RD$ / DOP)
+ * - Dólares estadounidenses ($ / USD)
+ * - Euros (€ / EUR)
+ * - Libras esterlinas (£ / GBP)
+ * - Periodicidades: mensuales, anuales, por hora.
+ */
+function formatMonetarySpeech(salaryStr) {
+  if (!salaryStr || typeof salaryStr !== 'string') return 'salario a convenir según experiencia y perfil técnico';
+  const clean = salaryStr.trim();
+  if (clean.toLowerCase().includes('convenir') || clean.toLowerCase().includes('confidencial') || clean.toLowerCase().includes('competitivo')) {
+    return 'salario competitivo a convenir según perfil técnico';
+  }
+
+  // Detectar moneda
+  let currency = 'dólares estadounidenses';
+  if (/RD\$|DOP|peso/i.test(clean)) {
+    currency = 'pesos dominicanos';
+  } else if (/€|EUR|euro/i.test(clean)) {
+    currency = 'euros';
+  } else if (/£|GBP|libra/i.test(clean)) {
+    currency = 'libras esterlinas';
+  }
+
+  // Detectar periodicidad
+  let period = '';
+  if (/\/ *(mes|mo)|mensual/i.test(clean)) {
+    period = 'mensuales';
+  } else if (/\/ *(a[ñn]o|yr)|anual/i.test(clean)) {
+    period = 'anuales';
+  } else if (/\/ *(hora|hr)/i.test(clean)) {
+    period = 'por hora';
+  }
+
+  // Limpiar separadores de miles y abreviaturas
+  let normalized = clean.replace(/,/g, '');
+  normalized = normalized.replace(/(\d+)\s*[kK]/g, '$1000');
+  
+  const matches = normalized.match(/\d+/g);
+  if (!matches || matches.length === 0) {
+    return clean;
+  }
+
+  const numbers = matches.map(m => parseInt(m, 10)).filter(n => n > 0 && n < 1000000000);
+  if (numbers.length >= 2) {
+    const num1 = numberToSpanishWords(numbers[0]);
+    const num2 = numberToSpanishWords(numbers[1]);
+    return 'de ' + num1 + ' a ' + num2 + ' ' + currency + (period ? ' ' + period : '');
+  } else if (numbers.length === 1) {
+    const num1 = numberToSpanishWords(numbers[0]);
+    return num1 + ' ' + currency + (period ? ' ' + period : '');
+  }
+
+  return clean;
+}
+
+// =========================================================================
 // WEB SPEECH API: TEXT-TO-SPEECH (TTS SÍNTESIS DE VOZ HUMANA)
 // =========================================================================
 function speakJobText(jobId) {
@@ -764,11 +889,14 @@ function speakJobText(jobId) {
 
   stopSpeech();
 
-  const textToSpeak = `Oferta de empleo: ${job.title} en la empresa ${job.company}. 
-  Modalidad: Cien por ciento remoto. Salario aproximado: ${job.salary}. 
-  Afinidad con tu currículum: ${job.score} por ciento. 
-  Resumen del puesto: ${job.summary}. 
-  Habilidades requeridas: ${job.skills.join(', ')}.`;
+  const spokenSalary = formatMonetarySpeech(job.salary);
+  const textToSpeak = `Oferta laboral destacada: ${job.title} en la empresa ${job.company}.
+Modalidad de trabajo: Cien por ciento remoto internacional o local.
+Compensación salarial estimada: ${spokenSalary}.
+Nivel de compatibilidad con el perfil técnico de Juancito Peña: ${job.score} por ciento.
+Resumen del puesto: ${job.summary}.
+Habilidades y tecnologías requeridas: ${job.skills.slice(0, 6).join(', ')}.
+Integración de Inteligencia Artificial requerida: Ingeniería de prompts, desarrollo asistido por IA, agentes autónomos y análisis automatizado de datos.`;
 
   AppState.speechUtterance = new SpeechSynthesisUtterance(textToSpeak);
   AppState.speechUtterance.lang = 'es-ES';
