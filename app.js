@@ -501,7 +501,7 @@ function renderJobCards() {
         </div>
 
         <div class="job-card-actions">
-          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <div class="job-card-actions-left">
             <button class="btn-primary-action" onclick="openJobDetailsModal('${job.id}')">
               <i class="fa-solid fa-file-invoice"></i> Ver Detalles & Requisitos
             </button>
@@ -513,7 +513,7 @@ function renderJobCards() {
             </button>
           </div>
 
-          <div style="display: flex; gap: 0.5rem;">
+          <div class="job-card-actions-right">
             <button class="btn-secondary-action ${isSaved ? 'active-saved' : ''}" onclick="toggleSaveJob('${job.id}')" title="Guardar oferta">
               <i class="fa-${isSaved ? 'solid' : 'regular'} fa-bookmark"></i>
               <span>${isSaved ? 'Guardada' : 'Guardar'}</span>
@@ -522,9 +522,6 @@ function renderJobCards() {
               <i class="fa-${isApplied ? 'solid fa-check-double' : 'regular fa-circle-check'}"></i>
               <span>${isApplied ? 'Postulada' : 'Marcar'}</span>
             </button>
-            <a href="${job.url}" target="_blank" rel="noopener noreferrer" class="btn-secondary-action" style="text-decoration: none;" title="Abrir enlace externo">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
           </div>
         </div>
       </article>
@@ -584,17 +581,34 @@ function updateKPIs() {
   const remoteEl = document.getElementById('kpiRemoteOnly');
   const epicEl = document.getElementById('kpiEpicMatch');
   const savedEl = document.getElementById('kpiSavedCount');
+  const savedBadge = document.getElementById('savedCountBadge');
 
   if (totalEl) totalEl.textContent = AppState.jobs.length;
   if (remoteEl) remoteEl.textContent = AppState.jobs.filter(j => j.modality === 'remoto').length;
   if (epicEl) epicEl.textContent = AppState.jobs.filter(j => j.score >= 90).length;
   if (savedEl) savedEl.textContent = AppState.savedJobIds.size;
+  if (savedBadge) {
+    savedBadge.textContent = AppState.savedJobIds.size;
+    savedBadge.style.display = AppState.savedJobIds.size > 0 ? 'inline-flex' : 'none';
+  }
 }
 
 // =========================================================================
 // EVENT LISTENERS & CONTROLES DE FILTROS
 // =========================================================================
 function setupEventListeners() {
+  // Botón flotante volver arriba
+  window.addEventListener('scroll', () => {
+    const btnTop = document.getElementById('btnBackToTop');
+    if (btnTop) {
+      if (window.scrollY > 350) {
+        btnTop.classList.add('visible');
+      } else {
+        btnTop.classList.remove('visible');
+      }
+    }
+  }, { passive: true });
+
   // Input de búsqueda con debounce
   const searchInput = document.getElementById('searchInput');
   if (searchInput) {
