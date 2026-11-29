@@ -31,26 +31,27 @@
           <i class="fa-solid fa-radar"></i>
         </div>
         <div class="brand-info">
-          <h1>
-            JPV REMOTE RADAR
+          <div class="brand-title-row">
+            <h1>JPV RADAR</h1>
             <span class="pill-remote-guarantee">
               <i class="fa-solid fa-shield-check"></i> 100% REMOTO
             </span>
-          </h1>
-          <span class="brand-subtitle">Data • Business Intelligence • IA • Fullstack & Mobile</span>
+          </div>
+          <span class="brand-subtitle">Data • Business Intelligence • IA • Dev</span>
         </div>
       </a>
 
-      <nav aria-label="Navegación de cabecera" style="display: flex; align-items: center; gap: 0.75rem;">
-        <a href="#perfilSection" class="btn-secondary-action" style="text-decoration: none; font-size: 0.9rem; padding: 0.55rem 1rem;">
+      <nav class="header-nav" aria-label="Navegación de cabecera">
+        <a href="#perfilSection" class="header-nav-btn" title="Perfil profesional y portafolio de Juancito Peña">
           <i class="fa-solid fa-user-tie"></i>
-          <span class="hidden-sm">Perfil & Evidencia</span>
+          <span class="nav-label">Perfil</span>
         </a>
-        <button id="btnSavedQuick" class="btn-secondary-action" onclick="filterBySaved()" title="Ver ofertas guardadas" style="padding: 0.55rem 1rem;">
+        <button id="btnSavedQuick" class="header-nav-btn" onclick="filterBySaved()" title="Ver vacantes guardadas">
           <i class="fa-solid fa-bookmark" style="color: var(--amber-warning);"></i>
-          <span class="hidden-sm">Guardadas</span>
+          <span class="nav-label">Guardadas</span>
+          <span id="savedCountBadge" class="nav-badge" style="display:none;">0</span>
         </button>
-        <button id="btnThemeToggle" class="btn-secondary-action" style="padding: 0.55rem 0.85rem;" aria-label="Cambiar tema de color">
+        <button id="btnThemeToggle" class="header-nav-btn theme-toggle-btn" aria-label="Cambiar tema de color" title="Alternar tema claro / oscuro">
           <i class="fa-solid fa-moon"></i>
         </button>
       </nav>
@@ -466,29 +467,10 @@
     </div>
   </div>
 
-  <!-- =========================================================================
-       THUMB ZONE - NAVEGACIÓN MÓVIL INFERIOR FIJA
-       ========================================================================= -->
-  <nav class="bottom-nav-mobile" aria-label="Navegación móvil inferior">
-    <div class="bottom-nav-inner">
-      <a href="#radarSection" class="bottom-nav-item active" onclick="resetAllFilters()">
-        <i class="fa-solid fa-radar"></i>
-        <span>Radar</span>
-      </a>
-      <a href="#selectModality" class="bottom-nav-item">
-        <i class="fa-solid fa-sliders"></i>
-        <span>Filtros</span>
-      </a>
-      <a href="javascript:void(0)" class="bottom-nav-item" onclick="filterBySaved()">
-        <i class="fa-solid fa-bookmark"></i>
-        <span>Guardadas</span>
-      </a>
-      <a href="#perfilSection" class="bottom-nav-item">
-        <i class="fa-solid fa-user-tie"></i>
-        <span>Perfil</span>
-      </a>
-    </div>
-  </nav>
+  <!-- BOTÓN FLOTANTE VOLVER ARRIBA -->
+  <button id="btnBackToTop" class="btn-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Volver arriba" title="Subir al radar">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
 
   <!-- SCRIPTS DE DATOS Y LÓGICA -->
   <script src="jobs_data.js"></script>
