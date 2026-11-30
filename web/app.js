@@ -12,7 +12,7 @@ const AppState = {
     search: '',
     modality: 'remoto',      // ⭐ 100% Remoto por defecto
     geoScope: 'todos',        // Nacional, LATAM, Internacional
-    language: 'espanol',      // ⭐ Español por defecto
+    language: 'todos',        // ⭐ Todos los idiomas por defecto (Español e Inglés Técnico)
     jobType: 'todos',         // Jornada completa, contrato, etc.
     roleCategory: 'todos',    // 8 roles clave
     scoreMin: 0,              // Match mínimo
@@ -220,9 +220,9 @@ async function loadAllJobSources() {
   showLoader(true);
   let liveJobs = [];
 
-  // 1. Usar la base de datos curada de alta calidad
+  // 1. Usar la base de datos curada de alta calidad MAPEADA al modelo reactivo
   if (typeof SEED_JOBS !== 'undefined' && Array.isArray(SEED_JOBS)) {
-    liveJobs = [...SEED_JOBS];
+    liveJobs = SEED_JOBS.map(j => mapLocalEngineJob(j));
   }
 
   // 2. Intentar cargar el archivo JSON del motor local Python si existe
@@ -291,23 +291,30 @@ async function loadAllJobSources() {
 
 // Mapeador del Engine Python Local
 function mapLocalEngineJob(j) {
-  const role = j.role_category ? j.role_category.toLowerCase() : detectRoleCategory(j.title, j.tags || []);
+  let role = j.role_category ? j.role_category.toLowerCase() : detectRoleCategory(j.title, j.tags || []);
+  if (role === 'desarrollador') role = 'analista_desarrollador';
   const dateInfo = formatJobDate(null, j.published_exact, j.published_relative);
+  const title = j.title || 'Posición Remota';
+  const desc = j.description || '';
+  const loc = j.location || '100% Remoto (Worldwide)';
+  const lang = j.language || detectLanguage(title + ' ' + desc, loc);
+  const geo = j.geo_scope || detectGeoScope(loc);
+
   return {
-    id: j.id,
-    title: j.title,
+    id: String(j.id),
+    title: title,
     company: j.company || 'Empresa Internacional',
     companyLogo: j.company_logo || 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=100&h=100&fit=crop',
-    location: j.location || '100% Remoto (Worldwide)',
-    geoScope: detectGeoScope(j.location || ''),
+    location: loc,
+    geoScope: geo,
     modality: 'remoto',
-    language: detectLanguage(j.title + ' ' + (j.description || '')),
-    jobType: 'full-time',
+    language: lang,
+    jobType: j.job_type || 'full-time',
     roleCategory: role,
-    priorityRank: j.priority_rank || 1,
+    priorityRank: j.priority_rank || getPriorityRank(role),
     salary: j.salary || '$4,800 - $7,500 USD / mes',
-    salaryMin: 4800,
-    salaryMax: 7500,
+    salaryMin: j.salary_min || 4800,
+    salaryMax: j.salary_max || 7500,
     score: j.score || 95,
     matchLabel: j.badge_label || `Match Épico (${j.score || 95}%)`,
     publishedExact: dateInfo.exact,
@@ -317,11 +324,12 @@ function mapLocalEngineJob(j) {
     source: j.publisher_entity || 'Motor de Ingesta JPV',
     sourceApi: j.source_api || 'Direct ATS / Verified Enterprise',
     contactEmail: j.contact_email || extractOrInferContactEmail(j),
+    hasDirectEmail: j.has_direct_email === true,
     contactChannel: j.contact_channel || 'Departamento de Selección y Reclutamiento',
     url: j.url || 'https://remotive.com',
-    summary: sanitizeText(j.description).slice(0, 240) + '...',
-    description: sanitizeText(j.description),
-    skills: j.matched_skills || ['SQL', 'Power BI', 'Python', 'Prompt Engineering'],
+    summary: sanitizeText(desc).slice(0, 240) + '...',
+    description: sanitizeText(desc),
+    skills: j.matched_skills || j.tags || ['SQL', 'Power BI', 'Python', 'Prompt Engineering'],
     experienceLevel: 'Senior',
     benefits: ['100% Remoto', 'Compensación en USD', 'Horarios flexibles']
   };
@@ -547,11 +555,16 @@ function detectGeoScope(loc) {
   return 'internacional';
 }
 
-function detectLanguage(text) {
-  const lower = text.toLowerCase();
-  const spanishHits = ['analista', 'datos', 'experiencia', 'empresa', 'remoto', 'diseñar', 'crear', 'conocimiento', 'requisitos', 'funciones', 'español'];
+function detectLanguage(text, location = '') {
+  const lower = (text + ' ' + location).toLowerCase();
+  const spanishHits = [
+    'analista', 'datos', 'experiencia', 'empresa', 'remoto', 'diseñar', 'crear',
+    'conocimiento', 'requisitos', 'funciones', 'español', 'remota', 'trabajo',
+    'negocio', 'tecnología', 'spanish', 'latam', 'latin america', 'mexico', 'argentina',
+    'colombia', 'spain', 'españa', 'chile', 'peru'
+  ];
   const count = spanishHits.filter(w => lower.includes(w)).length;
-  if (count >= 3) return 'espanol';
+  if (count >= 2 || lower.includes('spanish') || lower.includes('español')) return 'espanol';
   return 'ingles_tecnico';
 }
 
@@ -607,18 +620,20 @@ function applyFilters() {
 
   AppState.filteredJobs = AppState.jobs.filter(job => {
     // 1. Búsqueda de Texto
-    if (f.search.trim() !== '') {
+    if (f.search && f.search.trim() !== '') {
       const q = f.search.toLowerCase().trim();
-      const matchSearch = job.title.toLowerCase().includes(q) ||
-                          job.company.toLowerCase().includes(q) ||
-                          job.description.toLowerCase().includes(q) ||
-                          job.skills.some(s => s.toLowerCase().includes(q));
+      const matchSearch = (job.title || '').toLowerCase().includes(q) ||
+                          (job.company || '').toLowerCase().includes(q) ||
+                          (job.description || '').toLowerCase().includes(q) ||
+                          ((job.skills || []).some(s => s.toLowerCase().includes(q)));
       if (!matchSearch) return false;
     }
 
     // 2. Modalidad (Default: Remoto)
-    if (f.modality !== 'todos' && job.modality !== f.modality) {
-      return false;
+    if (f.modality !== 'todos') {
+      const isRemote = (job.modality === 'remoto') || ((job.location || '').toLowerCase().includes('remot'));
+      if (f.modality === 'remoto' && !isRemote) return false;
+      if (f.modality !== 'remoto' && job.modality !== f.modality) return false;
     }
 
     // 3. Alcance Geográfico
@@ -626,9 +641,11 @@ function applyFilters() {
       return false;
     }
 
-    // 4. Idioma (Default: Español)
-    if (f.language !== 'todos' && job.language !== f.language) {
-      return false;
+    // 4. Idioma (Default: Todos los idiomas)
+    if (f.language !== 'todos') {
+      if (job.language !== f.language) {
+        return false;
+      }
     }
 
     // 5. Tipo de Jornada
@@ -637,12 +654,17 @@ function applyFilters() {
     }
 
     // 6. Rol Profesional
-    if (f.roleCategory !== 'todos' && job.roleCategory !== f.roleCategory) {
-      return false;
+    if (f.roleCategory !== 'todos') {
+      const targetRole = f.roleCategory.toLowerCase();
+      const currentRole = (job.roleCategory || '').toLowerCase();
+      const matchRole = currentRole === targetRole ||
+        (targetRole === 'analista_desarrollador' && currentRole === 'desarrollador') ||
+        (targetRole === 'desarrollador' && currentRole === 'analista_desarrollador');
+      if (!matchRole) return false;
     }
 
     // 7. Match Mínimo
-    if (f.scoreMin > 0 && job.score < f.scoreMin) {
+    if (f.scoreMin > 0 && (job.score || 0) < f.scoreMin) {
       return false;
     }
 
@@ -823,7 +845,7 @@ function renderTechBadge(skill) {
   const s = skill.toLowerCase().trim();
   let iconClass = 'fa-solid fa-code';
   let brandClass = '';
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const isDark = (document.documentElement && document.documentElement.getAttribute('data-theme') === 'dark') || AppState.theme === 'dark';
 
   if (isDark) {
     // EN MODO OSCURO: PROHIBIDO AZUL O MORADO SOBRE NEGRO.
@@ -1003,9 +1025,9 @@ function setupEventListeners() {
 function resetAllFilters() {
   AppState.filters = {
     search: '',
-    modality: 'remoto',      // Inmutable: 100% Remoto por defecto
+    modality: 'remoto',      // 100% Remoto por defecto
     geoScope: 'todos',
-    language: 'espanol',      // Inmutable: Español por defecto
+    language: 'todos',       // Todos los idiomas por defecto
     jobType: 'todos',
     roleCategory: 'todos',
     scoreMin: 0,
@@ -1020,7 +1042,7 @@ function resetAllFilters() {
   if (sMod) sMod.value = 'remoto';
 
   const sLang = document.getElementById('selectLanguage');
-  if (sLang) sLang.value = 'espanol';
+  if (sLang) sLang.value = 'todos';
 
   const sGeo = document.getElementById('selectGeo');
   if (sGeo) sGeo.value = 'todos';
