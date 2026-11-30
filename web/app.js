@@ -820,18 +820,38 @@ function renderTechBadge(skill) {
   const s = skill.toLowerCase().trim();
   let iconClass = 'fa-solid fa-code';
   let brandClass = '';
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
-  if (s.includes('power bi')) { iconClass = 'fa-solid fa-chart-simple'; brandClass = 'color: #D97706;'; }
-  else if (s.includes('sql') || s.includes('server')) { iconClass = 'fa-solid fa-database'; brandClass = 'color: #DC2626;'; }
-  else if (s.includes('python')) { iconClass = 'fa-brands fa-python'; brandClass = 'color: #0284C7;'; }
-  else if (s.includes('excel')) { iconClass = 'fa-solid fa-file-excel'; brandClass = 'color: #16A34A;'; }
-  else if (s.includes('flutter')) { iconClass = 'fa-solid fa-mobile-screen-button'; brandClass = 'color: #0891B2;'; }
-  else if (s.includes('react')) { iconClass = 'fa-brands fa-react'; brandClass = 'color: #0284C7;'; }
-  else if (s.includes('.net') || s.includes('c#')) { iconClass = 'fa-solid fa-microchip'; brandClass = 'color: #7C3AED;'; }
-  else if (s.includes('git') || s.includes('github')) { iconClass = 'fa-brands fa-github'; brandClass = 'color: #0F172A;'; }
-  else if (s.includes('fabric') || s.includes('azure') || s.includes('cloud')) { iconClass = 'fa-solid fa-cloud'; brandClass = 'color: #2563EB;'; }
-  else if (s.includes('ai') || s.includes('llm') || s.includes('gemini')) { iconClass = 'fa-solid fa-brain'; brandClass = 'color: #9333EA;'; }
-  else if (s.includes('pricing') || s.includes('sap') || s.includes('facturación')) { iconClass = 'fa-solid fa-receipt'; brandClass = 'color: #D97706;'; }
+  if (isDark) {
+    // EN MODO OSCURO: PROHIBIDO AZUL O MORADO SOBRE NEGRO.
+    // Solo se utilizan colores luminosos accesibles: Cyan (#00F0FF), Amarillo (#FFE600), Esmeralda (#10B981) o Blanco (#FFFFFF)
+    if (s.includes('power bi')) { iconClass = 'fa-solid fa-chart-simple'; brandClass = 'color: #FFE600;'; }
+    else if (s.includes('sql') || s.includes('server')) { iconClass = 'fa-solid fa-database'; brandClass = 'color: #FF3366;'; }
+    else if (s.includes('python')) { iconClass = 'fa-brands fa-python'; brandClass = 'color: #00F0FF;'; }
+    else if (s.includes('excel')) { iconClass = 'fa-solid fa-file-excel'; brandClass = 'color: #10B981;'; }
+    else if (s.includes('flutter')) { iconClass = 'fa-solid fa-mobile-screen-button'; brandClass = 'color: #00F0FF;'; }
+    else if (s.includes('react')) { iconClass = 'fa-brands fa-react'; brandClass = 'color: #00F0FF;'; }
+    else if (s.includes('.net') || s.includes('c#')) { iconClass = 'fa-solid fa-microchip'; brandClass = 'color: #FFE600;'; }
+    else if (s.includes('git') || s.includes('github')) { iconClass = 'fa-brands fa-github'; brandClass = 'color: #FFFFFF;'; }
+    else if (s.includes('fabric') || s.includes('azure') || s.includes('cloud')) { iconClass = 'fa-solid fa-cloud'; brandClass = 'color: #00F0FF;'; }
+    else if (s.includes('ai') || s.includes('llm') || s.includes('gemini')) { iconClass = 'fa-solid fa-brain'; brandClass = 'color: #FFE600;'; }
+    else if (s.includes('pricing') || s.includes('sap') || s.includes('facturación')) { iconClass = 'fa-solid fa-receipt'; brandClass = 'color: #FFE600;'; }
+    else { iconClass = 'fa-solid fa-code'; brandClass = 'color: #00F0FF;'; }
+  } else {
+    // EN MODO CLARO: Colores sólidos y de alto contraste (Cero tonos tenues)
+    if (s.includes('power bi')) { iconClass = 'fa-solid fa-chart-simple'; brandClass = 'color: #B45309;'; }
+    else if (s.includes('sql') || s.includes('server')) { iconClass = 'fa-solid fa-database'; brandClass = 'color: #DC2626;'; }
+    else if (s.includes('python')) { iconClass = 'fa-brands fa-python'; brandClass = 'color: #0044CC;'; }
+    else if (s.includes('excel')) { iconClass = 'fa-solid fa-file-excel'; brandClass = 'color: #047857;'; }
+    else if (s.includes('flutter')) { iconClass = 'fa-solid fa-mobile-screen-button'; brandClass = 'color: #0284C7;'; }
+    else if (s.includes('react')) { iconClass = 'fa-brands fa-react'; brandClass = 'color: #0044CC;'; }
+    else if (s.includes('.net') || s.includes('c#')) { iconClass = 'fa-solid fa-microchip'; brandClass = 'color: #B45309;'; }
+    else if (s.includes('git') || s.includes('github')) { iconClass = 'fa-brands fa-github'; brandClass = 'color: #000000;'; }
+    else if (s.includes('fabric') || s.includes('azure') || s.includes('cloud')) { iconClass = 'fa-solid fa-cloud'; brandClass = 'color: #0044CC;'; }
+    else if (s.includes('ai') || s.includes('llm') || s.includes('gemini')) { iconClass = 'fa-solid fa-brain'; brandClass = 'color: #047857;'; }
+    else if (s.includes('pricing') || s.includes('sap') || s.includes('facturación')) { iconClass = 'fa-solid fa-receipt'; brandClass = 'color: #B45309;'; }
+    else { iconClass = 'fa-solid fa-code'; brandClass = 'color: #000000;'; }
+  }
 
   return `
     <span class="tech-badge">
@@ -1094,15 +1114,15 @@ function openJobDetailsModal(jobId) {
         </div>
         <div class="modal-meta-item">
           <span class="modal-meta-label"><i class="fa-regular fa-calendar-check"></i> Fecha de Publicación</span>
-          <span class="modal-meta-value">${dateInfo.exact} <span style="font-weight: 600; color: var(--text-muted);">(${dateInfo.relative})</span></span>
+          <span class="modal-meta-value">${dateInfo.exact} <span style="font-weight: 700;">(${dateInfo.relative})</span></span>
         </div>
         <div class="modal-meta-item">
           <span class="modal-meta-label"><i class="fa-solid fa-bullhorn"></i> Entidad / Portal Publicador</span>
-          <span class="modal-meta-value" style="color: #2563EB;">${publisherName}</span>
+          <span class="modal-meta-value modal-meta-publisher">${publisherName}</span>
         </div>
         <div class="modal-meta-item">
           <span class="modal-meta-label"><i class="fa-solid fa-bolt"></i> API & Motor de Ingesta</span>
-          <span class="modal-meta-value" style="color: #7C3AED;">${apiName}</span>
+          <span class="modal-meta-value modal-meta-api">${apiName}</span>
         </div>
         <div class="modal-meta-item" style="grid-column: 1 / -1;">
           <span class="modal-meta-label"><i class="fa-solid fa-address-card"></i> Contacto Directo de Reclutamiento / HR</span>
@@ -1113,7 +1133,7 @@ function openJobDetailsModal(jobId) {
             <button class="btn-copy-email" onclick="copyContactEmail(event, '${email}')" title="Copiar correo al portapapeles">
               <i class="fa-regular fa-copy"></i> Copiar Correo
             </button>
-            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Canal: ${job.contactChannel || 'Atracción de Talento y Selección Directa'}</span>
+            <span style="font-size: 0.88rem; font-weight: 700;">Canal: ${job.contactChannel || 'Atracción de Talento y Selección Directa'}</span>
           </div>
         </div>
       </div>

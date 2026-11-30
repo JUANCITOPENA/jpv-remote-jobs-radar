@@ -7,37 +7,37 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
 
 :root {
-  /* 60% Color Dominante (Lienzo descansado, cero deslumbramiento) */
-  --bg-canvas: #F8FAFC;
+  /* 60% Color Dominante (Lienzo de alto contraste, cero tonos lavados) */
+  --bg-canvas: #FFFFFF;
   --bg-card: #FFFFFF;
-  --bg-card-subtle: #F1F5F9;
+  --bg-card-subtle: #F8FAFC;
   
-  /* 30% Color Estructural (Bordes limpios y textos de alto contraste) */
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
-  --border-subtle: #E2E8F0;
-  --border-strong: #CBD5E1;
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
-  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
-  --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+  /* 30% Color Estructural: CERO GRISES, CERO MUTED, CERO TENUE (100% NEGRO PURO EN MODO CLARO) */
+  --text-primary: #000000;
+  --text-secondary: #000000;
+  --text-muted: #000000;
+  --border-subtle: #000000;
+  --border-strong: #000000;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.16);
   
-  /* 10% Color de Acento Semántico (Llamadas a la acción y estados) */
-  --primary-blue: #2563EB;        /* Azul corporativo: Confianza y tecnología */
-  --primary-blue-hover: #1D4ED8;
+  /* 10% Color de Acento Semántico de Máximo Contraste (WCAG 2.2 AAA) */
+  --primary-blue: #0044CC;
+  --primary-blue-hover: #002E8A;
   --primary-blue-subtle: #EFF6FF;
   
-  --success-green: #10B981;       /* Verde: Sello 100% Remoto, crecimiento y éxito */
-  --success-green-hover: #059669;
+  --success-green: #047857;
+  --success-green-hover: #065F46;
   --success-green-subtle: #ECFDF5;
   
-  --amber-warning: #F59E0B;       /* Ámbar: Atención sin alarmismo */
+  --amber-warning: #B45309;
   --amber-subtle: #FFFBEB;
   
-  --danger-red: #EF4444;          /* Rojo: Errores o descartes, uso moderado */
+  --danger-red: #DC2626;
   --danger-subtle: #FEF2F2;
 
-  --purple-accent: #8B5CF6;       /* Púrpura: Inteligencia Artificial y Cloud */
+  --purple-accent: #6B21A8;
   --purple-subtle: #F5F3FF;
   
   /* Tipografía */
@@ -53,31 +53,40 @@
   --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Modo Oscuro Suave (Sin negros puros cansados, cumple directiva #121826) */
+/* Modo Oscuro de Máximo Contraste (Cero grises, Cero Azul o Morado sobre Negro) */
 [data-theme="dark"] {
-  --bg-canvas: #0B0F19;
-  --bg-card: #151D2F;
-  --bg-card-subtle: #1E293B;
+  --bg-canvas: #000000;
+  --bg-card: #0A0E17;
+  --bg-card-subtle: #121826;
   
-  --text-primary: #F8FAFC;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
-  --border-subtle: #1E293B;
-  --border-strong: #334155;
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+  /* TEXTO EN MODO OSCURO: 100% BLANCO PURO (CERO GRISES O MUTED) */
+  --text-primary: #FFFFFF;
+  --text-secondary: #FFFFFF;
+  --text-muted: #FFFFFF;
+  --border-subtle: #374151;
+  --border-strong: #4B5563;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.75);
+  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.9);
   
-  --primary-blue: #3B82F6;
-  --primary-blue-hover: #60A5FA;
-  --primary-blue-subtle: #1E3A8A;
+  /* EN MODO OSCURO: PROHIBIDO TEXTO AZUL O MORADO SOBRE NEGRO.
+     Se sustituyen por Cyan Eléctrico (#00F0FF) y Amarillo Brillante (#FFE600) de alta legibilidad */
+  --primary-blue: #00F0FF;
+  --primary-blue-hover: #38BDF8;
+  --primary-blue-subtle: rgba(0, 240, 255, 0.15);
   
-  --success-green: #34D399;
-  --success-green-hover: #10B981;
-  --success-green-subtle: #064E3B;
+  --success-green: #10B981;
+  --success-green-hover: #34D399;
+  --success-green-subtle: rgba(16, 185, 129, 0.15);
   
-  --amber-warning: #FBBF24;
-  --amber-subtle: #78350F;
+  --amber-warning: #FFE600;
+  --amber-subtle: rgba(255, 230, 0, 0.15);
+
+  --danger-red: #FF3366;
+  --danger-subtle: rgba(255, 51, 102, 0.15);
+
+  --purple-accent: #FFE600;
+  --purple-subtle: rgba(255, 230, 0, 0.15);
 }
 
 /* =========================================================================
@@ -1705,15 +1714,15 @@ body {
 .fw-bold { font-weight: 700 !important; }
 .text-white { color: #FFFFFF !important; }
 .text-dark { color: #000000 !important; }
-.text-secondary { color: #64748B !important; }
+.text-secondary { color: var(--text-primary) !important; font-weight: 600 !important; }
 .text-danger { color: #DC2626 !important; }
-.text-primary { color: #0D6EFD !important; }
-.text-warning { color: #F59E0B !important; }
-.text-success { color: #16A34A !important; }
+.text-primary { color: #0044CC !important; }
+.text-warning { color: #B45309 !important; }
+.text-success { color: #047857 !important; }
 .badge { display: inline-block; padding: 0.35em 0.65em; font-size: 0.78em; font-weight: 700; line-height: 1; text-align: center; white-space: nowrap; vertical-align: baseline; border-radius: 0.375rem; }
 .bg-dark { background-color: #000000 !important; }
 .bg-danger { background-color: #DA291C !important; }
-.bg-primary { background-color: #0D6EFD !important; }
+.bg-primary { background-color: #0044CC !important; }
 .bg-warning { background-color: #FFC107 !important; }
 .border-dark { border-color: #000000 !important; }
 .border-2 { border-width: 2px !important; }
@@ -1723,5 +1732,380 @@ body {
 .fs-2 { font-size: 2rem !important; }
 .fs-6 { font-size: 1rem !important; }
 .small { font-size: 0.875em; }
+
+/* =========================================================================
+   GOBERNANZA ESTRICTA WCAG 2.2 AAA & CERO TEXTOS AZUL/MORADO EN MODO OSCURO
+   ========================================================================= */
+/* MODO CLARO: CERO GRISES, CERO MUTED, CERO TEXTOS TENUES (100% NEGRO) */
+body, p, span, small, label, h1, h2, h3, h4, h5, h6, strong, em {
+  color: var(--text-primary);
+}
+
+.company-name-row, .company-name-row span {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+.job-description-paragraph {
+  color: #000000 !important;
+  font-weight: 600 !important;
+}
+
+.date-pill {
+  color: #000000 !important;
+  border: 1.5px solid #000000 !important;
+  background-color: #F8FAFC !important;
+}
+
+.date-pill small {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+.publisher-pill {
+  color: #0044CC !important;
+  background-color: #EFF6FF !important;
+  border: 1.5px solid #0044CC !important;
+  font-weight: 800 !important;
+}
+
+.api-pill {
+  color: #6B21A8 !important;
+  background-color: #F5F3FF !important;
+  border: 1.5px solid #6B21A8 !important;
+  font-weight: 800 !important;
+}
+
+.modal-meta-publisher {
+  color: #0044CC !important;
+  font-weight: 800 !important;
+}
+
+.modal-meta-api {
+  color: #6B21A8 !important;
+  font-weight: 800 !important;
+}
+
+.modal-meta-label {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+.modal-meta-value {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+#totalJobsCount {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+/* =========================================================================
+   BLINDAJE TOTAL DE MODO OSCURO (PROHIBIDO AZUL O MORADO EN FONDO NEGRO)
+   ========================================================================= */
+[data-theme="dark"] body {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .job-card {
+  background-color: #0A0E17 !important;
+  border: 2px solid #374151 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7) !important;
+}
+
+[data-theme="dark"] .job-card h2,
+[data-theme="dark"] .job-card p,
+[data-theme="dark"] .job-description-paragraph,
+[data-theme="dark"] .company-name-row span,
+[data-theme="dark"] .company-pill,
+[data-theme="dark"] #totalJobsCount {
+  color: #FFFFFF !important;
+}
+
+/* En Modo Oscuro: El Portal Publicador NUNCA es Azul; se ilumina en Cyan Eléctrico */
+[data-theme="dark"] .publisher-pill,
+[data-theme="dark"] .modal-meta-publisher {
+  color: #00F0FF !important;
+  background-color: rgba(0, 240, 255, 0.15) !important;
+  border: 1.5px solid #00F0FF !important;
+  font-weight: 800 !important;
+}
+
+/* En Modo Oscuro: La API NUNCA es Morada; se ilumina en Amarillo Brillante */
+[data-theme="dark"] .api-pill,
+[data-theme="dark"] .modal-meta-api {
+  color: #FFE600 !important;
+  background-color: rgba(255, 230, 0, 0.15) !important;
+  border: 1.5px solid #FFE600 !important;
+  font-weight: 800 !important;
+}
+
+/* Fecha y píldoras en Modo Oscuro */
+[data-theme="dark"] .date-pill {
+  background-color: #121826 !important;
+  border: 1.5px solid #374151 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .date-pill small {
+  color: #00F0FF !important;
+  font-weight: 800 !important;
+}
+
+/* Chips de Metadatos en Modo Oscuro */
+[data-theme="dark"] .meta-chip {
+  background-color: #121826 !important;
+  border: 1.5px solid #374151 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="dark"] .meta-chip i {
+  color: #00F0FF !important;
+}
+
+[data-theme="dark"] .meta-chip.remote {
+  background-color: rgba(16, 185, 129, 0.18) !important;
+  border-color: #10B981 !important;
+  color: #34D399 !important;
+}
+
+[data-theme="dark"] .meta-chip.remote i {
+  color: #34D399 !important;
+}
+
+[data-theme="dark"] .meta-chip.lang {
+  background-color: rgba(255, 230, 0, 0.15) !important;
+  border-color: #FFE600 !important;
+  color: #FFE600 !important;
+}
+
+[data-theme="dark"] .meta-chip.lang i {
+  color: #FFE600 !important;
+}
+
+/* Ticker Cambiario en Modo Oscuro */
+[data-theme="dark"] .exchange-rate-banner {
+  background-color: #0A0E17 !important;
+  border: 2px solid #374151 !important;
+}
+
+[data-theme="dark"] .ticker-currency-chip {
+  background-color: #121826 !important;
+  border-color: #374151 !important;
+}
+
+[data-theme="dark"] .ticker-currency-chip .curr-pair {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="dark"] .ticker-currency-chip .curr-val {
+  color: #00F0FF !important;
+  font-weight: 900 !important;
+}
+
+[data-theme="dark"] .ticker-currency-chip.highlight .curr-val {
+  color: #FFE600 !important;
+}
+
+[data-theme="dark"] .ticker-badge {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+[data-theme="dark"] .ticker-source-tag {
+  color: #FFFFFF !important;
+}
+
+/* Bento Cards en Modo Oscuro */
+[data-theme="dark"] .bento-card {
+  background-color: #0A0E17 !important;
+  border: 2px solid #374151 !important;
+}
+
+[data-theme="dark"] .bento-label {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="dark"] .bento-value {
+  color: #FFFFFF !important;
+  font-weight: 900 !important;
+}
+
+/* Barra de Contacto Directo en Modo Oscuro */
+[data-theme="dark"] .direct-contact-bar {
+  background: rgba(16, 185, 129, 0.15) !important;
+  border: 1.5px solid #10B981 !important;
+}
+
+[data-theme="dark"] .contact-label {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+[data-theme="dark"] .btn-email-link {
+  background-color: #10B981 !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+[data-theme="dark"] .btn-email-link:hover {
+  background-color: #34D399 !important;
+  color: #000000 !important;
+}
+
+[data-theme="dark"] .btn-copy-email {
+  background-color: #121826 !important;
+  border-color: #374151 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="dark"] .btn-copy-email:hover {
+  border-color: #00F0FF !important;
+  color: #00F0FF !important;
+}
+
+/* Modal en Modo Oscuro */
+[data-theme="dark"] .modal-window {
+  background-color: #0A0E17 !important;
+  border: 2px solid #374151 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .modal-header {
+  border-bottom-color: #374151 !important;
+}
+
+[data-theme="dark"] .modal-header h2,
+[data-theme="dark"] #modalCompanyName {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .modal-meta-box {
+  background-color: #121826 !important;
+  border-color: #374151 !important;
+}
+
+[data-theme="dark"] .modal-meta-label {
+  color: #FFE600 !important;
+  font-weight: 800 !important;
+}
+
+[data-theme="dark"] .modal-meta-value {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="dark"] .modal-body,
+[data-theme="dark"] .modal-body h3,
+[data-theme="dark"] .modal-body div,
+[data-theme="dark"] .modal-body p,
+[data-theme="dark"] .modal-body li {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .modal-financial-box {
+  background: #121826 !important;
+  border-color: #FFE600 !important;
+}
+
+[data-theme="dark"] .fin-card.base .fin-label,
+[data-theme="dark"] .fin-card.converted .fin-label {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .fin-card.base .fin-value {
+  color: #FFE600 !important;
+}
+
+[data-theme="dark"] .fin-card.converted .fin-value {
+  color: #34D399 !important;
+}
+
+[data-theme="dark"] .fin-card.base .fin-sub,
+[data-theme="dark"] .fin-card.converted .fin-sub {
+  color: #FFFFFF !important;
+}
+
+/* Tech Badges en Modo Oscuro */
+[data-theme="dark"] .tech-badge {
+  background-color: #121826 !important;
+  border-color: #374151 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .tech-badge span {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+/* Tarjeta del Autor y Footer en Modo Oscuro */
+[data-theme="dark"] .footer-profile-card {
+  background-color: #0A0E17 !important;
+  border: 2.5px solid #FFFFFF !important;
+  box-shadow: 6px 6px 0px #FFFFFF !important;
+}
+
+[data-theme="dark"] .footer-profile-card h4,
+[data-theme="dark"] .footer-profile-card p,
+[data-theme="dark"] .footer-profile-card h6,
+[data-theme="dark"] .footer-profile-card small {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .footer-profile-card img {
+  border-color: #FFFFFF !important;
+  box-shadow: 3px 3px 0px #FFFFFF !important;
+}
+
+[data-theme="dark"] .tech-pill {
+  background-color: #121826 !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #FFFFFF !important;
+  box-shadow: 2px 2px 0px #FFFFFF !important;
+}
+
+[data-theme="dark"] .social-btn {
+  background-color: #121826 !important;
+  border: 2px solid #FFFFFF !important;
+  box-shadow: 3px 3px 0px #FFFFFF !important;
+}
+
+[data-theme="dark"] .social-btn i {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .social-btn i.bi-youtube {
+  color: #FF3366 !important;
+}
+
+[data-theme="dark"] .footer-official {
+  background-color: #000000 !important;
+  border-top: 3px solid #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .footer-official strong,
+[data-theme="dark"] .footer-official p {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .footer-official a {
+  color: #00F0FF !important;
+}
+
+/* Enlaces generales en Modo Oscuro: Jamás Azul ni Morado */
+[data-theme="dark"] a:not(.btn-primary-action):not(.btn-direct-apply):not(.btn-secondary-action):not(.social-btn):not(.btn-email-link) {
+  color: #00F0FF !important;
+}
+
+[data-theme="dark"] a:hover {
+  color: #FFE600 !important;
+}
 
 
