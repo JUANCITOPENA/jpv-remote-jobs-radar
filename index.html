@@ -43,6 +43,10 @@
       </a>
 
       <nav class="header-nav" aria-label="Navegación de cabecera">
+        <button id="btnSyncRadar" class="header-nav-btn sync-btn" onclick="syncRadarLive(true)" title="Sincronizar y actualizar vacantes en vivo">
+          <i class="fa-solid fa-arrows-rotate" id="syncIcon"></i>
+          <span class="nav-label">Sincronizar</span>
+        </button>
         <a href="#perfilSection" class="header-nav-btn" title="Perfil profesional y portafolio de Juancito Peña">
           <i class="fa-solid fa-user-tie"></i>
           <span class="nav-label">Perfil</span>
@@ -296,6 +300,9 @@
 
       <!-- Contenedor de Tarjetas Generadas Dinámicamente -->
       <div id="jobCardsList" class="job-cards-container" aria-live="polite"></div>
+
+      <!-- Barra de Paginación Inteligente y Responsive -->
+      <div id="paginationControls" class="pagination-controls-wrapper"></div>
     </section>
 
     <!-- =========================================================================

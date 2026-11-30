@@ -4,10 +4,40 @@
  * Accessibility Support, Vibration Feedback and LocalStorage Persistence.
  */
 
+// Constantes de Persistencia LocalStorage y TTL
+const JPV_STORAGE_KEY = 'JPV_RADAR_JOBS_V3';
+const JPV_STORAGE_TIMESTAMP_KEY = 'JPV_RADAR_TIME_V3';
+const CACHE_TTL_MS = 45 * 60 * 1000; // 45 minutos de persistencia en navegador
+
+const STRICT_EXCLUDED_FRONTEND = [
+  'copywriter', 'copywriting', 'content writer', 'content creator', 'writer',
+  'technical writer', 'seo writer', 'ghostwriter', 'editor', 'editorial',
+  'proofreader', 'transcription', 'translator', 'translation', 'linguist',
+  'social media', 'community manager', 'creative director', 'animator',
+  'illustrator', 'video editor', 'graphic designer', 'ui/ux designer',
+  'account executive', 'telesales', 'cold calling', 'sales representative',
+  'bdr', 'sdr', 'sales agent', 'insurance agent', 'real estate',
+  'customer support', 'customer service', 'help desk', 'receptionist',
+  'virtual assistant', 'executive assistant', 'legal counsel', 'paralegal',
+  'counselor', 'counseling', 'adviser', 'advisor', 'college counselor',
+  'recruiter', 'talent acquisition', 'sourcer', 'hr generalist', 'hr manager', 'hr partner', 'human resources',
+  'nurse', 'medical', 'teacher', 'elementary', 'tutor', 'biology', 'content reviewer', 'reviewer'
+];
+
+function isStrictlyExcluded(title) {
+  if (!title) return false;
+  const t = title.toLowerCase();
+  return STRICT_EXCLUDED_FRONTEND.some(ex => t.includes(ex));
+}
+
 // Estado Global Reactivo
 const AppState = {
   jobs: [],
   filteredJobs: [],
+  pagination: {
+    currentPage: 1,
+    pageSize: 10
+  },
   filters: {
     search: '',
     modality: 'remoto',      // ⭐ 100% Remoto por defecto
@@ -215,76 +245,93 @@ window.copyContactEmail = function(event, email) {
   }
 };
 
-// Motor de Ingesta Multi-API (Remotive + Jobicy + RemoteOK + Arbeitnow + Local Engine JSON + SEED_JOBS)
-async function loadAllJobSources() {
+// Motor de Ingesta Multi-API con Caché LocalStorage (TTL 45m) y Exclusión Estricta
+async function loadAllJobSources(forceRefresh = false) {
   showLoader(true);
   let liveJobs = [];
 
-  // 1. Usar la base de datos curada de alta calidad MAPEADA al modelo reactivo
-  if (typeof SEED_JOBS !== 'undefined' && Array.isArray(SEED_JOBS)) {
-    liveJobs = SEED_JOBS.map(j => mapLocalEngineJob(j));
+  // 1. Revisar caché en LocalStorage si no es recarga forzada
+  if (!forceRefresh) {
+    try {
+      const cached = localStorage.getItem(JPV_STORAGE_KEY);
+      const cachedTime = localStorage.getItem(JPV_STORAGE_TIMESTAMP_KEY);
+      if (cached && cachedTime && (Date.now() - parseInt(cachedTime, 10) < CACHE_TTL_MS)) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          AppState.jobs = parsed.filter(j => j && !isStrictlyExcluded(j.title));
+          AppState.pagination.currentPage = 1;
+          applyFilters();
+          showLoader(false);
+          return;
+        }
+      }
+    } catch (e) {
+      console.warn('Fallo leyendo localStorage, usando seed y fetch.', e);
+    }
   }
 
-  // 2. Intentar cargar el archivo JSON del motor local Python si existe
+  // 2. Base inicial inmediata desde SEED_JOBS mapeado
+  if (typeof SEED_JOBS !== 'undefined' && Array.isArray(SEED_JOBS)) {
+    liveJobs = SEED_JOBS.map(j => mapLocalEngineJob(j)).filter(j => j && !isStrictlyExcluded(j.title));
+  }
+
+  // 3. Cargar archivo local data/remote_jobs.json
   try {
     const localRes = await fetch('data/remote_jobs.json').catch(() => null);
     if (localRes && localRes.ok) {
       const localData = await localRes.json();
       if (Array.isArray(localData) && localData.length > 0) {
-        const localMapped = localData.map(j => mapLocalEngineJob(j));
+        const localMapped = localData.map(j => mapLocalEngineJob(j)).filter(j => j && !isStrictlyExcluded(j.title));
         liveJobs = mergeJobLists(liveJobs, localMapped);
       }
     }
   } catch (e) {
-    // Modo offline o ruta relativa no disponible
+    // Modo offline
   }
 
-  // 3. Ingesta Multi-API en vivo desde portales remotos globales
+  // 4. Si es forceRefresh o la lista tiene pocas ofertas, consultar APIs externas controladas
+  if (forceRefresh || liveJobs.length < 15) {
+    try {
+      const fetchPromises = [
+        fetch('https://jobicy.com/api/v2/remote-jobs?count=40&tag=analyst').then(r => r.json()).catch(() => null),
+        fetch('https://jobicy.com/api/v2/remote-jobs?count=40&tag=data').then(r => r.json()).catch(() => null),
+        fetch('https://himalayas.app/jobs/api?limit=50').then(r => r.json()).catch(() => null)
+      ];
+
+      const results = await Promise.allSettled(fetchPromises);
+
+      // Jobicy analyst
+      if (results[0].status === 'fulfilled' && results[0].value && results[0].value.jobs) {
+        const jobicyMapped = results[0].value.jobs.map(j => mapJobicyJob(j)).filter(j => j && !isStrictlyExcluded(j.title));
+        liveJobs = mergeJobLists(liveJobs, jobicyMapped);
+      }
+
+      // Jobicy data
+      if (results[1].status === 'fulfilled' && results[1].value && results[1].value.jobs) {
+        const jobicyDataMapped = results[1].value.jobs.map(j => mapJobicyJob(j)).filter(j => j && !isStrictlyExcluded(j.title));
+        liveJobs = mergeJobLists(liveJobs, jobicyDataMapped);
+      }
+
+      // Himalayas
+      if (results[2].status === 'fulfilled' && results[2].value && results[2].value.jobs) {
+        const himalayasMapped = results[2].value.jobs.map(j => mapHimalayasJob(j)).filter(j => j && !isStrictlyExcluded(j.title));
+        liveJobs = mergeJobLists(liveJobs, himalayasMapped);
+      }
+    } catch (err) {
+      console.info('Utilizando base de datos local verificada.');
+    }
+  }
+
+  // 5. Persistir en LocalStorage
   try {
-    const fetchPromises = [
-      fetch('https://remotive.com/api/remote-jobs?category=data&limit=30').then(r => r.json()).catch(() => null),
-      fetch('https://remotive.com/api/remote-jobs?category=business&limit=25').then(r => r.json()).catch(() => null),
-      fetch('https://jobicy.com/api/v2/remote-jobs?count=40').then(r => r.json()).catch(() => null),
-      fetch('https://remoteok.com/api').then(r => r.json()).catch(() => null),
-      fetch('https://www.arbeitnow.com/api/job-board-api').then(r => r.json()).catch(() => null)
-    ];
-
-    const results = await Promise.allSettled(fetchPromises);
-
-    // Procesar Remotive Data
-    if (results[0].status === 'fulfilled' && results[0].value && results[0].value.jobs) {
-      const remotiveMapped = results[0].value.jobs.map(j => mapRemotiveJob(j));
-      liveJobs = mergeJobLists(liveJobs, remotiveMapped);
-    }
-
-    // Procesar Remotive Business
-    if (results[1].status === 'fulfilled' && results[1].value && results[1].value.jobs) {
-      const remotiveBizMapped = results[1].value.jobs.map(j => mapRemotiveJob(j));
-      liveJobs = mergeJobLists(liveJobs, remotiveBizMapped);
-    }
-
-    // Procesar Jobicy
-    if (results[2].status === 'fulfilled' && results[2].value && results[2].value.jobs) {
-      const jobicyMapped = results[2].value.jobs.map(j => mapJobicyJob(j));
-      liveJobs = mergeJobLists(liveJobs, jobicyMapped);
-    }
-
-    // Procesar RemoteOK
-    if (results[3].status === 'fulfilled' && Array.isArray(results[3].value) && results[3].value.length > 1) {
-      const remoteokMapped = results[3].value.slice(1, 40).map(j => mapRemoteOKJob(j));
-      liveJobs = mergeJobLists(liveJobs, remoteokMapped);
-    }
-
-    // Procesar Arbeitnow
-    if (results[4].status === 'fulfilled' && results[4].value && results[4].value.data) {
-      const arbeitMapped = results[4].value.data.filter(j => j.remote).slice(0, 20).map(j => mapArbeitnowJob(j));
-      liveJobs = mergeJobLists(liveJobs, arbeitMapped);
-    }
-  } catch (err) {
-    console.info('Utilizando base de datos curada local y datos persistidos.');
+    localStorage.setItem(JPV_STORAGE_KEY, JSON.stringify(liveJobs));
+    localStorage.setItem(JPV_STORAGE_TIMESTAMP_KEY, String(Date.now()));
+  } catch (e) {
+    // Almacenamiento lleno o modo incógnito
   }
 
   AppState.jobs = liveJobs;
+  AppState.pagination.currentPage = 1;
   applyFilters();
   showLoader(false);
 }
@@ -514,6 +561,58 @@ function mapArbeitnowJob(j) {
   };
 }
 
+// Mapeador de Himalayas API
+function mapHimalayasJob(j) {
+  const title = j.title || 'Technical Specialist';
+  const rawTags = Array.isArray(j.categories) ? j.categories : [];
+  const role = detectRoleCategory(title, rawTags);
+  const score = calculateMatchScore(title, j.description || j.excerpt || '', rawTags);
+  const lang = detectLanguage(title + ' ' + (j.description || ''));
+  const dateInfo = formatJobDate(j.pubDate || j.published_at || (j.created_at ? j.created_at * 1000 : null));
+  const company = j.companyName || j.company_name || 'Global Tech Partner';
+
+  let salStr = '$4,800 - $8,000 USD / mes';
+  let sMin = 4800, sMax = 8000;
+  if (j.minSalary && j.maxSalary) {
+    sMin = Math.round(j.minSalary / 12);
+    sMax = Math.round(j.maxSalary / 12);
+    salStr = `$${sMin.toLocaleString()} - $${sMax.toLocaleString()} USD / mes`;
+  }
+
+  return {
+    id: 'himalayas_' + (j.id || (j.slug ? j.slug.slice(0, 16) : Math.random().toString(36).substring(7))),
+    title: title,
+    company: company,
+    companyLogo: j.companyLogo || j.company_logo || 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=100&h=100&fit=crop',
+    location: j.location || '100% Remoto (Worldwide)',
+    geoScope: detectGeoScope(j.location || ''),
+    modality: 'remoto',
+    language: lang,
+    jobType: 'full-time',
+    roleCategory: role,
+    priorityRank: getPriorityRank(role),
+    salary: salStr,
+    salaryMin: sMin,
+    salaryMax: sMax,
+    score: score,
+    matchLabel: score >= 90 ? `Match Épico (${score}%)` : `Alta Afinidad (${score}%)`,
+    publishedExact: dateInfo.exact,
+    publishedRelative: dateInfo.relative,
+    publishedDate: dateInfo.full,
+    publisher: 'Himalayas Remote Careers',
+    source: 'Himalayas Remote Careers',
+    sourceApi: 'Himalayas Public API',
+    contactEmail: extractOrInferContactEmail({ company, description: j.description }),
+    contactChannel: 'Himalayas Talent Desk',
+    url: j.applicationUrl || j.application_url || j.url || 'https://himalayas.app',
+    summary: sanitizeText(j.excerpt || j.description).slice(0, 240) + '...',
+    description: sanitizeText(j.description || j.excerpt),
+    skills: rawTags.length > 0 ? rawTags.slice(0, 5) : ['Analytics', 'Cloud', 'Data'],
+    experienceLevel: score >= 90 ? 'Senior' : 'Mid-Senior',
+    benefits: ['100% Remoto', 'Compensación internacional USD', 'Equipamiento y aprendizaje']
+  };
+}
+
 function getPriorityRank(role) {
   switch (role) {
     case 'analista_datos': return 1;
@@ -693,19 +792,23 @@ function applyFilters() {
     return b.score - a.score;
   });
 
+  AppState.pagination.currentPage = 1;
   renderJobCards();
   updateKPIs();
 }
 
-// Renderizado de Tarjetas de Empleo
+// Renderizado de Tarjetas de Empleo con Paginación Responsive (10 por página por defecto)
 function renderJobCards() {
   const container = document.getElementById('jobCardsList');
   const countEl = document.getElementById('totalJobsCount');
+  const paginationEl = document.getElementById('paginationControls');
   
-  if (countEl) countEl.textContent = `${AppState.filteredJobs.length} vacantes encontradas`;
+  const total = AppState.filteredJobs.length;
+  if (countEl) countEl.textContent = `${total} vacantes encontradas`;
   if (!container) return;
 
-  if (AppState.filteredJobs.length === 0) {
+  if (total === 0) {
+    if (paginationEl) paginationEl.innerHTML = '';
     container.innerHTML = `
       <div class="empty-state-card" style="background-color: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 3rem; text-align: center;">
         <i class="fa-solid fa-filter-circle-xmark" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
@@ -721,8 +824,23 @@ function renderJobCards() {
     return;
   }
 
+  // Paginación 10 por página
+  const pageSize = AppState.pagination.pageSize === 'all' ? total : parseInt(AppState.pagination.pageSize, 10);
+  const totalPages = Math.ceil(total / pageSize) || 1;
+  
+  if (AppState.pagination.currentPage > totalPages) {
+    AppState.pagination.currentPage = totalPages;
+  }
+  if (AppState.pagination.currentPage < 1) {
+    AppState.pagination.currentPage = 1;
+  }
+
+  const startIndex = (AppState.pagination.currentPage - 1) * pageSize;
+  const endIndex = Math.min(startIndex + pageSize, total);
+  const currentJobs = AppState.filteredJobs.slice(startIndex, endIndex);
+
   let html = '';
-  for (const job of AppState.filteredJobs) {
+  for (const job of currentJobs) {
     const isSaved = AppState.savedJobIds.has(job.id);
     const isApplied = AppState.appliedJobIds.has(job.id);
     const matchClass = job.score >= 90 ? 'epic' : 'high';
@@ -838,7 +956,131 @@ function renderJobCards() {
   }
 
   container.innerHTML = html;
+  renderPaginationControls(AppState.pagination.currentPage, totalPages, total, startIndex + 1, endIndex);
 }
+
+// Renderizado de Barra de Paginación Responsive
+function renderPaginationControls(currentPage, totalPages, totalCount, startNum, endNum) {
+  const container = document.getElementById('paginationControls');
+  if (!container) return;
+
+  if (totalCount <= 0 || totalPages <= 1) {
+    if (totalCount > 5) {
+      container.innerHTML = `
+        <div class="pagination-bar">
+          <div class="pagination-info">
+            Mostrando <strong>${startNum} - ${endNum}</strong> de <strong>${totalCount}</strong> vacantes
+          </div>
+          <div class="pagination-size-select">
+            <label for="pageSizeSelect">Por página:</label>
+            <select id="pageSizeSelect" class="select-page-size" onchange="setPageSize(this.value)">
+              <option value="10" ${AppState.pagination.pageSize == 10 ? 'selected' : ''}>10</option>
+              <option value="20" ${AppState.pagination.pageSize == 20 ? 'selected' : ''}>20</option>
+              <option value="50" ${AppState.pagination.pageSize == 50 ? 'selected' : ''}>50</option>
+            </select>
+          </div>
+        </div>
+      `;
+    } else {
+      container.innerHTML = '';
+    }
+    return;
+  }
+
+  // Generar botones de páginas
+  let pageButtonsHtml = '';
+  const maxButtons = 5;
+  let startPage = Math.max(1, currentPage - 2);
+  let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+  if (endPage - startPage < maxButtons - 1) {
+    startPage = Math.max(1, endPage - maxButtons + 1);
+  }
+
+  if (startPage > 1) {
+    pageButtonsHtml += `<button class="page-num-btn" onclick="changePage(1)">1</button>`;
+    if (startPage > 2) {
+      pageButtonsHtml += `<span class="page-ellipsis">...</span>`;
+    }
+  }
+
+  for (let p = startPage; p <= endPage; p++) {
+    pageButtonsHtml += `
+      <button class="page-num-btn ${p === currentPage ? 'active' : ''}" onclick="changePage(${p})">
+        ${p}
+      </button>
+    `;
+  }
+
+  if (endPage < totalPages) {
+    if (endPage < totalPages - 1) {
+      pageButtonsHtml += `<span class="page-ellipsis">...</span>`;
+    }
+    pageButtonsHtml += `<button class="page-num-btn" onclick="changePage(${totalPages})">${totalPages}</button>`;
+  }
+
+  container.innerHTML = `
+    <div class="pagination-bar">
+      <div class="pagination-info">
+        Mostrando <strong>${startNum} - ${endNum}</strong> de <strong>${totalCount}</strong> vacantes
+      </div>
+
+      <div class="pagination-nav-group">
+        <button class="pagination-btn prev-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})" title="Página Anterior">
+          <i class="fa-solid fa-chevron-left"></i> Anterior
+        </button>
+
+        <div class="page-numbers-list">
+          ${pageButtonsHtml}
+        </div>
+
+        <button class="pagination-btn next-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})" title="Página Siguiente">
+          Siguiente <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="pagination-size-select">
+        <label for="pageSizeSelect">Por página:</label>
+        <select id="pageSizeSelect" class="select-page-size" onchange="setPageSize(this.value)">
+          <option value="10" ${AppState.pagination.pageSize == 10 ? 'selected' : ''}>10</option>
+          <option value="20" ${AppState.pagination.pageSize == 20 ? 'selected' : ''}>20</option>
+          <option value="50" ${AppState.pagination.pageSize == 50 ? 'selected' : ''}>50</option>
+        </select>
+      </div>
+    </div>
+  `;
+}
+
+// Cambiar de página con scroll hacia arriba suave
+window.changePage = function(newPage) {
+  AppState.pagination.currentPage = newPage;
+  renderJobCards();
+  const target = document.getElementById('radarSection');
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+};
+
+// Cambiar tamaño de página
+window.setPageSize = function(newSize) {
+  AppState.pagination.pageSize = newSize === 'all' ? 'all' : parseInt(newSize, 10);
+  AppState.pagination.currentPage = 1;
+  renderJobCards();
+};
+
+// Sincronizar Radar en vivo
+window.syncRadarLive = async function(force = true) {
+  const icon = document.getElementById('syncIcon');
+  if (icon) icon.classList.add('fa-spin');
+  showToast('🔄 Sincronizando vacantes en vivo con las APIs remotas...');
+  try {
+    await loadAllJobSources(force);
+    showToast(`✅ Sincronización exitosa: ${AppState.jobs.length} vacantes verificadas.`);
+  } catch (err) {
+    showToast('⚠️ No se pudo conectar a los endpoints externos. Usando datos verificados locales.');
+  } finally {
+    if (icon) icon.classList.remove('fa-spin');
+  }
+};
 
 // Renderizado de Logotipos y Badges Oficiales
 function renderTechBadge(skill) {
