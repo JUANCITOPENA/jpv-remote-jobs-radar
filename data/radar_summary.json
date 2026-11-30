@@ -141,20 +141,20 @@
     ],
     "min_salary_desired": 3500
   },
-  "last_sync": "2026-11-30T02:11:42.390201+00:00",
-  "total_jobs": 29,
+  "last_sync": "2026-11-30T04:12:15.969351+00:00",
+  "total_jobs": 140,
   "counts_by_role": {
-    "analista_datos": 2,
-    "analista_comercial": 3,
+    "analista_datos": 3,
+    "analista_comercial": 43,
     "bi_analyst": 2,
-    "ingeniero_datos": 7,
-    "cientifico_datos": 1,
-    "experto_bd": 1,
-    "experto_ia": 1,
-    "desarrollador": 12
+    "ingeniero_datos": 17,
+    "cientifico_datos": 5,
+    "experto_bd": 0,
+    "experto_ia": 4,
+    "desarrollador": 66
   },
-  "tier_s": 17,
-  "tier_a": 6,
+  "tier_s": 67,
+  "tier_a": 26,
   "critical_alert": {
     "id": "remotive_1749306",
     "title": "Freelance Copywriter",
@@ -174,8 +174,9 @@
     "published_relative": "Hace 28 días",
     "publisher_entity": "Remotive Remote Talent Network",
     "source_api": "Remotive API v2",
-    "contact_email": "careers@coalitiontechnologies.com",
-    "contact_channel": "Talent Acquisition & Careers (coalitiontechnologies.com)",
+    "contact_email": null,
+    "has_direct_email": false,
+    "contact_channel": "Portal Oficial ATS de Coalition Technologies  (Formulario de Selección)",
     "role_category": "ANALISTA_DATOS",
     "priority_rank": 1,
     "score": 99,
@@ -183,8 +184,8 @@
     "badge_label": "🔥 MATCH ÉPICO (99%)",
     "badge_color": "#FF2A55",
     "matched_skills": [
-      "AI",
-      "EXCEL"
+      "EXCEL",
+      "AI"
     ]
   }
 }
