@@ -1,5 +1,5 @@
 # 📌 CHECKPOINT MAESTRO: JPV REMOTE CAREER RADAR PRO (WEB ENTERPRISE & PWA)
-**Fecha de Actualización:** 29 de Noviembre de 2026, 17:03 AST  
+**Fecha de Actualización:** 30 de Noviembre de 2026, 19:45 AST  
 **Autor & Arquitecto:** Ing. Juancito Peña Vizcaíno ([@JUANCITOPENA](https://github.com/JUANCITOPENA) / [@JuancitoDevV](https://youtube.com/@JuancitoDevV))  
 **Estado:** 🟢 100% Funcional, Estable, Auditado y Desplegado en Producción en GitHub Pages y Local.
 
@@ -11,70 +11,64 @@
 | :--- | :--- | :--- |
 | **Producción en vivo (GitHub Pages)** | [https://juancitopena.github.io/jpv-remote-jobs-radar/](https://juancitopena.github.io/jpv-remote-jobs-radar/) | Despliegue en la nube, accesible desde cualquier teléfono o PC |
 | **Repositorio Oficial de GitHub** | [https://github.com/JUANCITOPENA/jpv-remote-jobs-radar](https://github.com/JUANCITOPENA/jpv-remote-jobs-radar) | Código fuente oficial sincronizado en ramas `main` y `gh-pages` |
-| **Directorio Local de Trabajo** | `C:\Users\User\Desktop\CARPETA DE TRABAJO DE ANTIGRAVITY CLI-JPV\jpv_remote_jobs_app` | Archivos fuente (`web/`, `build/web/`) |
-| **Servidor Local Activo** | [http://localhost:8080](http://localhost:8080) | Servidor Python HTTP sirviendo `build/web` (Task en background) |
-| **Script de Lanzamiento Rápido** | `C:\Users\User\Desktop\CARPETA DE TRABAJO DE ANTIGRAVITY CLI-JPV\jpv_remote_jobs_app\ABRIR_APP_RADAR.bat` | Ejecutable bat para abrir la app con un doble clic |
+| **Directorio Local de Trabajo** | `C:\Users\User\Desktop\CARPETA DE TRABAJO DE ANTIGRAVITY CLI-JPV\jpv_remote_jobs_app` | Archivos fuente (`web/`, `build/web/`, `radar_engine/`) |
+| **Servidor Local Activo** | [http://localhost:8080](http://localhost:8080) | Servidor Python HTTP sirviendo `build/web` (Task daemon en background) |
+| **Script de Lanzamiento Rápido** | `ABRIR_APP_RADAR.bat` | Ejecutable bat para abrir la app con un doble clic |
 
 ---
 
-## 🧠 2. ARQUITECTURA Y CARACTERÍSTICAS COMPLETADAS
+## 🧠 2. HITOS TÉCNICOS ALCANZADOS (30 DE NOVIEMBRE 2026)
 
-### A. Prioridad y Jerarquía de Vacantes (Regla Inmutable)
-1. **Prioridad 1**: Analista de Datos (`analista_datos`, Match 98%).
-2. **Prioridad 2**: Analista Comercial & Revenue Ops (`analista_comercial`, Match 96%).
-3. **Prioridad 3**: Inteligencia de Negocios (BI) / Power BI & Fabric (`bi_analyst`, Match 95%).
-4. **Prioridad 4**: Ingeniero de Datos & Cloud Pipelines (`ingeniero_datos`, Match 94%).
-5. **Prioridad 5**: Científico de Datos & Machine Learning (`cientifico_datos`, Match 90%).
-6. **Prioridad 6**: Experto en Bases de Datos & SQL Architect (`experto_bd`, Match 93%).
-7. **Prioridad 7**: Experto en IA Aplicada, LLMs & Agentes (`experto_ia`, Match 93%).
-8. **Prioridad 8 (ÚLTIMO LUGAR)**: Analista Desarrollador Full-Stack, Flutter, .NET, React, Mobile (`analista_desarrollador`).
-* **Componente de IA Transversal**: El 100% de las vacantes integra obligatoriamente **IA + Prompt Engineering**, desarrollo asistido por IA y flujos con agentes autónomos.
+### A. Filtrado Estricto del Perfil Profesional y Jerarquía Canónica
+- **Erradicación Total de Ofertas Ajenas**: Se implementó la regla defensiva `STRICT_EXCLUDED_KEYWORDS` y `isStrictlyExcluded()` para descartar de raíz roles no técnicos (copywriters, content writers, profesores, tutores, psicólogos, enfermeros, reclutadores o comerciales telefónicos).
+- **Jerarquía Técnica por Rangos de Prioridad**:
+  1. **Prioridad 1**: *Data Analyst* (Power BI, DAX, SQL, Excel, Reporting, Métricas de Negocio).
+  2. **Prioridad 2**: *Analista Comercial / RevOps* (Pricing, Sales Ops, Facturación, Inventario, KPIs Comerciales).
+  3. **Prioridad 3**: *BI Specialist* (Microsoft Fabric, Tabular, Modelos en Estrella Kimball, DAX iterativo, Power Query M).
+  4. **Prioridad 4**: *Ingeniero de Datos* (ETL, Pipelines, Snowflake, Databricks, Azure).
+  5. **Prioridad 5**: *Científico de Datos* (Python, Pandas, Scikit-Learn, Modelos Predictivos, Machine Learning).
+  6. **Prioridad 6**: *Administrador y Arquitecto de Bases de Datos (DBA)* (SQL Server, T-SQL, PostgreSQL, MySQL).
+  7. **Prioridad 7**: *Especialista en IA & Prompt Engineering* (LLMs, RAG, Agentes Autónomos, Automatizaciones).
+  8. **Prioridad 8 (Al fondo del listado)**: *Desarrollo de Software Afín* (C#, .NET, MAUI, Flutter, React, Next.js, Web APIs).
+- **100% Remoto Exclusivo**: Todas las ofertas se verifican como trabajo remoto global (Worldwide, LATAM o US Remote).
 
-### B. Filtros Inteligentes por Defecto
-* **Modalidad**: **100% Remoto** por defecto estricto.
-* **Idioma**: **Español** por defecto estricto (con opción para elegir inglés técnico o avanzado).
-* **Alcances Geográficos**: Nacional (República Dominicana), Regional (LATAM), Internacional (Worldwide / US Remote).
-* **Jornadas**: Full-time, Contrato / Contractor, Tiempo Parcial, Freelance.
+### B. Paginación Dinámica 10x Responsive y Navegación Fija (`Sticky`)
+- **Paginación 10x**: Listado paginado a 10 vacantes por página por defecto, con selector interactivo para 10, 20 o 50 vacantes.
+- **Navegación Ergonómica**: Botones `Anterior`, `Siguiente`, lista de botones numerados con elipsis (`...`), e indicador de posición: `Mostrando 1 - 10 de 79 vacantes`.
+- **Desplazamiento Suave**: Al cambiar de página, la pantalla se traslada de forma suave (*smooth scroll*) al encabezado del listado (`#radarSection`).
+- **Cabecera Fija (`Sticky Navigation`)**: Se mantiene anclada con efecto translúcido `backdrop-filter: blur(12px)` para acceso permanente al buscador y filtros.
 
-### C. Motor Cambiario en Tiempo Real y Salarios en Doble Moneda
-* **Conexión en Vivo con Mercado Oficial**: Sincronización en tiempo real vía API (`open.er-api.com/v6/latest/USD`) con referencia del **Banco Central de la República Dominicana**, **Banreservas** y **Google Finance**:
-  * `1 USD = RD$ 60.50 DOP`
-  * `1 EUR = RD$ 63.80 DOP`
-* **Cinta Financiera Superior (*Live Ticker*)**: Muestra la tasa cambiaria activa con indicador de pulso verde.
-* **Desglose Dual en Tarjetas y Modal**:
-  * En Dólares: `$4,800 - $7,200 USD / mes` ➔ `≈ RD$ 290,400 - RD$ 435,600 DOP / mes` *(Tasa: RD$ 60.50)*.
-  * En Pesos Dominicanos: `RD$ 250,000 - RD$ 380,000 / mes` ➔ `≈ $4,132 - $6,281 USD / mes`.
-  * En Euros: `€5,000 - €7,500 EUR / mes` ➔ `≈ RD$ 319,000 - RD$ 478,500 DOP / mes` *(Tasa: RD$ 63.80)*.
-* **Caja Financiera Ejecutiva**: Presente dentro de cada modal con división visual por moneda de pago y moneda local.
+### C. Caché Inteligente en `LocalStorage` con TTL de 45 Minutos
+- **Clave de Persistencia**: `JPV_RADAR_JOBS_V3` con marca temporal `JPV_RADAR_JOBS_TIMESTAMP_V3`.
+- **Cero Fallos de Peticiones GET / CORS**: La recarga de la página recupera las vacantes desde la caché del navegador en <5 ms, protegiendo las cuotas de red.
+- **Botón `Sincronizar` en la Cabecera**: Permite al usuario forzar la actualización en vivo contra las 6 APIs externas con animación de rotación (`fa-spin`) y avisos Toast.
 
-### D. Enlaces Reales de Postulación Directa
-* Cada oferta cuenta con un botón de llamada a la acción destacado **`Postular Directo ↗`** (`.btn-direct-apply`) que abre en una nueva pestaña (`target="_blank" rel="noopener noreferrer"`) los portales oficiales de talento y contratación de empresas reales:
-  - BairesDev, Mercado Libre, Ambev / Cervecería Nacional Dominicana, Cervecería Vegana, Globant, EPAM Systems, Canonical, Automattic, Percona, Scale AI, Vercel, Toptal, Remotive y Arbeitnow.
+### D. Gobernanza de Contraste Cromático WCAG 2.2 AAA
+- **Modo Claro**: Fondos limpios `#FFFFFF` y `#F8FAFC`, tipografía `#0F172A`, badges oscuros de alto contraste.
+- **Modo Oscuro Corregido**: Eliminación total de texto azul, morado o negro sobre fondos oscuros. Se utilizan acentos luminosos accesibles (`#00F0FF`, `#FFE600`, `#10B981`, `#FFFFFF`).
 
-### E. Motor Fonético Maestro de Pronunciación (Web Speech API TTS)
-* Función `numberToSpanishWords(n)` que pronuncia con precisión matemática y concordancia gramatical: unidades, decenas, centenas, unidades de mil, decenas de mil, centenas de mil, y millones en español.
-* Función `formatDualMonetarySpeech(salaryStr, rates)` que enuncia **ambas monedas de forma natural**:
-  * *«Salario estimado: de cuatro mil ochocientos a siete mil doscientos dólares estadounidenses mensuales, equivalente a aproximadamente doscientos noventa mil cuatrocientos a cuatrocientos treinta y cinco mil seiscientos pesos dominicanos según la tasa oficial de cambio...»*
-
-### F. Rediseño Responsive Mobile-First Profesional (Zero Horizontal Scroll)
-* **Eliminación Total de Desbordamiento Horizontal**: `html, body { overflow-x: hidden; width: 100%; max-width: 100vw; }`.
-* **Erradicación de Carruseles con Scroll Forzado**: Los chips de categorías (`.role-pills-carousel`) ahora se envuelven de forma natural (`flex-wrap: wrap`), sin rieles horizontales molestos.
-* **Menú Superior Compacto y Ergonómico**: Los botones se adaptan a píldoras táctiles con iconos (38x38px touch targets) sin romper el ancho de pantalla.
-* **Eliminación del Bottom Bar Invasivo**: Sustituido por un botón flotante inteligente de retorno rápido (`#btnBackToTop`).
-* **Grillas Adaptativas**:
-  - Ticker de tasas: 1 a 3 columnas automáticas.
-  - Bento KPIs: 2 columnas en móvil, 4 en desktop.
-  - Filtros: 1 columna en móvil, 2 en tablet, 4 en desktop.
-  - Tarjetas de empleo: botones a ancho completo en móviles pequeños para ergonomía de una sola mano.
+### E. Integración Canónica del Footer Oficial JPV
+- Incorporación del componente canónico del Ing. Juancito Peña Vizcaíno con bio profesional, badges de especialidad, ecosistema de tecnologías con iconos Devicon y enlaces institucionales.
 
 ---
 
-## 📋 3. INSTRUCCIONES PARA CONTINUAR EN LA PRÓXIMA SESIÓN
-1. **Para abrir la app localmente:**
-   - Ejecutar el script `ABRIR_APP_RADAR.bat` o navegar a `http://localhost:8080`.
-2. **Para verificar el despliegue en la nube:**
-   - Visitar `https://juancitopena.github.io/jpv-remote-jobs-radar/`.
-3. **Próximas mejoras planificadas:**
-   - Notificaciones Push locales (PWA Service Worker) al detectar nuevas vacantes con afinidad > 95%.
-   - Descarga directa de carta de presentación personalizada (*Cover Letter*) en PDF autogenerada según el puesto seleccionado.
-   - Historial de postulaciones con notas de seguimiento de entrevistas.
+## 🛠️ 3. INSTRUCCIONES PARA CONTINUAR LA SESIÓN FUTURA
+
+1. **Servidor Local**:
+   - Si no está corriendo, ejecutar:
+     ```powershell
+     cd "C:\Users\User\Desktop\CARPETA DE TRABAJO DE ANTIGRAVITY CLI-JPV\jpv_remote_jobs_app"
+     python -m http.server 8080 --directory build\web
+     ```
+   - O hacer doble clic en `ABRIR_APP_RADAR.bat`.
+
+2. **Ingesta de Nuevas Vacantes**:
+   - Para re-ejecutar el crawler Python con las 6 APIs y refrescar `data/remote_jobs.json` y `web/jobs_data.js`:
+     ```powershell
+     python radar_engine/job_radar_engine.py
+     ```
+
+3. **Próximas Mejoras Planificadas**:
+   - Generador automático de Carta de Presentación (*Cover Letter*) en PDF ajustada al ATS de la vacante.
+   - PWA con Service Worker para notificaciones push cuando aparezcan nuevas vacantes de afinidad > 95%.
+   - Filtro avanzado de rango salarial por slider en DOP/USD.
