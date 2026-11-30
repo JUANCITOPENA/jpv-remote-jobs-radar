@@ -189,21 +189,16 @@ function formatJobDate(dateVal, exactParam, relParam) {
   return { exact, relative: rel, full: `${exact} (${rel})` };
 }
 
-// Extracción o inferencia de correo corporativo directo de atracción de talento
+// Extracción de correo corporativo directo si está publicado legítimamente (Cero inventos)
 function extractOrInferContactEmail(job) {
-  if (job.contactEmail && job.contactEmail.includes('@')) return job.contactEmail;
+  if (job.contactEmail && job.contactEmail.includes('@') && !job.contactEmail.includes('globalcareers.io')) return job.contactEmail;
   const desc = (job.description || '') + ' ' + (job.summary || '');
   const match = desc.match(/[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+/);
-  if (match && !match[0].includes('wix') && !match[0].includes('sentry') && !match[0].includes('example') && !match[0].includes('domain')) {
+  if (match && !match[0].includes('wix') && !match[0].includes('sentry') && !match[0].includes('example') && !match[0].includes('domain') && !match[0].includes('schema') && !match[0].includes('github')) {
     return match[0].toLowerCase();
   }
-  if (job.company) {
-    const cleanCo = job.company.toLowerCase().replace(/[^a-z0-9]/g, '');
-    if (cleanCo.length >= 3) {
-      return `talent@${cleanCo}.com`;
-    }
-  }
-  return 'talent@globalcareers.io';
+  // Si la empresa no publica correo directo, retorna null para indicar postulación en ATS oficial
+  return null;
 }
 
 // Copiar correo al portapapeles con toast animado
@@ -742,15 +737,23 @@ function renderJobCards() {
           </div>
         </div>
 
-        <!-- BARRA DE CONTACTO DIRECTO / CORREO RRHH -->
+        <!-- BARRA DE CONTACTO DIRECTO / CORREO RRHH O PORTAL ATS -->
         <div class="direct-contact-bar">
-          <span class="contact-label"><i class="fa-solid fa-address-card"></i> Contacto Directo RRHH:</span>
-          <a href="mailto:${email}?subject=${mailSubject}&body=${mailBody}" class="btn-email-link" title="Redactar correo formal inmediato a Recursos Humanos">
-            <i class="fa-solid fa-envelope"></i> ${email}
-          </a>
-          <button class="btn-copy-email" onclick="copyContactEmail(event, '${email}')" title="Copiar correo al portapapeles">
-            <i class="fa-regular fa-copy"></i> Copiar Correo
-          </button>
+          ${email ? `
+            <span class="contact-label"><i class="fa-solid fa-address-card"></i> Contacto Directo RRHH:</span>
+            <a href="mailto:${email}?subject=${mailSubject}&body=${mailBody}" class="btn-email-link" title="Redactar correo formal inmediato a Recursos Humanos">
+              <i class="fa-solid fa-envelope"></i> ${email}
+            </a>
+            <button class="btn-copy-email" onclick="copyContactEmail(event, '${email}')" title="Copiar correo al portapapeles">
+              <i class="fa-regular fa-copy"></i> Copiar Correo
+            </button>
+          ` : `
+            <span class="contact-label"><i class="fa-solid fa-building-circle-check text-success"></i> Canal de Selección:</span>
+            <span style="font-size: 0.88rem; font-weight: 700; color: var(--text-primary);">Formulario ATS Oficial (${publisherName})</span>
+            <a href="${job.url}" target="_blank" rel="noopener noreferrer" class="btn-email-link" style="background-color: #047857 !important;" title="Postular directamente en el formulario oficial">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Postular en ATS
+            </a>
+          `}
         </div>
 
         <div class="job-metadata-chips">
@@ -1125,15 +1128,20 @@ function openJobDetailsModal(jobId) {
           <span class="modal-meta-value modal-meta-api">${apiName}</span>
         </div>
         <div class="modal-meta-item" style="grid-column: 1 / -1;">
-          <span class="modal-meta-label"><i class="fa-solid fa-address-card"></i> Contacto Directo de Reclutamiento / HR</span>
+          <span class="modal-meta-label"><i class="fa-solid fa-address-card"></i> Canal de Selección & Contacto</span>
           <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.25rem;">
-            <a href="mailto:${email}?subject=${mailSubject}&body=${mailBody}" class="btn-email-link" title="Redactar correo a Recursos Humanos">
-              <i class="fa-solid fa-envelope"></i> ${email}
-            </a>
-            <button class="btn-copy-email" onclick="copyContactEmail(event, '${email}')" title="Copiar correo al portapapeles">
-              <i class="fa-regular fa-copy"></i> Copiar Correo
-            </button>
-            <span style="font-size: 0.88rem; font-weight: 700;">Canal: ${job.contactChannel || 'Atracción de Talento y Selección Directa'}</span>
+            ${email ? `
+              <a href="mailto:${email}?subject=${mailSubject}&body=${mailBody}" class="btn-email-link" title="Redactar correo a Recursos Humanos">
+                <i class="fa-solid fa-envelope"></i> ${email}
+              </a>
+              <button class="btn-copy-email" onclick="copyContactEmail(event, '${email}')" title="Copiar correo al portapapeles">
+                <i class="fa-regular fa-copy"></i> Copiar Correo
+              </button>
+              <span style="font-size: 0.88rem; font-weight: 700;">Canal: ${job.contactChannel || 'Atracción de Talento y Selección Directa'}</span>
+            ` : `
+              <span class="badge bg-success text-white py-1 px-2" style="font-size: 0.85rem;"><i class="fa-solid fa-building-circle-check"></i> Formulario ATS Oficial de ${job.company}</span>
+              <span style="font-size: 0.88rem; font-weight: 700;">Canal: ${job.contactChannel || 'Portal Oficial de Empleos'} (Sin intermediarios, registro directo)</span>
+            `}
           </div>
         </div>
       </div>
