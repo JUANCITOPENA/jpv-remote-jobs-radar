@@ -49,8 +49,8 @@ PROFILE_JPV = {
         ],
         "ANALISTA_COMERCIAL": [
             "commercial analyst", "analista comercial", "business analyst", "analista de negocio",
-            "sales analyst", "analista de ventas", "revenue analyst", "pricing", "commercial",
-            "sales operations", "revenue operations", "revops"
+            "sales analyst", "analista de ventas", "revenue analyst", "pricing analyst", "pricing enablement",
+            "sales operations", "revenue operations", "revops", "sales ops"
         ],
         "BI_ANALYST": [
             "bi analyst", "analista bi", "business intelligence", "power bi", "fabric",
@@ -65,8 +65,9 @@ PROFILE_JPV = {
             "predictive analyst", "scikit-learn", "ai scientist"
         ],
         "EXPERTO_BD": [
-            "database administrator", "dba", "sql architect", "database engineer",
-            "administrador de base de datos", "sql server architect", "postgresql expert"
+            "database administrator", "dba", "sql architect", "database engineer", "database developer",
+            "db developer", "sql developer", "db architect", "administrador de base de datos",
+            "sql server architect", "postgresql expert"
         ],
         "EXPERTO_IA": [
             "ai engineer", "prompt engineer", "ingeniero de ia", "llm specialist",
@@ -87,7 +88,9 @@ PROFILE_JPV = {
     },
     "eligible_locations": [
         "worldwide", "anywhere", "global", "latam", "latin america", "remote",
-        "dominican republic", "americas", "any", "all", "work from anywhere", "us remote"
+        "dominican republic", "americas", "any", "all", "work from anywhere", "us remote",
+        "brazil", "colombia", "argentina", "mexico", "chile", "peru", "spain", "españa",
+        "costa rica", "uruguay", "panama", "south america", "emea"
     ],
     "min_salary_desired": 3500,
 }
@@ -192,64 +195,98 @@ def flatten_tags(tags):
             flat.append(str(t))
     return flat
 
+STRICT_EXCLUDED_KEYWORDS = [
+    "copywriter", "copywriting", "content writer", "content creator", "writer",
+    "technical writer", "seo writer", "ghostwriter", "editor", "editorial",
+    "proofreader", "transcription", "translator", "translation", "linguist",
+    "social media", "community manager", "creative director", "animator",
+    "illustrator", "video editor", "graphic designer", "ui/ux designer",
+    "account executive", "telesales", "cold calling", "sales representative",
+    "bdr", "sdr", "sales agent", "insurance agent", "real estate",
+    "customer support", "customer service", "help desk", "receptionist",
+    "virtual assistant", "executive assistant", "legal counsel", "paralegal",
+    "counselor", "counseling", "adviser", "advisor", "college counselor",
+    "recruiter", "talent acquisition", "sourcer", "hr generalist", "hr manager", "hr partner", "human resources",
+    "nurse", "medical", "teacher", "elementary", "tutor", "biology", "content reviewer", "reviewer"
+]
+
+DEV_AFFINE_TERMS = [
+    "c#", ".net", "dotnet", "maui", "python", "react", "next.js", "nextjs",
+    "flutter", "dart", "sql", "full stack", "fullstack", "backend", "frontend",
+    "software engineer", "web developer", "api developer", "automation", "cloud"
+]
+
 def identify_role_category(title, description, tags):
     clean_tags = flatten_tags(tags)
-    text_corpus = f"{title} {' '.join(clean_tags)}".lower()
-    desc_sample = description[:400].lower()
-    
-    # Evaluar por estricto orden de prioridad JPV
-    # 1. Analista de Datos
+    title_lower = title.lower()
+    text_corpus = f"{title_lower} {' '.join(clean_tags).lower()}"
+    desc_sample = description[:500].lower() if description else ""
+
+    # 0. Exclusiones estrictas inmediatas
+    for ex in STRICT_EXCLUDED_KEYWORDS:
+        if ex in title_lower:
+            return None, None
+
+    # 1. Analista de Datos (Prioridad 1)
     for term in PROFILE_JPV["target_roles"]["ANALISTA_DATOS"]:
-        if term in text_corpus or term in desc_sample:
+        if term in title_lower or any(term in t.lower() for t in clean_tags):
             return "ANALISTA_DATOS", 1
-
-    # 2. Analista Comercial
-    for term in PROFILE_JPV["target_roles"]["ANALISTA_COMERCIAL"]:
-        if term in text_corpus or term in desc_sample:
-            return "ANALISTA_COMERCIAL", 2
-
-    # 3. BI Analyst
-    for term in PROFILE_JPV["target_roles"]["BI_ANALYST"]:
-        if term in text_corpus or term in desc_sample:
-            return "BI_ANALYST", 3
-            
-    # 4. Ingeniero de Datos
-    for term in PROFILE_JPV["target_roles"]["INGENIERO_DATOS"]:
-        if term in text_corpus or term in desc_sample:
-            return "INGENIERO_DATOS", 4
-
-    # 5. Científico de Datos
-    for term in PROFILE_JPV["target_roles"]["CIENTIFICO_DATOS"]:
-        if term in text_corpus or term in desc_sample:
-            return "CIENTIFICO_DATOS", 5
-
-    # 6. Experto en Bases de Datos
-    for term in PROFILE_JPV["target_roles"]["EXPERTO_BD"]:
-        if term in text_corpus or term in desc_sample:
-            return "EXPERTO_BD", 6
-
-    # 7. Experto en IA Aplicada
-    for term in PROFILE_JPV["target_roles"]["EXPERTO_IA"]:
-        if term in text_corpus or term in desc_sample:
-            return "EXPERTO_IA", 7
-            
-    # 8. Desarrollador (Al final)
-    for term in PROFILE_JPV["target_roles"]["DESARROLLADOR"]:
-        if term in text_corpus or term in desc_sample:
-            return "DESARROLLADOR", 8
-            
-    if "data" in text_corpus:
+    if any(k in title_lower for k in ["data analyst", "analista de datos", "sql analyst", "reporting analyst", "analytics analyst", "analytics", "data reporting"]):
         return "ANALISTA_DATOS", 1
-    elif any(w in text_corpus for w in ["commercial", "sales", "business", "pricing"]):
+    if "analyst" in title_lower and not any(k in title_lower for k in ["qa", "quality", "threat", "security", "support", "network", "system", "client", "sales", "revenue", "pricing", "commercial"]):
+        return "ANALISTA_DATOS", 1
+
+    # 2. Analista Comercial / Sales Ops / RevOps (Prioridad 2)
+    for term in PROFILE_JPV["target_roles"]["ANALISTA_COMERCIAL"]:
+        if term in title_lower or any(term in t.lower() for t in clean_tags):
+            return "ANALISTA_COMERCIAL", 2
+    if any(k in title_lower for k in ["commercial analyst", "sales ops", "revenue operations", "pricing analyst", "pricing enablement", "revops", "sales analyst", "vendor performance"]):
         return "ANALISTA_COMERCIAL", 2
-    elif any(w in text_corpus for w in ["power bi", "bi", "tableau", "dashboard"]):
+
+    # 3. BI Analyst / Inteligencia de Negocios (Prioridad 3)
+    for term in PROFILE_JPV["target_roles"]["BI_ANALYST"]:
+        if term in title_lower or any(term in t.lower() for t in clean_tags):
+            return "BI_ANALYST", 3
+    if any(k in title_lower for k in ["power bi", "business intelligence", "bi analyst", "tableau analyst", "tableau", "dax", "fabric", "looker"]):
         return "BI_ANALYST", 3
-    elif any(w in text_corpus for w in ["engineer", "etl", "pipeline"]):
+
+    # 4. Ingeniero de Datos (Prioridad 4)
+    for term in PROFILE_JPV["target_roles"]["INGENIERO_DATOS"]:
+        if term in title_lower or any(term in t.lower() for t in clean_tags):
+            return "INGENIERO_DATOS", 4
+    if any(k in title_lower for k in ["data engineer", "ingeniero de datos", "etl", "pipeline", "data warehouse", "lakehouse", "data architect", "databricks", "snowflake"]):
         return "INGENIERO_DATOS", 4
-    elif any(w in text_corpus for w in ["ai", "prompt", "llm", "agent"]):
+
+    # 5. Científico de Datos (Prioridad 5)
+    for term in PROFILE_JPV["target_roles"]["CIENTIFICO_DATOS"]:
+        if term in title_lower or any(term in t.lower() for t in clean_tags):
+            return "CIENTIFICO_DATOS", 5
+    if any(k in title_lower for k in ["data scientist", "cientifico de datos", "machine learning", "ml engineer", "model validation", "predictive"]):
+        return "CIENTIFICO_DATOS", 5
+
+    # 6. Experto en Bases de Datos / DBA (Prioridad 6)
+    for term in PROFILE_JPV["target_roles"]["EXPERTO_BD"]:
+        if term in title_lower or any(term in t.lower() for t in clean_tags):
+            return "EXPERTO_BD", 6
+    if any(k in title_lower for k in ["database administrator", "dba", "sql architect", "database engineer", "sql server", "postgresql", "mysql", "orioledb", "sql developer", "db developer"]):
+        return "EXPERTO_BD", 6
+
+    # 7. Experto en IA Aplicada (Prioridad 7)
+    for term in PROFILE_JPV["target_roles"]["EXPERTO_IA"]:
+        if term in title_lower or any(term in t.lower() for t in clean_tags):
+            return "EXPERTO_IA", 7
+    if any(k in title_lower for k in ["ai engineer", "prompt engineer", "llm specialist", "generative ai", "artificial intelligence", "agente"]):
         return "EXPERTO_IA", 7
-    else:
-        return "DESARROLLADOR", 8
+
+    # 8. Desarrollador (Prioridad 8 - Último lugar, y SOLO si es afín al stack de Juancito)
+    is_dev = any(d in title_lower for d in ["developer", "desarrollador", "software engineer", "full stack", "backend", "frontend", "programmer"])
+    if is_dev:
+        has_stack = any(s in text_corpus or s in desc_sample for s in DEV_AFFINE_TERMS)
+        if has_stack:
+            return "DESARROLLADOR", 8
+
+    # Si no encaja en ninguno de los 8 roles técnicos, se descarta (None, None)
+    return None, None
 
 def calculate_match_score(title, description, tags, location_str, salary_str, role_cat, priority_rank):
     score = 50
@@ -260,7 +297,8 @@ def calculate_match_score(title, description, tags, location_str, salary_str, ro
     title_lower = title.lower()
     
     # Bonificación por jerarquía de prioridad
-    score += (9 - priority_rank) * 3
+    p_rank = priority_rank if priority_rank is not None else 8
+    score += (9 - p_rank) * 3
     
     for kw, weight in PROFILE_JPV["high_value_skills"].items():
         if kw in title_lower:
@@ -308,13 +346,15 @@ def clean_html(text):
 def fetch_remotive_jobs():
     endpoints = [
         "https://remotive.com/api/remote-jobs?category=data&limit=50",
-        "https://remotive.com/api/remote-jobs?category=business&limit=50",
-        "https://remotive.com/api/remote-jobs?category=software-dev&limit=50",
-        "https://remotive.com/api/remote-jobs?search=data&limit=50",
-        "https://remotive.com/api/remote-jobs?search=analyst&limit=50",
+        "https://remotive.com/api/remote-jobs?search=data%20analyst&limit=50",
+        "https://remotive.com/api/remote-jobs?search=business%20analyst&limit=50",
+        "https://remotive.com/api/remote-jobs?search=power%20bi&limit=50",
         "https://remotive.com/api/remote-jobs?search=sql&limit=50",
         "https://remotive.com/api/remote-jobs?search=python&limit=50",
-        "https://remotive.com/api/remote-jobs?search=bi&limit=50"
+        "https://remotive.com/api/remote-jobs?search=database&limit=50",
+        "https://remotive.com/api/remote-jobs?search=etl&limit=50",
+        "https://remotive.com/api/remote-jobs?search=ai&limit=50",
+        "https://remotive.com/api/remote-jobs?category=software-dev&limit=40"
     ]
     jobs = []
     seen_ids = set()
@@ -342,6 +382,8 @@ def fetch_remotive_jobs():
             desc = clean_html(raw_desc)
             
             role_cat, priority_rank = identify_role_category(title, desc, tags)
+            if not role_cat:
+                continue
             score, tier, badge, color, matched = calculate_match_score(
                 title, desc, tags, loc_clean, salary, role_cat, priority_rank
             )
@@ -385,9 +427,12 @@ def fetch_remotive_jobs():
 def fetch_jobicy_jobs():
     endpoints = [
         "https://jobicy.com/api/v2/remote-jobs?count=50&industry=data-science",
-        "https://jobicy.com/api/v2/remote-jobs?count=50&industry=engineering",
-        "https://jobicy.com/api/v2/remote-jobs?count=50&industry=business",
-        "https://jobicy.com/api/v2/remote-jobs?count=50&tag=analyst"
+        "https://jobicy.com/api/v2/remote-jobs?count=50&tag=analyst",
+        "https://jobicy.com/api/v2/remote-jobs?count=50&tag=data",
+        "https://jobicy.com/api/v2/remote-jobs?count=50&tag=database",
+        "https://jobicy.com/api/v2/remote-jobs?count=50&tag=python",
+        "https://jobicy.com/api/v2/remote-jobs?count=50&geo=latam",
+        "https://jobicy.com/api/v2/remote-jobs?count=40&industry=engineering"
     ]
     jobs = []
     seen_ids = set()
@@ -415,6 +460,8 @@ def fetch_jobicy_jobs():
             desc = clean_html(raw_desc or item.get("jobExcerpt", ""))
             
             role_cat, priority_rank = identify_role_category(title, desc, tags)
+            if not role_cat:
+                continue
             salary = "Salario Internacional USD ($4,000 - $7,500/mes)"
             score, tier, badge, color, matched = calculate_match_score(
                 title, desc, tags, loc_clean, salary, role_cat, priority_rank
@@ -457,68 +504,86 @@ def fetch_jobicy_jobs():
 # 3. REMOTEOK API INGESTION
 # =========================================================================
 def fetch_remoteok_jobs():
-    url = "https://remoteok.com/api"
-    data = fetch_json(url)
+    urls = [
+        "https://remoteok.com/api",
+        "https://remoteok.com/api?tag=analyst",
+        "https://remoteok.com/api?tag=data",
+        "https://remoteok.com/api?tag=sql",
+        "https://remoteok.com/api?tag=python",
+        "https://remoteok.com/api?tag=bi"
+    ]
     jobs = []
-    if not data or not isinstance(data, list) or len(data) < 2:
-        return jobs
-        
-    for item in data[1:100]:
-        title = item.get("position", "")
-        company = item.get("company", "Tech Pioneer")
-        location_raw = item.get("location", "Worldwide")
-        is_eligible, loc_clean = is_remote_eligible(location_raw)
-        if not is_eligible:
+    seen_ids = set()
+    
+    for url in urls:
+        data = fetch_json(url)
+        if not data or not isinstance(data, list) or len(data) < 2:
             continue
             
-        tags = item.get("tags", [])
-        raw_desc = item.get("description", "")
-        desc = clean_html(raw_desc)
-        
-        role_cat, priority_rank = identify_role_category(title, desc, tags)
-        sal_min = item.get("salary_min", 0)
-        sal_max = item.get("salary_max", 0)
-        if sal_min and sal_max:
-            salary = f"${int(sal_min/12):,} - ${int(sal_max/12):,} USD / mes"
-        else:
-            salary = "$4,500 - $8,000 USD / mes"
+        for item in data[1:]:
+            item_id = item.get("id") or item.get("epoch")
+            if item_id in seen_ids:
+                continue
+            seen_ids.add(item_id)
             
-        score, tier, badge, color, matched = calculate_match_score(
-            title, desc, tags, loc_clean, salary, role_cat, priority_rank
-        )
-        if score < 45:
-            continue
+            title = item.get("position", "")
+            company = item.get("company", "Tech Pioneer")
+            location_raw = item.get("location", "Worldwide")
+            is_eligible, loc_clean = is_remote_eligible(location_raw, is_remote_flag=True)
+            if not is_eligible:
+                continue
+                
+            tags = item.get("tags", [])
+            raw_desc = item.get("description", "")
+            desc = clean_html(raw_desc)
             
-        pub_exact, pub_rel = format_date_and_relative(item.get("date") or item.get("epoch"))
-        apply_url = item.get("apply_url") or item.get("url", "https://remoteok.com")
-        c_email, c_channel, has_email = extract_contact_info(raw_desc, company, apply_url)
-        job_id = f"remoteok_{item.get('id', hashlib.md5(title.encode()).hexdigest()[:8])}"
-        
-        jobs.append({
-            "id": job_id,
-            "title": title,
-            "company": company,
-            "company_logo": item.get("logo") or item.get("company_logo", ""),
-            "url": apply_url,
-            "location": f"100% Remoto ({loc_clean})",
-            "salary": salary,
-            "tags": tags[:4] if tags else ["Tech", "Remote"],
-            "description": desc,
-            "published_exact": pub_exact,
-            "published_relative": pub_rel,
-            "publisher_entity": "RemoteOK Global Hub",
-            "source_api": "RemoteOK Realtime API",
-            "contact_email": c_email,
-            "has_direct_email": has_email,
-            "contact_channel": c_channel,
-            "role_category": role_cat,
-            "priority_rank": priority_rank,
-            "score": score,
-            "tier": tier,
-            "badge_label": badge,
-            "badge_color": color,
-            "matched_skills": matched
-        })
+            role_cat, priority_rank = identify_role_category(title, desc, tags)
+            if not role_cat:
+                continue
+                
+            sal_min = item.get("salary_min", 0)
+            sal_max = item.get("salary_max", 0)
+            if sal_min and sal_max:
+                salary = f"${int(sal_min/12):,} - ${int(sal_max/12):,} USD / mes"
+            else:
+                salary = "$4,500 - $8,000 USD / mes"
+                
+            score, tier, badge, color, matched = calculate_match_score(
+                title, desc, tags, loc_clean, salary, role_cat, priority_rank
+            )
+            if score < 45:
+                continue
+                
+            pub_exact, pub_rel = format_date_and_relative(item.get("date") or item.get("epoch"))
+            apply_url = item.get("apply_url") or item.get("url", "https://remoteok.com")
+            c_email, c_channel, has_email = extract_contact_info(raw_desc, company, apply_url)
+            job_id = f"remoteok_{item.get('id', hashlib.md5(title.encode()).hexdigest()[:8])}"
+            
+            jobs.append({
+                "id": job_id,
+                "title": title,
+                "company": company,
+                "company_logo": item.get("logo") or item.get("company_logo", ""),
+                "url": apply_url,
+                "location": f"100% Remoto ({loc_clean})",
+                "salary": salary,
+                "tags": tags[:4] if tags else ["Tech", "Remote"],
+                "description": desc,
+                "published_exact": pub_exact,
+                "published_relative": pub_rel,
+                "publisher_entity": "RemoteOK Global Hub",
+                "source_api": "RemoteOK Realtime API",
+                "contact_email": c_email,
+                "has_direct_email": has_email,
+                "contact_channel": c_channel,
+                "role_category": role_cat,
+                "priority_rank": priority_rank,
+                "score": score,
+                "tier": tier,
+                "badge_label": badge,
+                "badge_color": color,
+                "matched_skills": matched
+            })
     return jobs
 
 # =========================================================================
@@ -545,6 +610,8 @@ def fetch_arbeitnow_jobs():
         raw_desc = item.get("description", "")
         desc = clean_html(raw_desc)
         role_cat, priority_rank = identify_role_category(title, desc, tags)
+        if not role_cat:
+            continue
         salary = "Salario Internacional USD/EUR (€4,500 - €7,500/mes)"
         
         score, tier, badge, color, matched = calculate_match_score(
@@ -612,6 +679,8 @@ def fetch_himalayas_jobs():
         raw_desc = item.get("description", "")
         desc = clean_html(raw_desc or item.get("excerpt", ""))
         role_cat, priority_rank = identify_role_category(title, desc, tags)
+        if not role_cat:
+            continue
         
         sal_min = item.get("minSalary")
         sal_max = item.get("maxSalary")
@@ -702,6 +771,8 @@ def fetch_weworkremotely_jobs():
                     tags = [category_name, "Remote"]
                     
                     role_cat, priority_rank = identify_role_category(title, desc, tags)
+                    if not role_cat:
+                        continue
                     salary = "$4,800 - $7,500 USD / mes"
                     score, tier, badge, color, matched = calculate_match_score(
                         title, desc, tags, "100% Remoto (Worldwide)", salary, role_cat, priority_rank
@@ -900,7 +971,7 @@ def run_radar():
     verified_jobs = verify_urls_concurrently(raw_unique, max_workers=25)
     
     # Ordenar por prioridad (P1 Analista de Datos a P8 Desarrollador) y score descendente
-    sorted_jobs = sorted(verified_jobs, key=lambda x: (x["priority_rank"], -x["score"]))
+    sorted_jobs = sorted(verified_jobs, key=lambda x: (x.get("priority_rank") if x.get("priority_rank") is not None else 99, -(x.get("score") or 0)))
     
     data_analyst_cnt = sum(1 for j in sorted_jobs if j.get("role_category") == "ANALISTA_DATOS")
     commercial_cnt = sum(1 for j in sorted_jobs if j.get("role_category") == "ANALISTA_COMERCIAL")
