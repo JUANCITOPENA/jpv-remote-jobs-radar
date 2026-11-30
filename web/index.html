@@ -14,8 +14,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
-  <!-- Iconos FontAwesome 6 & Devicon Oficiales -->
+  <!-- Iconos FontAwesome 6, Bootstrap Icons & Devicon Oficiales -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
   <!-- Hoja de Estilos Maestra -->
@@ -298,144 +299,166 @@
     </section>
 
     <!-- =========================================================================
-         SECCIÓN DE EVIDENCIA TÉCNICA Y PORTAFOLIO PRO (ING. JUANCITO PEÑA)
+         SECCIÓN: PRESENTACIÓN DEL AUTOR & ECOSISTEMA DE TECNOLOGÍAS (ESTÁNDAR JPV)
          ========================================================================= -->
-    <section id="perfilSection" class="portfolio-evidence-section" aria-labelledby="perfilHeading">
-      <div class="portfolio-header">
-        <img 
-          src="https://avatars.githubusercontent.com/u/38921558?v=4" 
-          alt="Foto oficial de Ing. Juancito Peña Vizcaíno" 
-          class="avatar-juancito"
-        />
-        <div style="flex: 1; min-width: 260px;">
-          <h2 id="perfilHeading" style="font-family: var(--font-main); font-size: 1.65rem; font-weight: 900; line-height: 1.2; margin-bottom: 0.3rem;">
-            Ing. Juancito Peña Vizcaíno
-          </h2>
-          <p style="font-size: 1rem; color: var(--text-secondary); font-weight: 600; margin-bottom: 0.6rem;">
-            Data Architect • Business Intelligence Specialist • Full Stack & Mobile Engineer • Educador
-          </p>
-          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <span class="meta-chip salary"><i class="fa-solid fa-graduation-cap"></i> Maestría en Sistemas Gerencial (O&M)</span>
-            <span class="meta-chip remote"><i class="fa-solid fa-building-wheat"></i> 15+ Años Cervecería Vegana</span>
-            <span class="meta-chip lang"><i class="fa-solid fa-chalkboard-user"></i> Catedrático O&M / CAES Academy</span>
-          </div>
-        </div>
-      </div>
+    <section id="perfilSection" aria-labelledby="perfilHeading" style="margin-top: 3rem;">
+      <div class="footer-profile-card">
+        <div class="row g-4 align-items-center">
+          
+          <!-- LATERAL IZQUIERDO: BIOGRAFÍA, FILOSOFÍA Y DOCENCIA -->
+          <div class="col-lg-7">
+            
+            <!-- Encabezado con Avatar Oficial y Badges -->
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <img 
+                src="https://avatars.githubusercontent.com/u/38921558?v=4" 
+                alt="Ing. Juancito Peña Vizcaíno" 
+                style="width: 86px; height: 86px; object-fit: cover; border-radius: 50%; border: 2.5px solid #000000; box-shadow: 3px 3px 0px #000000; flex-shrink: 0;"
+              >
+              <div>
+                <h4 id="perfilHeading" class="fw-bold mb-1" style="color: #000000 !important; font-family: var(--font-main); font-size: 1.45rem;">Ing. Juancito Peña Vizcaíno</h4>
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="badge bg-dark text-white">Data Analyst</span>
+                  <span class="badge bg-danger text-white">Full Stack Dev</span>
+                  <span class="badge bg-primary text-white">AI &amp; API Expert</span>
+                  <span class="badge bg-warning text-dark">Líder I+D+i</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- PÁRRAFO 1: Trayectoria, Formación y Foco en I+D+i -->
+            <p class="mb-3" style="color: #0F172A !important; font-weight: 500; line-height: 1.65; font-size: 0.98rem;">
+              <strong>Ingeniero en Sistemas y Computación</strong> con Postgrado en <strong>Ingeniería de Software</strong> y Maestría en <strong>Sistemas Mención Gerencial</strong> (<em>Universidad Dominicana O&amp;M</em>). Con más de <strong>15 años de trayectoria</strong>, transformo problemas de alta complejidad en soluciones escalables. Durante el último año, he centrado mi trabajo en <strong>I+D+i (Investigación, Desarrollo e Innovación)</strong>, explorando arquitecturas de <strong>IA Generativa (RAG / LLMs)</strong>, integración de agentes autónomos con bases de datos y orquestación de APIs empresariales.
+            </p>
 
-      <!-- Resumen Profesional -->
-      <div style="font-size: 1.05rem; line-height: 1.7; color: var(--text-secondary); margin-bottom: 1.75rem;">
-        <p style="margin-bottom: 0.8rem;">
-          Ingeniero en Sistemas y Computación con más de 15 años liderando analítica de datos, operaciones comerciales, facturación, cuadres de inventario y soluciones tecnológicas corporativas en <strong>Cervecería Vegana, S.R.L.</strong> Dominio avanzado de <strong>Power BI, DAX, SQL Server (T-SQL), Power Query (M), Python</strong> y arquitecturas de software moderno (<strong>Flutter, .NET 9, React, Next.js</strong>).
-        </p>
-        <p>
-          Combina experiencia ejecutiva de alta gerencia con docencia universitaria y creación de contenido formativo técnico en su canal de YouTube <strong>@JuancitoDevV</strong>.
-        </p>
-      </div>
+            <!-- PÁRRAFO 2: ADN Técnico, Pasión por los Casos de Uso y Docencia Práctica -->
+            <p class="mb-0" style="color: #0F172A !important; font-weight: 500; line-height: 1.65; font-size: 0.98rem;">
+              🔬 <strong>Mi motor es el aprendizaje a través de los retos:</strong> me apasionan los <em>casos de uso reales</em>, las <strong>pruebas técnicas rigurosas</strong>, la investigación profunda y el diseño de soluciones directas a problemas de ingeniería. 🎓 Como <strong>docente universitario</strong> y creador del canal educativo <strong>@JuancitoDevV</strong>, comparto este conocimiento práctico mediante ejercicios y proyectos de código abierto para acercar la tecnología a problemas reales. 🚀
+            </p>
 
-      <!-- Grilla de Evidencia Comprobable de Proyectos y Repositorios -->
-      <h3 style="font-family: var(--font-main); font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-        <i class="fa-solid fa-diagram-project" style="color: var(--primary-blue);"></i>
-        <span>Proyectos, Dashboards y Repositorios Comprobables</span>
-      </h3>
+          </div>
 
-      <div class="portfolio-projects-grid">
-        <!-- 1. Power BI Master V7 / Retail 360 -->
-        <div class="project-card">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span class="meta-chip salary"><i class="fa-solid fa-chart-pie"></i> Power BI PBIP</span>
-            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">2026</span>
-          </div>
-          <h4 style="font-family: var(--font-main); font-size: 1.1rem; font-weight: 800;">Cockpit Ejecutivo 360° Retail Alimentos</h4>
-          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5;">
-            52 visuales interactivos en Bento Grid, modelo en estrella puro (3 hechos, 8 dimensiones conformadas), erradicación de dependencias circulares y medidas DAX formateadas.
-          </p>
-          <div class="tech-stack-row" style="margin-top: auto;">
-            <span class="tech-badge">Power BI</span>
-            <span class="tech-badge">DAX</span>
-            <span class="tech-badge">TMDL</span>
-            <span class="tech-badge">Star Schema</span>
-          </div>
-        </div>
+          <!-- LATERAL DERECHO: STACK VISUAL AGRUPADO & CANALES OFICIALES -->
+          <div class="col-lg-5">
+            
+            <div class="mb-4">
+              <h6 class="fw-bold mb-2 text-dark" style="font-size: 0.95rem;">
+                <i class="bi bi-stack text-danger me-1"></i> Ecosistema de Tecnologías:
+              </h6>
 
-        <!-- 2. TechCorp Contabilidad NIIF -->
-        <div class="project-card">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span class="meta-chip remote"><i class="fa-solid fa-calculator"></i> Finanzas NIIF</span>
-            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">2026</span>
-          </div>
-          <h4 style="font-family: var(--font-main); font-size: 1.1rem; font-weight: 800;">Suite Contable & Conciliación Forense</h4>
-          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5;">
-            4,853 asientos cuadrados al céntimo (Diferencia RD$ 0.00), P&L en cascada, Estado de Resultados, auditoría de partida doble y tooltips ReportPage HD.
-          </p>
-          <div class="tech-stack-row" style="margin-top: auto;">
-            <span class="tech-badge">Power BI</span>
-            <span class="tech-badge">SQL Server</span>
-            <span class="tech-badge">DAX</span>
-            <span class="tech-badge">Excel Pro</span>
-          </div>
-        </div>
+              <!-- 1. Frontend & Web -->
+              <div class="mb-2">
+                <small class="d-block fw-bold text-dark" style="font-size: 0.78rem;">🖥️ Frontend &amp; Web:</small>
+                <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5"> HTML5</span>
+                <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3"> CSS3</span>
+                <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript"> JavaScript</span>
+                <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"> React</span>
+                <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js"> Next.js</span>
+              </div>
 
-        <!-- 3. Calculadora Aritmética Flutter Pro -->
-        <div class="project-card">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span class="meta-chip lang"><i class="fa-brands fa-github"></i> Open Source</span>
-            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">Producción</span>
-          </div>
-          <h4 style="font-family: var(--font-main); font-size: 1.1rem; font-weight: 800;">Calculadora Aritmética Pro Flutter</h4>
-          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5;">
-            App multiplataforma Flutter 3.44 + Dart 3.12, Clean Architecture, 60/120 FPS sin jank, 0 warnings en flutter analyze y CI/CD con GitHub Actions.
-          </p>
-          <div style="margin-top: auto; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <a href="https://github.com/JUANCITOPENA/calculadora-flutter-pro" target="_blank" rel="noopener noreferrer" class="btn-secondary-action" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">
-              <i class="fa-brands fa-github"></i> Repositorio
-            </a>
-            <a href="https://juancitopena.github.io/calculadora-flutter-pro/" target="_blank" rel="noopener noreferrer" class="btn-secondary-action" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">
-              <i class="fa-solid fa-play"></i> Probar Demo
-            </a>
-          </div>
-        </div>
+              <!-- 2. Backend & Multiplataforma -->
+              <div class="mb-2">
+                <small class="d-block fw-bold text-dark" style="font-size: 0.78rem;">⚙️ Backend &amp; Multiplataforma:</small>
+                <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#"> C#</span>
+                <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg" alt=".NET"> .NET / MAUI</span>
+                <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"> Python</span>
+                <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP"> PHP</span>
+              </div>
 
-        <!-- 4. JPV_PyStudio (WASM IDE) -->
-        <div class="project-card">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span class="meta-chip salary"><i class="fa-brands fa-python"></i> WebAssembly</span>
-            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">Producción</span>
-          </div>
-          <h4 style="font-family: var(--font-main); font-size: 1.1rem; font-weight: 800;">JPV_PyStudio (IDE Python & Data)</h4>
-          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5;">
-            IDE científico en navegador con Pyodide (NumPy, Pandas, Matplotlib, SciPy), agente Nexus AI y talleres didácticos interactivos.
-          </p>
-          <div style="margin-top: auto; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <a href="https://github.com/JUANCITOPENA/JPV_PyStudio" target="_blank" rel="noopener noreferrer" class="btn-secondary-action" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">
-              <i class="fa-brands fa-github"></i> Repositorio
-            </a>
-            <a href="https://juancitopena.github.io/JPV_PyStudio/" target="_blank" rel="noopener noreferrer" class="btn-secondary-action" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">
-              <i class="fa-solid fa-play"></i> Probar Demo
-            </a>
-          </div>
-        </div>
-      </div>
+              <!-- 3. Datos & Analítica -->
+              <div class="mb-2">
+                <small class="d-block fw-bold text-dark" style="font-size: 0.78rem;">📊 Data Analytics &amp; Bases de Datos:</small>
+                <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="SQL Server"> SQL Server</span>
+                <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL"> PostgreSQL</span>
+                <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"> MySQL</span>
+                <span class="tech-pill"><i class="bi bi-bar-chart-fill text-warning fs-6"></i> Power BI / DAX</span>
+              </div>
 
-      <!-- Enlaces Oficiales de Contacto y Redes -->
-      <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-          <a href="https://github.com/JUANCITOPENA" target="_blank" rel="noopener noreferrer" class="btn-secondary-action" style="padding: 0.5rem 1rem;">
-            <i class="fa-brands fa-github"></i> GitHub (@JUANCITOPENA)
-          </a>
-          <a href="https://www.youtube.com/@JuancitoDevV" target="_blank" rel="noopener noreferrer" class="btn-secondary-action" style="padding: 0.5rem 1rem; color: #DC2626;">
-            <i class="fa-brands fa-youtube"></i> YouTube (@JuancitoDevV)
-          </a>
-          <a href="https://www.linkedin.com/in/juancito-peña-vizcaíno-b728a4175" target="_blank" rel="noopener noreferrer" class="btn-secondary-action" style="padding: 0.5rem 1rem; color: #0A66C2;">
-            <i class="fa-brands fa-linkedin"></i> LinkedIn
-          </a>
-        </div>
-        <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-muted);">
-          <i class="fa-solid fa-envelope"></i> Juancito.pena@gmail.com
+              <!-- 4. IA, APIs & Cloud -->
+              <div class="mb-0">
+                <small class="d-block fw-bold text-dark" style="font-size: 0.78rem;">🤖 IA + APIs &amp; Despliegue (I+D+i):</small>
+                <span class="tech-pill"><i class="bi bi-plug-fill text-primary fs-6"></i> APIs REST</span>
+                <span class="tech-pill"><i class="bi bi-cpu-fill text-danger fs-6"></i> IA + LLMs (RAG)</span>
+                <span class="tech-pill"><i class="bi bi-robot text-success fs-6"></i> Agentes IA</span>
+                <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"> Git</span>
+                <span class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"> GitHub</span>
+                <span class="tech-pill"><i class="bi bi-triangle-fill text-dark" style="font-size: 0.75rem;"></i> Vercel</span>
+              </div>
+            </div>
+
+            <!-- Redes Sociales Oficiales -->
+            <div class="text-lg-end">
+              <h6 class="fw-bold mb-2 text-dark" style="font-size: 0.95rem;">Canales Oficiales &amp; Redes:</h6>
+              
+              <div class="d-flex gap-2 justify-content-lg-end flex-wrap mb-3">
+                <a href="https://www.linkedin.com/in/juancitope%C3%B1a/" target="_blank" class="social-btn" title="LinkedIn Oficial" rel="noopener noreferrer">
+                  <i class="bi bi-linkedin text-primary"></i>
+                </a>
+
+                <a href="https://www.youtube.com/@JuancitoDevV" target="_blank" class="social-btn" title="YouTube @JuancitoDevV" rel="noopener noreferrer">
+                  <i class="bi bi-youtube text-danger"></i>
+                </a>
+
+                <a href="https://github.com/JUANCITOPENA" target="_blank" class="social-btn" title="GitHub @JUANCITOPENA" rel="noopener noreferrer">
+                  <i class="bi bi-github text-dark"></i>
+                </a>
+
+                <a href="https://twitter.com/JuancitoPenaV" target="_blank" class="social-btn" title="X (Twitter) @JuancitoPenaV" rel="noopener noreferrer">
+                  <i class="bi bi-twitter-x text-dark"></i>
+                </a>
+
+                <a href="mailto:juancito.pena@gmail.com" class="social-btn" title="Correo Electrónico">
+                  <i class="bi bi-envelope-at-fill text-danger"></i>
+                </a>
+              </div>
+
+              <!-- Tarjeta Promocional de YouTube -->
+              <div class="p-2 bg-white border border-2 border-dark rounded-3 d-inline-block text-start shadow-sm w-100" style="box-shadow: 3px 3px 0 #000 !important;">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-play-circle-fill text-danger fs-2"></i>
+                  <div>
+                    <small class="d-block fw-bold text-danger">Canal Educativo de YouTube:</small>
+                    <a href="https://www.youtube.com/@JuancitoDevV" target="_blank" class="fw-bold text-dark text-decoration-none" rel="noopener noreferrer">
+                      @JuancitoDevV · Algoritmos, SQL, IA &amp; .NET <i class="bi bi-box-arrow-up-right small"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
       </div>
     </section>
 
   </main>
+
+  <!-- =========================================================================
+       FOOTER OFICIAL NEO-BRUTALIST (ING. JUANCITO PEÑA)
+       ========================================================================= -->
+  <footer class="footer-official">
+    <div class="container-max" style="padding: 0 1.5rem;">
+      <div class="row align-items-center g-3">
+        <div class="col-md-7">
+          <span class="badge bg-dark text-white border border-dark me-2 px-2 py-1">PROYECTO OFICIAL JPV</span>
+          <strong class="text-dark">Sistemas, Datos &amp; Arquitectura de Software</strong>
+          <p class="small mb-0 mt-1 text-secondary">
+            Plataforma de grado industrial desarrollada bajo estándares de alto rendimiento, accesibilidad universal y diseño limpio.
+          </p>
+          <p class="small mb-0 mt-2" style="font-size: 0.75rem; line-height: 1.4; color: #475569 !important;">
+            <strong>Aviso Académico &amp; Autoría:</strong> Diseñado, desarrollado y certificado por el <strong>Ing. Juancito Peña Vizcaíno</strong>. Todos los derechos reservados.
+          </p>
+        </div>
+        <div class="col-md-5 text-md-end" style="text-align: right;">
+          <a href="#radarSection" class="text-danger fw-bold text-decoration-none fs-6">
+            <i class="bi bi-arrow-up-circle-fill"></i> Volver al Radar de Empleos
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <!-- =========================================================================
        MODAL DE DETALLES ACCESIBLE CON SÍNTESIS DE VOZ TTS
