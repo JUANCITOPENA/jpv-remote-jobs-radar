@@ -1670,6 +1670,41 @@ body {
   color: #000000 !important;
 }
 
+.profile-author-name {
+  color: #000000 !important;
+}
+
+.profile-bio-text {
+  color: #000000 !important;
+}
+
+.profile-bio-text strong,
+.profile-bio-text em {
+  color: #000000 !important;
+}
+
+.profile-heading {
+  color: #000000 !important;
+}
+
+.profile-subheading {
+  color: #000000 !important;
+}
+
+.profile-youtube-box {
+  background-color: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+  box-shadow: 4px 4px 0px #000000 !important;
+}
+
+.profile-youtube-link {
+  color: #000000 !important;
+}
+
+.profile-youtube-link:hover {
+  color: #DC2626 !important;
+}
+
 /* Clases de utilidad para Bootstrap Grid / Badges si no se carga bootstrap completo */
 .row {
   display: flex;
@@ -1807,6 +1842,14 @@ body, p, span, small, label, h1, h2, h3, h4, h5, h6, strong, em {
 [data-theme="dark"] body {
   background-color: #000000 !important;
   color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .text-dark {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .border-dark {
+  border-color: #FFFFFF !important;
 }
 
 [data-theme="dark"] .job-card {
@@ -2051,16 +2094,53 @@ body, p, span, small, label, h1, h2, h3, h4, h5, h6, strong, em {
   box-shadow: 6px 6px 0px #FFFFFF !important;
 }
 
-[data-theme="dark"] .footer-profile-card h4,
-[data-theme="dark"] .footer-profile-card p,
-[data-theme="dark"] .footer-profile-card h6,
-[data-theme="dark"] .footer-profile-card small {
+[data-theme="dark"] .profile-author-name {
   color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .profile-bio-text,
+[data-theme="dark"] .profile-bio-text strong,
+[data-theme="dark"] .profile-bio-text em {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .profile-heading {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .profile-subheading {
+  color: #00F0FF !important;
+}
+
+[data-theme="dark"] .footer-profile-card .badge.bg-dark {
+  background-color: #000000 !important;
+  border: 1.5px solid #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .footer-profile-card .badge.bg-warning {
+  background-color: #FFE600 !important;
+  color: #000000 !important;
+  border: 1.5px solid #FFE600 !important;
 }
 
 [data-theme="dark"] .footer-profile-card img {
   border-color: #FFFFFF !important;
   box-shadow: 3px 3px 0px #FFFFFF !important;
+}
+
+[data-theme="dark"] .profile-youtube-box {
+  background-color: #0A0E17 !important;
+  border: 2px solid #FFFFFF !important;
+  box-shadow: 4px 4px 0px #FFFFFF !important;
+}
+
+[data-theme="dark"] .profile-youtube-link {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .profile-youtube-link:hover {
+  color: #00F0FF !important;
 }
 
 [data-theme="dark"] .tech-pill {
@@ -2084,6 +2164,19 @@ body, p, span, small, label, h1, h2, h3, h4, h5, h6, strong, em {
   color: #FF3366 !important;
 }
 
+[data-theme="dark"] .social-btn i.bi-linkedin {
+  color: #00F0FF !important;
+}
+
+[data-theme="dark"] .social-btn i.bi-github,
+[data-theme="dark"] .social-btn i.bi-twitter-x {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .social-btn i.bi-envelope-at-fill {
+  color: #FFE600 !important;
+}
+
 [data-theme="dark"] .footer-official {
   background-color: #000000 !important;
   border-top: 3px solid #FFFFFF !important;
@@ -2099,8 +2192,114 @@ body, p, span, small, label, h1, h2, h3, h4, h5, h6, strong, em {
   color: #00F0FF !important;
 }
 
+/* =========================================================================
+   BOTONES DE ACCIÓN DE LAS TARJETAS EN MODO OSCURO (MÁXIMO CONTRASTE WCAG AAA)
+   Cero textos negros sobre fondos oscuros. Fondos luminosos con texto negro 900.
+   ========================================================================= */
+
+/* 1. Botón "Ver Detalles & Requisitos" (Cyan Eléctrico con Texto Negro Puro) */
+[data-theme="dark"] .btn-primary-action {
+  background-color: #00F0FF !important;
+  color: #000000 !important;
+  font-weight: 900 !important;
+  border: 2px solid #00F0FF !important;
+  box-shadow: 3px 3px 0px #FFFFFF !important;
+}
+
+[data-theme="dark"] .btn-primary-action i,
+[data-theme="dark"] .btn-primary-action span {
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+
+[data-theme="dark"] .btn-primary-action:hover {
+  background-color: #38BDF8 !important;
+  color: #000000 !important;
+  transform: translateY(-2px);
+}
+
+/* 2. Botón "Postular Directo" (Esmeralda Brillante con Texto Negro Puro) */
+[data-theme="dark"] .btn-direct-apply {
+  background-color: #10B981 !important;
+  color: #000000 !important;
+  font-weight: 900 !important;
+  border: 2px solid #10B981 !important;
+  box-shadow: 3px 3px 0px #FFFFFF !important;
+}
+
+[data-theme="dark"] .btn-direct-apply i,
+[data-theme="dark"] .btn-direct-apply span {
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+
+[data-theme="dark"] .btn-direct-apply:hover {
+  background-color: #34D399 !important;
+  color: #000000 !important;
+  transform: translateY(-2px);
+}
+
+/* 3. Botón "Escuchar por Voz" (Amarillo Luminous con Texto Negro Puro) */
+[data-theme="dark"] .btn-audio-listen {
+  background-color: #FFE600 !important;
+  color: #000000 !important;
+  font-weight: 900 !important;
+  border: 2px solid #FFE600 !important;
+  box-shadow: 3px 3px 0px #FFFFFF !important;
+}
+
+[data-theme="dark"] .btn-audio-listen i,
+[data-theme="dark"] .btn-audio-listen span {
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+
+[data-theme="dark"] .btn-audio-listen:hover {
+  background-color: #FACC15 !important;
+  color: #000000 !important;
+  transform: translateY(-2px);
+}
+
+/* 4. Botones Secundarios: "Guardar" y "Marcar" (Superficie Oscura + Borde y Texto Blanco Puro) */
+[data-theme="dark"] .btn-secondary-action {
+  background-color: #121826 !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  border: 2px solid #FFFFFF !important;
+  box-shadow: 3px 3px 0px #FFFFFF !important;
+}
+
+[data-theme="dark"] .btn-secondary-action i,
+[data-theme="dark"] .btn-secondary-action span {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+[data-theme="dark"] .btn-secondary-action:hover {
+  background-color: #1E293B !important;
+  color: #00F0FF !important;
+}
+
+[data-theme="dark"] .btn-secondary-action:hover i,
+[data-theme="dark"] .btn-secondary-action:hover span {
+  color: #00F0FF !important;
+}
+
+/* Estado Activo: Guardado / Postulada (Amarillo con Texto Negro) */
+[data-theme="dark"] .btn-secondary-action.active-saved {
+  background-color: #FFE600 !important;
+  color: #000000 !important;
+  border-color: #FFE600 !important;
+}
+
+[data-theme="dark"] .btn-secondary-action.active-saved i,
+[data-theme="dark"] .btn-secondary-action.active-saved span {
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+
 /* Enlaces generales en Modo Oscuro: Jamás Azul ni Morado */
-[data-theme="dark"] a:not(.btn-primary-action):not(.btn-direct-apply):not(.btn-secondary-action):not(.social-btn):not(.btn-email-link) {
+[data-theme="dark"] a:not(.btn-primary-action):not(.btn-direct-apply):not(.btn-secondary-action):not(.social-btn):not(.btn-email-link):not(.profile-youtube-link) {
   color: #00F0FF !important;
 }
 
