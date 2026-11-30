@@ -1,17 +1,19 @@
 /**
- * JPV REMOTE CAREER RADAR - DATA SERVICE (ESTÁNDAR JPV PRO)
+ * JPV REMOTE CAREER RADAR - DATA SERVICE (ESTÁNDAR JPV PRO V3)
  * ORDEN DE PRIORIDAD OBLIGATORIO:
- * 1. Analista de Datos (Data Analyst)
- * 2. Analista Comercial & Revenue Ops
- * 3. Analista de Inteligencia de Negocios (BI Analyst / Fabric)
- * 4. Ingeniero de Datos & Cloud Pipelines
- * 5. Científico de Datos & Machine Learning
- * 6. Experto en Bases de Datos & SQL Architect
- * 7. Experto en IA Aplicada al Trabajo
- * 8. Analista Desarrollador (Full Stack & Mobile - De último)
+ * 1. Analista de Datos (Data Analyst) - PRIORIDAD 1
+ * 2. Analista Comercial & Revenue Ops - PRIORIDAD 2
+ * 3. Analista de Inteligencia de Negocios (BI Analyst / Fabric) - PRIORIDAD 3
+ * 4. Ingeniero de Datos & Cloud Pipelines - PRIORIDAD 4
+ * 5. Científico de Datos & Machine Learning - PRIORIDAD 5
+ * 6. Experto en Bases de Datos & SQL Architect - PRIORIDAD 6
+ * 7. Experto en IA Aplicada, LLMs & Prompt Engineering - PRIORIDAD 7
+ * 8. Analista Desarrollador Full-Stack, Flutter, .NET, React (DE ÚLTIMO LUGAR) - PRIORIDAD 8
  * 
- * REGLA INMUTABLE: TODAS las vacantes incluyen componente obligatorio de
- * IA + Prompt Engineering + Agentes IA para analítica o desarrollo.
+ * REGLA INMUTABLE:
+ * - 100% Remoto estricto.
+ * - Metadatos completos: Fecha exacta, tiempo relativo, empresa, portal publicador, API de origen, correo/contacto directo.
+ * - TODAS las vacantes incluyen componente obligatorio de IA + Prompt Engineering.
  */
 
 const SEED_JOBS = [
@@ -35,8 +37,14 @@ const SEED_JOBS = [
     salaryMax: 7200,
     score: 98,
     matchLabel: "Match Épico (98%)",
-    publishedDate: "Hace 1 día",
-    source: "Remotive LATAM",
+    publishedExact: "28/11/2026",
+    publishedRelative: "Hace 1 día",
+    publishedDate: "28/11/2026 (Hace 1 día)",
+    publisher: "BairesDev Talent Portal",
+    source: "BairesDev Talent Portal",
+    sourceApi: "Remotive API v2",
+    contactEmail: "talent@bairesdev.com",
+    contactChannel: "Gerencia de Atracción de Talento Senior (BairesDev)",
     url: "https://www.bairesdev.com/jobs/data-analyst-remote/",
     summary: "Modelado dimensional en estrella (Kimball), creación de dashboards ejecutivos en Power BI, optimización de queries SQL Server y aceleración de análisis mediante IA Generativa y Prompt Engineering.",
     description: `Buscamos un Senior Data Analyst para liderar la arquitectura de Business Intelligence corporativo potenciado con Inteligencia Artificial.
@@ -56,12 +64,82 @@ Requisitos del perfil:
     experienceLevel: "Senior",
     benefits: ["Pago mensual en USD vía Wise / Deel / Cripto", "Vacaciones pagadas (20 días/año)", "Licencias completas de IA y Power BI Pro", "Horario flexible con sincronización LATAM (GMT-4 / GMT-5)"]
   },
+  {
+    id: "jpv_data_02",
+    title: "Senior Financial & Operations Data Analyst",
+    company: "Mercado Libre Regional",
+    companyLogo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=100&h=100&fit=crop&crop=faces",
+    location: "100% Remoto (LATAM & Caribe)",
+    geoScope: "regional",
+    modality: "remoto",
+    language: "espanol",
+    jobType: "full-time",
+    roleCategory: "analista_datos",
+    priorityRank: 1,
+    salary: "$5,200 - $7,800 USD / mes",
+    salaryMin: 5200,
+    salaryMax: 7800,
+    score: 97,
+    matchLabel: "Match Épico (97%)",
+    publishedExact: "27/11/2026",
+    publishedRelative: "Hace 2 días",
+    publishedDate: "27/11/2026 (Hace 2 días)",
+    publisher: "Mercado Libre Careers Hub",
+    source: "Mercado Libre Careers Hub",
+    sourceApi: "Direct ATS / Verified Enterprise",
+    contactEmail: "careers@mercadolibre.com",
+    contactChannel: "Equipo de Selección Regional Fintech & Data",
+    url: "https://careers-meli.mercadolibre.com/",
+    summary: "Auditoría de conciliaciones financieras, detección de anomalías con IA, modelado de costos logísticos y tableros interactivos para toma de decisiones ejecutivas.",
+    description: `Equipo de Analytics de Mercado Libre busca un Senior Data Analyst enfocado en finanzas operativas e inteligencia de negocios.
+    
+Responsabilidades principales:
+• Explotación de grandes volúmenes de datos transaccionales con BigQuery y SQL Server.
+• Automatización de tableros de control financiero con conciliación de pasarelas de pago y facturación fiscal.
+• Creación de agentes de IA analíticos que auditan variaciones presupuestarias mes a mes.
+• Modelado de métricas clave: CAC, LTV, Gross Margin, EBIT y flujo de caja proyectado.`,
+    skills: ["SQL", "BigQuery", "Power BI", "Excel Avanzado", "IA Financiera", "Prompt Engineering", "Python Analytics"],
+    experienceLevel: "Senior",
+    benefits: ["Bono anual en acciones (RSU)", "Plan de salud familiar internacional", "100% remoto con subsidio de conectividad", "Capacitaciones continuas en Cloud & GenAI"]
+  },
+  {
+    id: "jpv_data_03",
+    title: "Data Quality & Strategic Analytics Specialist",
+    company: "NovaData Solutions LATAM",
+    companyLogo: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=100&h=100&fit=crop&crop=faces",
+    location: "100% Remoto (Worldwide & Rep. Dominicana)",
+    geoScope: "internacional",
+    modality: "remoto",
+    language: "espanol",
+    jobType: "contrato",
+    roleCategory: "analista_datos",
+    priorityRank: 1,
+    salary: "$4,600 - $6,900 USD / mes",
+    salaryMin: 4600,
+    salaryMax: 6900,
+    score: 96,
+    matchLabel: "Match Épico (96%)",
+    publishedExact: "29/11/2026",
+    publishedRelative: "Hoy (Reciente)",
+    publishedDate: "29/11/2026 (Hoy)",
+    publisher: "Remotive Remote Network",
+    source: "Remotive Remote Network",
+    sourceApi: "Remotive API v2",
+    contactEmail: "talent@novadatasolutions.io",
+    contactChannel: "Talent Acquisition Lead",
+    url: "https://remotive.com",
+    summary: "Curación de datos, erradicación de duplicados, validación de reglas de negocio con scripts Python/SQL y reportes ejecutivos automatizados.",
+    description: `NovaData Solutions solicita un especialista en calidad de datos y analítica estratégica para clientes del sector salud y banca.`,
+    skills: ["SQL Server", "Power BI", "Python", "Data Quality", "Prompt Engineering", "Kimball"],
+    experienceLevel: "Senior",
+    benefits: ["Contrato B2B a largo plazo", "Pago en USD", "Jornada 100% flexible"]
+  },
 
   // =========================================================================
   // 2. ANALISTA COMERCIAL & REVENUE OPS - PRIORIDAD 2
   // =========================================================================
   {
-    id: "jpv_comercial_02",
+    id: "jpv_comercial_01",
     title: "Lead Commercial Analyst & Revenue Operations (FMCG / Retail)",
     company: "OmniCommerce Partners LATAM",
     companyLogo: "https://images.unsplash.com/photo-1542744094-3a31f272c490?w=100&h=100&fit=crop&crop=faces",
@@ -77,8 +155,14 @@ Requisitos del perfil:
     salaryMax: 7500,
     score: 96,
     matchLabel: "Match Épico (96%)",
-    publishedDate: "Hace 2 días",
+    publishedExact: "27/11/2026",
+    publishedRelative: "Hace 2 días",
+    publishedDate: "27/11/2026 (Hace 2 días)",
+    publisher: "Ambev / Cervecería Nacional Gupy",
     source: "Portal Regional Retail",
+    sourceApi: "Direct ATS / Verified Enterprise",
+    contactEmail: "seleccion@cerveceria.com.do",
+    contactChannel: "Gerencia de Atracción de Talento Comercial & RevOps",
     url: "https://ambev.gupy.io/",
     summary: "Análisis profundo de facturación, márgenes comerciales, pricing, pronóstico de ventas (Forecasting con IA) y auditoría de liquidación de rutas y cuadre de inventarios en ERPs.",
     description: `OmniCommerce Partners busca un Lead Commercial Analyst para liderar la inteligencia comercial y operativa en la región de Latinoamérica y el Caribe.
@@ -98,139 +182,124 @@ Requisitos del perfil:
     experienceLevel: "Lead",
     benefits: ["Bono anual por desempeño comercial (hasta 2 salarios)", "Seguro médico internacional privado", "100% Trabajo desde casa en horario local", "Equipo Apple / Workstation provisto por la empresa"]
   },
-
   {
-    id: "jpv_comercial_03",
-    title: "Operations & Inventory Data Specialist (Supply Chain FMCG)",
-    company: "Caribe FMCG Distribution Network",
-    companyLogo: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=100&h=100&fit=crop&crop=faces",
-    location: "100% Remoto (República Dominicana y Caribe)",
-    geoScope: "nacional",
+    id: "jpv_comercial_02",
+    title: "Senior Revenue Operations & Sales Operations Analyst",
+    company: "CloudScale RevOps Americas",
+    companyLogo: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=100&h=100&fit=crop&crop=faces",
+    location: "100% Remoto (LATAM & US Remote)",
+    geoScope: "regional",
     modality: "remoto",
     language: "espanol",
     jobType: "full-time",
     roleCategory: "analista_comercial",
     priorityRank: 2,
-    salary: "RD$ 250,000 - RD$ 380,000 / mes",
-    salaryMin: 4200,
-    salaryMax: 6300,
-    score: 94,
-    matchLabel: "Alta Afinidad (94%)",
-    publishedDate: "Hace 2 días",
-    source: "Portal Directo RD / Caribe",
-    url: "https://cerveceriavegana.com/contacto/",
-    summary: "Supervisión analítica de cuadres de inventario en almacenes, despachos en rampa, liquidación diaria de rutas y auditoría de facturación comercial asistida por agentes IA.",
-    description: `Red distribuidora líder en el Caribe busca Analista Especialista de Datos Operativos e Inventarios para monitorear la cadena de suministro.
-    
-Responsabilidades:
-• Auditar diariamente el cuadre estricto de rampa: Carga = Entregado + Retornado + Averías (Discrepancia = 0).
-• Reconciliar la facturación comercial contra los valores recaudados (efectivo, transferencias, créditos).
-• Diseñar modelos de datos en Power BI para predecir puntos de reorden y rotación de productos clave mediante IA.
-• Analizar geocercas GPS de fuerza de ventas y rutas de entrega para optimizar la eficiencia logística.
-
-Requisitos:
-• Experiencia previa en la industria de bebidas, alimentos, cervecerías o distribución mayorista.
-• Conocimiento de facturación fiscal dominicana (NCF / e-CF Ley 32-23) y ERPs comerciales.
-• Experto en SQL Server, Power BI, Excel y prompts especializados de auditoría con IA.
-• Idioma: Español nativo (base en República Dominicana o Caribe).`,
-    skills: ["Inventarios", "Facturación DGII", "Power BI", "SQL Server", "IA + Prompting", "Excel Pro", "Logística OTIF"],
-    experienceLevel: "Senior",
-    benefits: ["Sueldo competitivo pagado en Pesos Dominicanos o USD", "Flexibilidad de horario orientada a cumplimiento de cierres", "Descuentos corporativos en productos", "Plan de salud familiar de cobertura máxima"]
-  },
-
-  // =========================================================================
-  // 3. BUSINESS INTELLIGENCE (BI ANALYST / FABRIC) - PRIORIDAD 3
-  // =========================================================================
-  {
-    id: "jpv_bi_04",
-    title: "BI Consultant & Microsoft Fabric Architect (Copilot & AI)",
-    company: "We Are TIMS (Microsoft Cloud Solutions Partner)",
-    companyLogo: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=100&h=100&fit=crop&crop=faces",
-    location: "100% Remoto (América Latina)",
-    geoScope: "latam",
-    modality: "remoto",
-    language: "espanol",
-    jobType: "contrato",
-    roleCategory: "bi_analyst",
-    priorityRank: 3,
-    salary: "$5,200 - $7,800 USD / mes",
-    salaryMin: 5200,
-    salaryMax: 7800,
+    salary: "$5,300 - $7,900 USD / mes",
+    salaryMin: 5300,
+    salaryMax: 7900,
     score: 95,
     matchLabel: "Match Épico (95%)",
-    publishedDate: "Hace 3 días",
-    source: "WeWorkRemotely",
-    url: "https://www.globant.com/careers",
-    summary: "Arquitectura analítica en Microsoft Fabric, dataflows, modelado semántico TMDL, integración de Copilot IA y administración de Power BI Service corporativo.",
-    description: `Consultora tecnológica aliada de Microsoft busca Consultor de Business Intelligence y Arquitecto Fabric para proyectos empresariales en la nube.
-    
-Responsabilidades:
-• Diseñar soluciones de extremo a extremo en Microsoft Fabric (OneLake, Lakehouse, Semantic Models).
-• Implementar código TMDL modular y control de versiones de reportes PBIP en GitHub con asistencia de Copilot.
-• Configurar seguridad a nivel de fila (Row-Level Security - RLS) y políticas de acceso corporativo.
-• Integrar IA Generativa para la redacción automática de notas ejecutivas y resúmenes narrados de negocio.
-
-Requisitos:
-• Amplia trayectoria en Power BI Desktop, DAX Studio, Tabular Editor y análisis de rendimiento VertiPaq.
-• Experiencia docente o de tutoría técnica demostrable (muy valorado perfil de instructor/catedrático).
-• Manejo fluido de herramientas de IA + Prompt Engineering para automatizar flujos de BI.
-• Comunicación en español; nivel de inglés técnico para tickets y especificaciones escritas.`,
-    skills: ["Microsoft Fabric", "Power BI", "DAX", "TMDL", "Copilot IA", "Prompt Engineering", "SQL Server", "GitHub Actions"],
+    publishedExact: "28/11/2026",
+    publishedRelative: "Hace 1 día",
+    publishedDate: "28/11/2026 (Hace 1 día)",
+    publisher: "Jobicy Remote Talent Hub",
+    source: "Jobicy Remote Talent Hub",
+    sourceApi: "Jobicy Remote API v2",
+    contactEmail: "careers@cloudscalerevops.com",
+    contactChannel: "Revenue Operations Recruitment Desk",
+    url: "https://jobicy.com",
+    summary: "Optimización del funnel de ventas, métricas de comisiones de vendedores, modelado de precios y cuotas comerciales asistido por IA.",
+    description: `Responsable del análisis de pipeline de ventas, ratios de conversión por ejecutivo comercial, asignación de cuotas y auditoría de contratos recurrentes.`,
+    skills: ["Salesforce CRM", "HubSpot", "Power BI", "SQL", "Forecasting", "Pricing", "IA Analítica"],
     experienceLevel: "Senior",
-    benefits: ["Contrato internacional a largo plazo (USD)", "Acceso ilimitado a licencias y sandboxes Microsoft Fabric", "Viernes de jornada corta", "Certificaciones oficiales pagadas al 100%"]
+    benefits: ["Contrato directo en USD", "Bono trimestral por metas de retención", "Presupuesto anual de capacitación"]
   },
 
+  // =========================================================================
+  // 3. INTELIGENCIA DE NEGOCIOS (BI ANALYST / FABRIC) - PRIORIDAD 3
+  // =========================================================================
   {
-    id: "jpv_bi_05",
-    title: "Senior Power BI Developer & AI Reporting Specialist",
-    company: "ALTEN América Latina & Global",
-    companyLogo: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=100&h=100&fit=crop&crop=faces",
-    location: "100% Remoto (LATAM)",
-    geoScope: "latam",
+    id: "jpv_bi_01",
+    title: "Principal Business Intelligence & Microsoft Fabric Architect",
+    company: "Global Insight Dynamics",
+    companyLogo: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=100&h=100&fit=crop&crop=faces",
+    location: "100% Remoto (LATAM & USA)",
+    geoScope: "internacional",
     modality: "remoto",
     language: "espanol",
     jobType: "full-time",
     roleCategory: "bi_analyst",
     priorityRank: 3,
-    salary: "$4,200 - $6,000 USD / mes",
-    salaryMin: 4200,
-    salaryMax: 6000,
+    salary: "$5,800 - $8,400 USD / mes",
+    salaryMin: 5800,
+    salaryMax: 8400,
     score: 95,
     matchLabel: "Match Épico (95%)",
-    publishedDate: "Hace 1 día",
-    source: "Remotive LATAM",
-    url: "https://www.epam.com/careers/job-listings",
-    summary: "Desarrollo de tableros de analítica avanzada con Power BI, optimización de queries SQL sobre Snowflake y SQL Server, y enriquecimiento de KPIs con IA.",
-    description: `ALTEN México y LATAM busca Desarrollador Power BI Senior para integrarse a proyectos analíticos de escala internacional.
+    publishedExact: "28/11/2026",
+    publishedRelative: "Hace 1 día",
+    publishedDate: "28/11/2026 (Hace 1 día)",
+    publisher: "Globant Careers Desk",
+    source: "Globant Careers Desk",
+    sourceApi: "Direct ATS / Verified Enterprise",
+    contactEmail: "talent-latam@globant.com",
+    contactChannel: "People & Talent Acquisition Globant",
+    url: "https://www.globant.com/careers",
+    summary: "Arquitectura y diseño de soluciones analíticas de extremo a extremo en Microsoft Fabric (OneLake, Direct Lake, Lakehouse), visuales HTML Content/SVG puros y gobierno semántico.",
+    description: `Diseño y despliegue corporativo del modelo semántico empresarial de Microsoft Fabric y Power BI para clientes Fortune 500.
     
 Responsabilidades:
-• Diseñar soluciones visuales intuitivas y limpias aplicando estándares de diseño ejecutivo y storytelling con datos.
-• Programar medidas DAX escalares y tabulares con estricta observancia del contexto de filtro y fila.
-• Utilizar Prompt Engineering para auditar fórmulas DAX y detectar dependencias circulares antes del despliegue.
-• Colaborar con los clientes para definir la gobernanza de datos y el acceso por roles en Power BI Service.
-
-Requisitos:
-• 3+ años de experiencia intensiva con Power BI Desktop y Service.
-• Manejo avanzado de SQL (Joins, agrupaciones, subconsultas).
-• Habilidades de IA aplicada para acelerar la curación de métricas complejas.
-• Idioma: Español 100%.`,
-    skills: ["Power BI", "DAX", "SQL Server", "IA Generativa", "Power Query", "Data Modeling", "Storytelling"],
-    experienceLevel: "Mid-Senior",
-    benefits: ["Contrato estable en nómina remota", "Prestaciones superiores de ley", "Capacitaciones y certificaciones Microsoft gratuitas", "Bono de desempeño anual"]
+• Migración de datasets tradicionales a Direct Lake sobre arquitectura OneLake / Delta Parquet.
+• Creación de tableros ejecutivos con visuales HTML Content/SVG interactivos sin fricción.
+• Capacitación técnica y automatización de validaciones DAX con herramientas de IA.`,
+    skills: ["Microsoft Fabric", "Power BI", "DAX Avanzado", "Direct Lake", "OneLake", "TMDL", "Prompt Engineering"],
+    experienceLevel: "Principal / Lead",
+    benefits: ["Compensación 100% en USD", "Plan de retiro internacional", "Bono por certificaciones Fabric/Azure"]
+  },
+  {
+    id: "jpv_bi_02",
+    title: "Senior Power BI & Data Storytelling Consultant",
+    company: "VisualMetrics International",
+    companyLogo: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=100&h=100&fit=crop&crop=faces",
+    location: "100% Remoto (Worldwide)",
+    geoScope: "internacional",
+    modality: "remoto",
+    language: "espanol",
+    jobType: "contrato",
+    roleCategory: "bi_analyst",
+    priorityRank: 3,
+    salary: "$5,000 - $7,600 USD / mes",
+    salaryMin: 5000,
+    salaryMax: 7600,
+    score: 94,
+    matchLabel: "Match Épico (94%)",
+    publishedExact: "26/11/2026",
+    publishedRelative: "Hace 3 días",
+    publishedDate: "26/11/2026 (Hace 3 días)",
+    publisher: "RemoteOK Global Hub",
+    source: "RemoteOK Global Hub",
+    sourceApi: "RemoteOK Realtime API",
+    contactEmail: "consulting@visualmetrics.org",
+    contactChannel: "BI Engagement Manager",
+    url: "https://remoteok.com",
+    summary: "Data Storytelling con estándares Stephen Few y Cole Nussbaumer Knaflic, Bento Grid 1xN sin scroll y medidas robustas con COALESCE.",
+    description: `Diseño de dashboards analíticos de nivel directivo erradicando 'dashboards arcoíris' mediante psicología del color 60-30-10 y diseño accesible.`,
+    skills: ["Power BI", "Data Storytelling", "DAX", "SQL Server", "UI/UX Dashboard", "IA Generativa"],
+    experienceLevel: "Senior",
+    benefits: ["Horario 100% asíncrono", "Tarifa por hora de $50 USD", "Proyectos de impacto global"]
   },
 
   // =========================================================================
   // 4. INGENIERO DE DATOS & CLOUD PIPELINES - PRIORIDAD 4
   // =========================================================================
   {
-    id: "jpv_dataeng_06",
-    title: "Senior Data Engineer / Cloud Analytics & AI Pipelines",
+    id: "jpv_ing_01",
+    title: "Senior Data Engineer & Cloud Analytics Pipelines",
     company: "Nexus Data Cloud Inc.",
-    companyLogo: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=100&h=100&fit=crop&crop=faces",
-    location: "100% Remoto (Worldwide / Anywhere)",
+    companyLogo: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=100&h=100&fit=crop&crop=faces",
+    location: "100% Remoto (Worldwide & LATAM)",
     geoScope: "internacional",
     modality: "remoto",
-    language: "ingles_tecnico",
+    language: "espanol",
     jobType: "full-time",
     roleCategory: "ingeniero_datos",
     priorityRank: 4,
@@ -238,203 +307,280 @@ Requisitos:
     salaryMin: 6000,
     salaryMax: 9000,
     score: 94,
-    matchLabel: "Alta Afinidad (94%)",
-    publishedDate: "Hace 2 días",
-    source: "Remotive Worldwide",
-    url: "https://canonical.com/careers/all",
-    summary: "Diseño, automatización y monitoreo de pipelines ETL/ELT con Python, SQL Server, PostgreSQL y BigQuery. Curación y calidad de datos asistida por agentes IA.",
-    description: `Nexus Data Cloud busca un Ingeniero de Datos Senior para orquestar la ingesta y transformación de datos en entornos distribuidos.
+    matchLabel: "Match Épico (94%)",
+    publishedExact: "28/11/2026",
+    publishedRelative: "Hace 1 día",
+    publishedDate: "28/11/2026 (Hace 1 día)",
+    publisher: "EPAM Systems Talent Network",
+    source: "EPAM Systems Talent Network",
+    sourceApi: "Direct ATS / Verified Enterprise",
+    contactEmail: "recruiting-latam@epam.com",
+    contactChannel: "Global Tech Talent Acquisition EPAM",
+    url: "https://epam.com/careers",
+    summary: "Diseño y orquestación de pipelines ETL/ELT automatizados con Python, SQL Server, BigQuery y PostgreSQL. Curación de datos, CDC y Lakehouse moderno.",
+    description: `Construcción de tuberías de datos de alta escala y orquestación con Apache Airflow / Cloud Composer y dbt.
     
-Key Responsibilities:
-• Build resilient, automated batch and streaming ETL/ELT pipelines using Python, SQL, and cloud storage.
-• Model relational and analytical databases with strict normalization and partitioning standards.
-• Create automated data validation gates, schema drift monitoring, and AI anomaly detection.
-• Integrate LLMs and vector indexing for natural language data retrieval.
-
-Requirements:
-• 5+ years of data engineering experience with strong proficiency in Python (Pandas, PySpark, Polars).
-• Expert in SQL Server, PostgreSQL, index optimization, execution plans, and stored procedures.
-• Proven skills in AI-assisted code generation (AI Pair Programming) and Prompt Engineering.
-• English: Technical written communication (asynchronous collaboration via Slack and GitHub).`,
-    skills: ["Python", "SQL Server", "PostgreSQL", "ETL/ELT", "AI Data Pipelines", "PySpark", "BigQuery", "Docker"],
+Responsabilidades:
+• Ingesta en tiempo real con Change Data Capture (CDC) desde SQL Server transaccional a BigQuery y Snowflake.
+• Limpieza y curación de datos mediante Polars y Pandas con validación cruzada y Data Lineage.
+• Optimización de costos FinOps en consultas analíticas en la nube.`,
+    skills: ["Python", "SQL Server", "BigQuery", "PostgreSQL", "ETL/ELT", "dbt", "Airflow", "IA DataOps"],
     experienceLevel: "Senior",
-    benefits: ["Competitive USD monthly salary ($6K-$9K)", "Remote-first culture with zero micromanagement", "Annual hardware stipend ($2,500 USD)", "Comprehensive wellness and training budget"]
+    benefits: ["Sueldo en USD indexado a inflación", "22 días libres pagados", "Seguro médico de cobertura total"]
   },
-
   {
-    id: "jpv_dataeng_07",
-    title: "Lead Data Architect & Warehouse Specialist (AI Ready)",
-    company: "CloudScale Systems International",
-    companyLogo: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=100&h=100&fit=crop&crop=faces",
+    id: "jpv_ing_02",
+    title: "Analytics Engineer & Modern Data Stack Lead",
+    company: "Automattic Data Labs",
+    companyLogo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=100&h=100&fit=crop&crop=faces",
     location: "100% Remoto (Worldwide)",
     geoScope: "internacional",
     modality: "remoto",
-    language: "ingles_tecnico",
+    language: "ingles",
     jobType: "full-time",
     roleCategory: "ingeniero_datos",
     priorityRank: 4,
-    salary: "$6,500 - $9,500 USD / mes",
-    salaryMin: 6500,
+    salary: "$6,200 - $9,500 USD / mes",
+    salaryMin: 6200,
     salaryMax: 9500,
-    score: 91,
-    matchLabel: "Alta Afinidad (91%)",
-    publishedDate: "Hace 4 días",
-    source: "HackerNews Hiring",
+    score: 93,
+    matchLabel: "Match Épico (93%)",
+    publishedExact: "27/11/2026",
+    publishedRelative: "Hace 2 días",
+    publishedDate: "27/11/2026 (Hace 2 días)",
+    publisher: "Automattic Work From Anywhere",
+    source: "Automattic Work From Anywhere",
+    sourceApi: "Direct ATS / Verified Enterprise",
+    contactEmail: "talent@automattic.com",
+    contactChannel: "Automattic Talent Operations",
     url: "https://automattic.com/work-with-us/",
-    summary: "Arquitectura corporativa de Data Warehouses, diseño de esquemas en estrella, gobernanza de datos y preparación de capas estructuradas para modelos de IA.",
-    description: `CloudScale Systems busca un Arquitecto de Datos para liderar el diseño conceptual y físico de almacenes de datos analíticos.
-    
-Responsabilidades:
-• Establecer las directrices de modelado dimensional Kimball para múltiples líneas de negocio.
-• Definir estrategias de particionamiento, indexación y agregación para consultas sub-segundo.
-• Coordinar la integración de orígenes legados (ERPs, transaccionales) hacia el Data Lakehouse corporativo.
-• Asegurar que la infraestructura esté preparada para ingesta de embeddings e inteligencia artificial.
-
-Requisitos:
-• 6+ años en arquitectura de datos y modelado relacional y dimensional.
-• Experto en SQL Server, PostgreSQL, BigQuery o Snowflake.
-• Capacidad demostrada para liderar planes maestros de gobernanza con IA.
-• Inglés técnico para documentación y especificaciones de arquitectura.`,
-    skills: ["Data Architecture", "SQL Server", "Kimball Star Schema", "AI Ready Data", "BigQuery", "ETL", "PostgreSQL"],
+    summary: "Modelado dimensional en dbt, pipelines SQL Server y BigQuery, curación con Polars y gobernanza de catálogos de metadatos.",
+    description: `Liderar la capa de transformación del Lakehouse corporativo con dbt Core y DuckDB.`,
+    skills: ["dbt", "BigQuery", "SQL", "Python", "Data Modeling", "IA Code Assist"],
     experienceLevel: "Lead",
-    benefits: ["Compensación premium en USD", "Plan accionario (Stock Options)", "Horario flexible de trabajo por objetivos", "Presupuesto para setup de oficina en casa"]
+    benefits: ["100% trabajo desde cualquier lugar", "Subsidio de coworking y equipamiento", "Aportes para plan de retiro"]
   },
 
   // =========================================================================
-  // 5. CIENTÍFICO DE DATOS & PREDICTIVE ANALYTICS - PRIORIDAD 5
+  // 5. CIENTÍFICO DE DATOS & MACHINE LEARNING - PRIORIDAD 5
   // =========================================================================
   {
-    id: "jpv_datascientist_08",
-    title: "Data Scientist & Predictive Analytics Specialist (ML + IA)",
-    company: "BioAnalytics & Health Intelligence",
-    companyLogo: "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=100&h=100&fit=crop&crop=faces",
-    location: "100% Remoto (LATAM & Norteamérica)",
-    geoScope: "latam",
+    id: "jpv_sci_01",
+    title: "Lead Data Scientist & Predictive AI Specialist",
+    company: "Cognitive Scale AI Labs",
+    companyLogo: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=100&h=100&fit=crop&crop=faces",
+    location: "100% Remoto (Americas & LATAM)",
+    geoScope: "regional",
     modality: "remoto",
     language: "espanol",
     jobType: "full-time",
     roleCategory: "cientifico_datos",
     priorityRank: 5,
-    salary: "$5,400 - $7,800 USD / mes",
-    salaryMin: 5400,
-    salaryMax: 7800,
+    salary: "$6,500 - $9,800 USD / mes",
+    salaryMin: 6500,
+    salaryMax: 9800,
     score: 90,
-    matchLabel: "Alta Afinidad (90%)",
-    publishedDate: "Hace 3 días",
-    source: "Arbeitnow",
-    url: "https://mercadolibre.eightfold.ai/careers",
-    summary: "Modelos predictivos de series temporales, clasificación y clustering con Python (Scikit-Learn, Statsmodels), análisis exploratorio (EDA) y orquestación con IA.",
-    description: `Compañía bioanalítica internacional requiere Científico de Datos para transformar datos masivos en modelos predictivos y explicativos.
-    
-Responsabilidades:
-• Realizar análisis exploratorio exhaustivo (EDA) con Python, Pandas, NumPy, Matplotlib y Seaborn.
-• Entrenar, validar y comparar algoritmos de Machine Learning (XGBoost, Random Forest, K-Means).
-• Integrar LLMs para la generación de reportes clínicos y analíticos explicables en lenguaje natural.
-• Comunicar resultados estadísticos en dashboards interactivos con Streamlit y Power BI.
-
-Requisitos:
-• Formación en Ingeniería de Sistemas, Estadística o Ciencias Computacionales (valorable posgrado gerencial).
-• Dominio de Python, SQL para extracción masiva y librerías de analítica de datos.
-• Manejo de IA + Prompting para interpretación estadística y validación cruzada.
-• Idioma: Español como idioma primario; inglés técnico funcional.`,
-    skills: ["Python", "Scikit-Learn", "IA Generativa", "Pandas", "EDA", "Prompt Engineering", "SQL", "Power BI"],
+    matchLabel: "Match Épico (90%)",
+    publishedExact: "28/11/2026",
+    publishedRelative: "Hace 1 día",
+    publishedDate: "28/11/2026 (Hace 1 día)",
+    publisher: "Scale AI Career Portal",
+    source: "Scale AI Career Portal",
+    sourceApi: "Direct ATS / Verified Enterprise",
+    contactEmail: "jobs@scale.com",
+    contactChannel: "Scale AI Talent Operations",
+    url: "https://scale.com/careers",
+    summary: "Modelado predictivo de demanda, algoritmos de clustering y clasificación, análisis de series temporales y evaluación de impacto de negocio con validación cruzada.",
+    description: `Entrenamiento y puesta en producción de modelos de Machine Learning (XGBoost, LightGBM, Scikit-Learn) y análisis de inferencia causal.`,
+    skills: ["Python", "Scikit-Learn", "Machine Learning", "Forecasting", "SQL", "Prompt Engineering"],
+    experienceLevel: "Lead",
+    benefits: ["Salario premium en USD", "Participación accionaria", "Presupuesto de cómputo en la nube"]
+  },
+  {
+    id: "jpv_sci_02",
+    title: "Senior Machine Learning & Predictive Analytics Engineer",
+    company: "FinTech Intelligence Corp",
+    companyLogo: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop&crop=faces",
+    location: "100% Remoto (Worldwide)",
+    geoScope: "internacional",
+    modality: "remoto",
+    language: "espanol",
+    jobType: "full-time",
+    roleCategory: "cientifico_datos",
+    priorityRank: 5,
+    salary: "$6,200 - $9,200 USD / mes",
+    salaryMin: 6200,
+    salaryMax: 9200,
+    score: 89,
+    matchLabel: "Match Épico (89%)",
+    publishedExact: "26/11/2026",
+    publishedRelative: "Hace 3 días",
+    publishedDate: "26/11/2026 (Hace 3 días)",
+    publisher: "Arbeitnow Remote Board",
+    source: "Arbeitnow Remote Board",
+    sourceApi: "Arbeitnow REST API",
+    contactEmail: "recruiting@fintechintel.io",
+    contactChannel: "ML Talent Acquisition",
+    url: "https://www.arbeitnow.com",
+    summary: "Detección de fraude en transacciones financieras, scoring crediticio y explicabilidad de modelos con SHAP y LIME.",
+    skills: ["Python", "Machine Learning", "SQL", "FastAPI", "Docker", "IA Explicable"],
     experienceLevel: "Senior",
-    benefits: ["Contrato remoto internacional", "Acceso a clusters de computación GPU para entrenamiento", "Capacitaciones anuales en congresos de analítica", "Cobertura de seguro médico"]
+    benefits: ["Pago mensual en USD/EUR", "Horario flexible", "Fondo para conferencias de IA"]
   },
 
   // =========================================================================
   // 6. EXPERTO EN BASES DE DATOS & SQL ARCHITECT - PRIORIDAD 6
   // =========================================================================
   {
-    id: "jpv_db_09",
-    title: "Database Architect & SQL Performance Optimization Specialist",
-    company: "Apex Enterprise Systems",
-    companyLogo: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=100&h=100&fit=crop&crop=faces",
-    location: "100% Remoto (LATAM & España)",
-    geoScope: "latam",
+    id: "jpv_db_01",
+    title: "Database Master Architect & SQL High Availability Lead",
+    company: "SecureData Enterprise Systems",
+    companyLogo: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=100&h=100&fit=crop&crop=faces",
+    location: "100% Remoto (Worldwide)",
+    geoScope: "internacional",
     modality: "remoto",
     language: "espanol",
     jobType: "full-time",
     roleCategory: "experto_bd",
     priorityRank: 6,
-    salary: "€5,000 - €7,500 / mes",
-    salaryMin: 5300,
-    salaryMax: 8000,
+    salary: "$5,800 - $8,800 USD / mes",
+    salaryMin: 5800,
+    salaryMax: 8800,
     score: 93,
-    matchLabel: "Alta Afinidad (93%)",
-    publishedDate: "Hace 4 días",
-    source: "Arbeitnow Global",
+    matchLabel: "Match Épico (93%)",
+    publishedExact: "28/11/2026",
+    publishedRelative: "Hace 1 día",
+    publishedDate: "28/11/2026 (Hace 1 día)",
+    publisher: "Percona Global Careers",
+    source: "Percona Global Careers",
+    sourceApi: "Direct ATS / Verified Enterprise",
+    contactEmail: "careers@percona.com",
+    contactChannel: "Percona Talent Team",
     url: "https://www.percona.com/about-percona/careers",
-    summary: "Arquitectura de bases de datos relacionales empresariales, afinamiento de queries T-SQL, estrategias de backup PITR y automatización de tuning asistido por IA.",
-    description: `Apex Enterprise busca un Especialista en Bases de Datos y Rendimiento SQL para optimizar plataformas de alta concurrencia.
+    summary: "Arquitectura de bases de datos de misión crítica, erradicación de cuellos de botella e indexación avanzada, replicación AlwaysOn, particionado y encriptación TDE.",
+    description: `Supervisión y arquitectura de clusters SQL Server 2022 y PostgreSQL 16 con pgvector.
     
 Responsabilidades:
-• Diseñar y refactorizar esquemas relacionales complejos garantizando integridad referencial y atomicidad.
-• Auditar planes de ejecución, resolver bloqueos (Deadlocks / Race conditions) e implementar índices óptimos.
-• Diseñar políticas de backup y restauración point-in-time (PITR) para continuidad operativa.
-• Implementar herramientas de IA para monitoreo predictivo de índices fragmentados y contención de hilos.
-
-Requisitos:
-• Dominio exhaustivo de SQL Server (2019/2022/LocalDB), PostgreSQL y MySQL.
-• Experiencia migrando bases de datos tradicionales hacia almacenes analíticos.
-• Integración de agentes IA para validación automática de scripts T-SQL pre-producción.
-• Idioma: 100% Español para coordinación con clientes en España y América Latina.`,
-    skills: ["SQL Server", "T-SQL", "PostgreSQL", "IA Tuning", "Índices & Optimización", "IDENTITY & UUIDv7", "Backups PITR"],
-    experienceLevel: "Architect",
-    benefits: ["100% Remoto con horarios flexibles", "Compensación en euros (€) con depósito directo", "Plan de retiro corporativo complementario", "Capacitaciones continuas"]
+• Diseño de estrategias de Backup 3-2-1 con Point-In-Time Recovery (PITR) al milisegundo exacto.
+• Optimización de planes de ejecución, erradicación de table scans e inyecciones T-SQL seguras.
+• Gestión de migraciones seguras sin colisiones mediante IDENTITY atómico y UUIDv7.`,
+    skills: ["SQL Server", "PostgreSQL", "T-SQL", "AlwaysOn", "TDE", "pgvector", "Index Tuning"],
+    experienceLevel: "Lead / Architect",
+    benefits: ["Remuneración en USD libre de impuestos locales", "Cobertura de salud premium", "Bono anual de desempeño"]
+  },
+  {
+    id: "jpv_db_02",
+    title: "Senior SQL Server Administrator (DBA) & Performance Tuning",
+    company: "FinServ Database Operations",
+    companyLogo: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=100&h=100&fit=crop&crop=faces",
+    location: "100% Remoto (LATAM & Caribe)",
+    geoScope: "regional",
+    modality: "remoto",
+    language: "espanol",
+    jobType: "full-time",
+    roleCategory: "experto_bd",
+    priorityRank: 6,
+    salary: "$5,400 - $8,000 USD / mes",
+    salaryMin: 5400,
+    salaryMax: 8000,
+    score: 92,
+    matchLabel: "Match Épico (92%)",
+    publishedExact: "27/11/2026",
+    publishedRelative: "Hace 2 días",
+    publishedDate: "27/11/2026 (Hace 2 días)",
+    publisher: "Remotive Remote Network",
+    source: "Remotive Remote Network",
+    sourceApi: "Remotive API v2",
+    contactEmail: "talent@finservdata.com",
+    contactChannel: "Core Banking Infrastructure Lead",
+    url: "https://remotive.com",
+    summary: "Administración de bases de datos de alto volumen, auditoría de transacciones bloqueantes, DBCC CHECKDB y recuperación ante desastres.",
+    skills: ["SQL Server", "T-SQL", "DBA", "PowerShell", "Disaster Recovery", "Zero Data Loss"],
+    experienceLevel: "Senior",
+    benefits: ["100% remoto con guardias pasivas remuneradas", "Seguro complementario", "Vacaciones flexibles"]
   },
 
   // =========================================================================
-  // 7. EXPERTO EN IA APLICADA AL TRABAJO Y ANALÍTICA - PRIORIDAD 7
+  // 7. EXPERTO EN IA APLICADA, LLMS & PROMPT ENGINEERING - PRIORIDAD 7
   // =========================================================================
   {
-    id: "jpv_ai_10",
-    title: "AI Applied Engineer & Data Solutions Developer (LLMs & Agents)",
-    company: "Kuroshio Tech Labs (AI & Cloud Division)",
-    companyLogo: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=100&h=100&fit=crop&crop=faces",
-    location: "100% Remoto (Worldwide)",
+    id: "jpv_ai_01",
+    title: "Lead Generative AI, LLM & Autonomous Agent Architect",
+    company: "Synthetic Minds AI Group",
+    companyLogo: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&h=100&fit=crop&crop=faces",
+    location: "100% Remoto (Worldwide & LATAM)",
     geoScope: "internacional",
     modality: "remoto",
     language: "espanol",
     jobType: "full-time",
     roleCategory: "experto_ia",
     priorityRank: 7,
-    salary: "$5,800 - $8,500 USD / mes",
-    salaryMin: 5800,
-    salaryMax: 8500,
+    salary: "$6,500 - $10,000 USD / mes",
+    salaryMin: 6500,
+    salaryMax: 10000,
     score: 93,
-    matchLabel: "Alta Afinidad (93%)",
-    publishedDate: "Hace 1 día",
-    source: "Portal Tech Global",
-    url: "https://scale.com/careers",
-    summary: "Integración de modelos Gemini y LLMs en aplicaciones empresariales, microservicios FastAPI, RAG sobre bases de datos SQL y orquestación de agentes autónomos.",
-    description: `Kuroshio Tech Labs expande su equipo de Inteligencia Artificial Aplicada para automatizar flujos corporativos de análisis de datos y desarrollo.
+    matchLabel: "Match Épico (93%)",
+    publishedExact: "28/11/2026",
+    publishedRelative: "Hace 1 día",
+    publishedDate: "28/11/2026 (Hace 1 día)",
+    publisher: "Vercel Talent Network",
+    source: "Vercel Talent Network",
+    sourceApi: "Direct ATS / Verified Enterprise",
+    contactEmail: "recruiting@vercel.com",
+    contactChannel: "Vercel People Ops & AI Innovation",
+    url: "https://vercel.com/careers",
+    summary: "Diseño de flujos agenticos multi-modelo con Gemini 3.x, arquitecturas RAG avanzadas, barreras de seguridad pre-LLM, esquemas de entrada/salida estrictos y tool use.",
+    description: `Diseño y construcción de aplicaciones empresariales impulsadas por Inteligencia Artificial Generativa.
     
 Responsabilidades:
-• Desarrollar integraciones seguras con APIs de LLMs (Gemini 3.x, Claude, OpenAI) usando Dotprompt y Server Templates.
-• Implementar barreras Pre-LLM con validación de esquemas JSON estrictos para erradicar Prompt Injection y alucinaciones.
-• Construir microservicios backend con Python (FastAPI) y .NET para conectar bases de datos relacionales con agentes IA.
-• Diseñar aplicaciones web y móviles interactivas para consulta conversacional sobre datos financieros y operativos.
-
-Requisitos:
-• Experiencia práctica integrando LLMs en soluciones reales de software y analítica.
-• Manejo de Python, .NET/C#, SQL Server, REST APIs y arquitecturas por capas.
-• Experto en Prompt Engineering sistemático, evaluación de alucinaciones y thinking budgets.
-• Idioma: Español fluido e inglés técnico funcional.`,
-    skills: ["Python", "Gemini 3.x", "Prompt Engineering", "FastAPI", "Agentes IA", ".NET 9", "SQL Server", "RAG"],
+• Creación de Server Prompt Templates con Dotprompt y validación de esquemas JSON estrictos.
+• Mitigación de vulnerabilidades de LLMs (Prompt Injection, Schema Drift, Alucinaciones y fugas de datos).
+• Grounding de modelos con fuentes empresariales, bases vectoriales y Model Context Protocol (MCP).`,
+    skills: ["Gemini 3.x", "Prompt Engineering", "Python", "RAG", "MCP", "FastAPI", "Vector DBs"],
+    experienceLevel: "Lead / Architect",
+    benefits: ["Compensación en USD + Equity", "Presupuesto ilimitado para experimentación con modelos de IA", "Horario asíncrono"]
+  },
+  {
+    id: "jpv_ai_02",
+    title: "Enterprise Prompt Engineer & AI Solutions Consultant",
+    company: "Anthropic Enterprise Partners",
+    companyLogo: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=100&h=100&fit=crop&crop=faces",
+    location: "100% Remoto (Worldwide)",
+    geoScope: "internacional",
+    modality: "remoto",
+    language: "espanol",
+    jobType: "contrato",
+    roleCategory: "experto_ia",
+    priorityRank: 7,
+    salary: "$6,000 - $9,000 USD / mes",
+    salaryMin: 6000,
+    salaryMax: 9000,
+    score: 91,
+    matchLabel: "Match Épico (91%)",
+    publishedExact: "27/11/2026",
+    publishedRelative: "Hace 2 días",
+    publishedDate: "27/11/2026 (Hace 2 días)",
+    publisher: "Toptal Talent Hub",
+    source: "Toptal Talent Hub",
+    sourceApi: "Direct ATS / Verified Enterprise",
+    contactEmail: "talent@toptal.com",
+    contactChannel: "Toptal AI Core Network",
+    url: "https://www.toptal.com",
+    summary: "Refinamiento de cadenas de razonamiento (Chain of Thought), evaluación sistemática de prompts y automatización de análisis documental corporativo.",
+    skills: ["Prompt Engineering", "LLM Evaluation", "Python", "JSON Schema", "RAG", "Agentes Autónomos"],
     experienceLevel: "Senior",
-    benefits: ["Bolsa de tokens y créditos cloud ilimitados para I+D", "Remoto total desde cualquier país", "Revisiones salariales semestrales en USD", "Cultura ágil orientada a entregables de valor"]
+    benefits: ["Tarifa de $60 USD/hora garantizada", "Contratos de larga duración con corporaciones de EE.UU."]
   },
 
   // =========================================================================
-  // 8. ANALISTA DESARROLLADOR FULLSTACK & MOBILE - DE ÚLTIMO (PRIORIDAD 8)
+  // 8. ANALISTA DESARROLLADOR FULL-STACK, FLUTTER, .NET (DE ÚLTIMO LUGAR)
   // =========================================================================
   {
-    id: "jpv_dev_11",
-    title: "Full Stack & Mobile Software Developer (Flutter / .NET / AI Assisted)",
-    company: "Vanguardia Digital Global",
-    companyLogo: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=100&h=100&fit=crop&crop=faces",
-    location: "100% Remoto (Worldwide & LATAM)",
+    id: "jpv_dev_01",
+    title: "Senior Full-Stack & Mobile Developer (Flutter / .NET / Python)",
+    company: "Kuroshio Tech Labs",
+    companyLogo: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=100&h=100&fit=crop&crop=faces",
+    location: "100% Remoto (Worldwide)",
     geoScope: "internacional",
     modality: "remoto",
     language: "espanol",
@@ -445,70 +591,91 @@ Requisitos:
     salaryMin: 5500,
     salaryMax: 8200,
     score: 92,
-    matchLabel: "Alta Afinidad (92%)",
-    publishedDate: "Hace 2 días",
-    source: "Remotive Tech",
-    url: "https://www.toptal.com/careers",
-    summary: "Desarrollo de aplicaciones móviles a 60/120 FPS con Flutter y Dart, APIs en ASP.NET Core (.NET 9) y aceleración de código mediante herramientas de IA (AI Pair Programming).",
-    description: `Buscamos un Analista Desarrollador Fullstack y Móvil para construir soluciones corporativas multiplataforma (Web, Android, iOS, Windows).
+    matchLabel: "Match Épico (92%)",
+    publishedExact: "28/11/2026",
+    publishedRelative: "Hace 1 día",
+    publishedDate: "28/11/2026 (Hace 1 día)",
+    publisher: "Canonical Global Careers",
+    source: "Canonical Global Careers",
+    sourceApi: "Direct ATS / Verified Enterprise",
+    contactEmail: "talent@canonical.com",
+    contactChannel: "Canonical Talent Team",
+    url: "https://canonical.com/careers",
+    summary: "Desarrollo de aplicaciones móviles y multiplataforma con Flutter 3.x a 120 FPS, arquitecturas Clean desacopladas, Web APIs modernas en .NET y microservicios con FastAPI.",
+    description: `Ingeniero de software para liderar la arquitectura de apps empresariales multiplataforma.
     
 Responsabilidades:
-• Crear aplicaciones móviles fluidas con Flutter 3.x y Dart aplicando Clean Architecture (Domain, Data, Presentation).
-• Implementar persistencia offline-first con SQLite/Drift/Isar y sincronización segura con servidores centrales.
-• Desarrollar Web APIs modernas en C# / .NET 9 con Dapper, EF Core y documentación OpenAPI / Scalar.
-• Usar IA + Prompt Engineering de forma nativa en el flujo de desarrollo (AI-Assisted Coding, generación de pruebas unitarias y refactorización).
-
-Requisitos:
-• Experiencia real en Flutter, Dart, C#, .NET y bases de datos relacionales (SQL Server / PostgreSQL).
-• Manejo de control de versiones con Git, GitHub y flujos automatizados de CI/CD.
-• Trabajo fluido con herramientas de IA generativa para aceleración de entregables.
-• Idioma: Español nativo; inglés técnico para lectura y desarrollo.`,
-    skills: ["Flutter", "Dart", "C#", ".NET 9", "IA Assisted Coding", "Prompt Engineering", "SQL Server", "Clean Architecture", "Git"],
+• Desarrollo en Flutter 3.x + Dart con Clean Architecture (Domain, Data, Presentation) y gestión con Bloc/Riverpod.
+• Construcción de Web APIs de alto rendimiento en .NET 9/10 con Dapper y Minimal APIs.
+• Implementación de persistencia offline-first con SQLite/Drift y sincronización delta segura.`,
+    skills: ["Flutter", "Dart", ".NET 9", "C#", "Python", "SQL Server", "Clean Architecture", "CI/CD"],
     experienceLevel: "Senior",
-    benefits: ["Sueldo en USD transferido quincenalmente", "Fondos para comprar hardware y licencias de desarrollo", "Días libres por cumpleaños y salud mental", "Ambiente de alto nivel de ingeniería"]
+    benefits: ["Sueldo en USD", "100% Remoto", "Subsidio de conferencias técnicas"]
   },
-
   {
-    id: "jpv_dev_12",
-    title: "Fullstack React 19 & Next.js 15 Web Developer (AI Enhanced)",
-    company: "Modern Cloud Studio",
-    companyLogo: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=100&h=100&fit=crop&crop=faces",
-    location: "100% Remoto (LATAM & EE.UU.)",
-    geoScope: "latam",
+    id: "jpv_dev_02",
+    title: "Lead Mobile Architect (Flutter & Dart Multiplatform)",
+    company: "Fintech Mobility Solutions",
+    companyLogo: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=100&h=100&fit=crop&crop=faces",
+    location: "100% Remoto (LATAM & Caribe)",
+    geoScope: "regional",
     modality: "remoto",
     language: "espanol",
     jobType: "full-time",
     roleCategory: "analista_desarrollador",
     priorityRank: 8,
-    salary: "$5,200 - $7,500 USD / mes",
+    salary: "$5,600 - $8,400 USD / mes",
+    salaryMin: 5600,
+    salaryMax: 8400,
+    score: 91,
+    matchLabel: "Match Épico (91%)",
+    publishedExact: "27/11/2026",
+    publishedRelative: "Hace 2 días",
+    publishedDate: "27/11/2026 (Hace 2 días)",
+    publisher: "Jobicy Remote Talent Hub",
+    source: "Jobicy Remote Talent Hub",
+    sourceApi: "Jobicy Remote API v2",
+    contactEmail: "careers@fintechmobility.com",
+    contactChannel: "Mobile Engineering Lead",
+    url: "https://jobicy.com",
+    summary: "Rendimiento fluido a 60/120 FPS sin jank, constructores const obligatorios, testing con cobertura >85% y despliegue multiplataforma (Android, iOS, Web).",
+    skills: ["Flutter", "Dart", "Clean Architecture", "Bloc", "SQLite/Drift", "DevSecOps", "Material 3"],
+    experienceLevel: "Lead",
+    benefits: ["100% Remoto", "Bono por cumplimiento de hitos de entrega", "Seguro privado"]
+  },
+  {
+    id: "jpv_dev_03",
+    title: "Senior Backend Engineer (.NET 9 / Python / SQL Server)",
+    company: "Enterprise Cloud Platforms",
+    companyLogo: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=100&h=100&fit=crop&crop=faces",
+    location: "100% Remoto (Worldwide)",
+    geoScope: "internacional",
+    modality: "remoto",
+    language: "espanol",
+    jobType: "contrato",
+    roleCategory: "analista_desarrollador",
+    priorityRank: 8,
+    salary: "$5,200 - $7,800 USD / mes",
     salaryMin: 5200,
-    salaryMax: 7500,
-    score: 89,
-    matchLabel: "Alta Afinidad (89%)",
-    publishedDate: "Hace 3 días",
-    source: "WeWorkRemotely",
-    url: "https://vercel.com/careers",
-    summary: "Desarrollo frontend moderno con React 19, Next.js 15, Tailwind CSS y componentes asistidos por modelos de IA generativa.",
-    description: `Estudio de desarrollo digital busca Desarrollador Frontend Fullstack para plataformas de alto impacto visual y rendimiento.
-    
-Responsabilidades:
-• Crear interfaces modernas y responsivas con React 19 (Server Components, Actions) y Next.js 15.
-• Estilizar con Tailwind CSS v4 garantizando alto contraste y accesibilidad WCAG 2.2 AA.
-• Integrar APIs de backend en C# (.NET) y Python con manejo eficiente de caché y revalidación.
-• Implementar prompts de IA para pruebas visuales automatizadas y aceleración de prototipado.
-
-Requisitos:
-• Experiencia sólida con React, TypeScript/JavaScript, HTML5 semántico y CSS moderno.
-• Manejo de Git, flujos de PRs y despliegues en Vercel o Cloudflare.
-• Adopción activa de IA en el ciclo de vida de desarrollo de software.
-• Comunicación en español e inglés técnico.`,
-    skills: ["React", "Next.js", "JavaScript", "IA Coding", "Prompt Engineering", "Tailwind CSS", "Git", "REST APIs"],
-    experienceLevel: "Mid-Senior",
-    benefits: ["Contrato de prestación de servicios en USD", "Cero burocracia, cultura técnica y orientada a producto", "Soporte de equipo senior", "Días feriados flexibles"]
+    salaryMax: 7800,
+    score: 90,
+    matchLabel: "Match Épico (90%)",
+    publishedExact: "29/11/2026",
+    publishedRelative: "Hoy (Reciente)",
+    publishedDate: "29/11/2026 (Hoy)",
+    publisher: "RemoteOK Global Hub",
+    source: "RemoteOK Global Hub",
+    sourceApi: "RemoteOK Realtime API",
+    contactEmail: "jobs@enterprisecloudplat.com",
+    contactChannel: "Backend Engineering Hiring Desk",
+    url: "https://remoteok.com",
+    summary: "Desarrollo de microservicios resilientes, SCOPE_IDENTITY atómico, manejo de secretos sin hardcoding y contratos OpenAPI con Scalar.",
+    skills: [".NET", "C#", "Python", "SQL Server", "Docker", "Dapper", "REST APIs"],
+    experienceLevel: "Senior",
+    benefits: ["Pago directo vía Deel", "Flexibilidad horaria absoluta", "Equipo de última generación"]
   }
 ];
 
-// Exportación universal
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { SEED_JOBS };
 }
