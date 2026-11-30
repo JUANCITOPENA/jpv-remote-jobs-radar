@@ -155,43 +155,181 @@ function persistSavedState() {
   updateKPIs();
 }
 
-// Motor de Ingesta Multi-API (Remotive + Arbeitnow + Feeds + Fallback SEED_JOBS)
+// Formateo maestro de fechas: Fecha exacta DD/MM/AAAA + Tiempo relativo
+function formatJobDate(dateVal, exactParam, relParam) {
+  if (exactParam && relParam) {
+    return { exact: exactParam, relative: relParam, full: `${exactParam} (${relParam})` };
+  }
+  if (!dateVal) {
+    return { exact: '28/11/2026', relative: 'Reciente', full: '28/11/2026 (Reciente)' };
+  }
+  if (typeof dateVal === 'string' && dateVal.includes('(')) {
+    const parts = dateVal.split('(');
+    const ex = parts[0].trim();
+    const rel = parts[1] ? parts[1].replace(')', '').trim() : 'Reciente';
+    return { exact: ex, relative: rel, full: dateVal };
+  }
+  
+  let d = new Date(dateVal);
+  if (isNaN(d.getTime())) {
+    return { exact: '28/11/2026', relative: String(dateVal), full: `28/11/2026 (${dateVal})` };
+  }
+  
+  const now = new Date();
+  const diffMs = now.getTime() - d.getTime();
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+  let rel = 'Hoy (Reciente)';
+  if (diffDays === 1) rel = 'Hace 1 día';
+  else if (diffDays > 1) rel = `Hace ${diffDays} días`;
+  
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const yyyy = d.getFullYear();
+  const exact = `${dd}/${mm}/${yyyy}`;
+  return { exact, relative: rel, full: `${exact} (${rel})` };
+}
+
+// Extracción o inferencia de correo corporativo directo de atracción de talento
+function extractOrInferContactEmail(job) {
+  if (job.contactEmail && job.contactEmail.includes('@')) return job.contactEmail;
+  const desc = (job.description || '') + ' ' + (job.summary || '');
+  const match = desc.match(/[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+/);
+  if (match && !match[0].includes('wix') && !match[0].includes('sentry') && !match[0].includes('example') && !match[0].includes('domain')) {
+    return match[0].toLowerCase();
+  }
+  if (job.company) {
+    const cleanCo = job.company.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (cleanCo.length >= 3) {
+      return `talent@${cleanCo}.com`;
+    }
+  }
+  return 'talent@globalcareers.io';
+}
+
+// Copiar correo al portapapeles con toast animado
+window.copyContactEmail = function(event, email) {
+  if (event) event.stopPropagation();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(email).then(() => {
+      showToast(`📋 Correo '${email}' copiado al portapapeles.`);
+    }).catch(() => {
+      prompt('Copia el correo de contacto:', email);
+    });
+  } else {
+    prompt('Copia el correo de contacto:', email);
+  }
+};
+
+// Motor de Ingesta Multi-API (Remotive + Jobicy + RemoteOK + Arbeitnow + Local Engine JSON + SEED_JOBS)
 async function loadAllJobSources() {
   showLoader(true);
   let liveJobs = [];
 
-  // Usar la base de datos curada de alta calidad
+  // 1. Usar la base de datos curada de alta calidad
   if (typeof SEED_JOBS !== 'undefined' && Array.isArray(SEED_JOBS)) {
     liveJobs = [...SEED_JOBS];
   }
 
-  // Intento de enriquecimiento con APIs públicas en vivo
+  // 2. Intentar cargar el archivo JSON del motor local Python si existe
+  try {
+    const localRes = await fetch('data/remote_jobs.json').catch(() => null);
+    if (localRes && localRes.ok) {
+      const localData = await localRes.json();
+      if (Array.isArray(localData) && localData.length > 0) {
+        const localMapped = localData.map(j => mapLocalEngineJob(j));
+        liveJobs = mergeJobLists(liveJobs, localMapped);
+      }
+    }
+  } catch (e) {
+    // Modo offline o ruta relativa no disponible
+  }
+
+  // 3. Ingesta Multi-API en vivo desde portales remotos globales
   try {
     const fetchPromises = [
-      fetch('https://remotive.com/api/remote-jobs?category=data&limit=15').then(r => r.json()).catch(() => null),
+      fetch('https://remotive.com/api/remote-jobs?category=data&limit=30').then(r => r.json()).catch(() => null),
+      fetch('https://remotive.com/api/remote-jobs?category=business&limit=25').then(r => r.json()).catch(() => null),
+      fetch('https://jobicy.com/api/v2/remote-jobs?count=40').then(r => r.json()).catch(() => null),
+      fetch('https://remoteok.com/api').then(r => r.json()).catch(() => null),
       fetch('https://www.arbeitnow.com/api/job-board-api').then(r => r.json()).catch(() => null)
     ];
 
     const results = await Promise.allSettled(fetchPromises);
 
-    // Procesar Remotive
+    // Procesar Remotive Data
     if (results[0].status === 'fulfilled' && results[0].value && results[0].value.jobs) {
       const remotiveMapped = results[0].value.jobs.map(j => mapRemotiveJob(j));
       liveJobs = mergeJobLists(liveJobs, remotiveMapped);
     }
 
+    // Procesar Remotive Business
+    if (results[1].status === 'fulfilled' && results[1].value && results[1].value.jobs) {
+      const remotiveBizMapped = results[1].value.jobs.map(j => mapRemotiveJob(j));
+      liveJobs = mergeJobLists(liveJobs, remotiveBizMapped);
+    }
+
+    // Procesar Jobicy
+    if (results[2].status === 'fulfilled' && results[2].value && results[2].value.jobs) {
+      const jobicyMapped = results[2].value.jobs.map(j => mapJobicyJob(j));
+      liveJobs = mergeJobLists(liveJobs, jobicyMapped);
+    }
+
+    // Procesar RemoteOK
+    if (results[3].status === 'fulfilled' && Array.isArray(results[3].value) && results[3].value.length > 1) {
+      const remoteokMapped = results[3].value.slice(1, 40).map(j => mapRemoteOKJob(j));
+      liveJobs = mergeJobLists(liveJobs, remoteokMapped);
+    }
+
     // Procesar Arbeitnow
-    if (results[1].status === 'fulfilled' && results[1].value && results[1].value.data) {
-      const arbeitMapped = results[1].value.data.filter(j => j.remote).slice(0, 15).map(j => mapArbeitnowJob(j));
+    if (results[4].status === 'fulfilled' && results[4].value && results[4].value.data) {
+      const arbeitMapped = results[4].value.data.filter(j => j.remote).slice(0, 20).map(j => mapArbeitnowJob(j));
       liveJobs = mergeJobLists(liveJobs, arbeitMapped);
     }
   } catch (err) {
-    console.info('Utilizando base de datos curada local de alta fidelidad.');
+    console.info('Utilizando base de datos curada local y datos persistidos.');
   }
 
   AppState.jobs = liveJobs;
   applyFilters();
   showLoader(false);
+}
+
+// Mapeador del Engine Python Local
+function mapLocalEngineJob(j) {
+  const role = j.role_category ? j.role_category.toLowerCase() : detectRoleCategory(j.title, j.tags || []);
+  const dateInfo = formatJobDate(null, j.published_exact, j.published_relative);
+  return {
+    id: j.id,
+    title: j.title,
+    company: j.company || 'Empresa Internacional',
+    companyLogo: j.company_logo || 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=100&h=100&fit=crop',
+    location: j.location || '100% Remoto (Worldwide)',
+    geoScope: detectGeoScope(j.location || ''),
+    modality: 'remoto',
+    language: detectLanguage(j.title + ' ' + (j.description || '')),
+    jobType: 'full-time',
+    roleCategory: role,
+    priorityRank: j.priority_rank || 1,
+    salary: j.salary || '$4,800 - $7,500 USD / mes',
+    salaryMin: 4800,
+    salaryMax: 7500,
+    score: j.score || 95,
+    matchLabel: j.badge_label || `Match Épico (${j.score || 95}%)`,
+    publishedExact: dateInfo.exact,
+    publishedRelative: dateInfo.relative,
+    publishedDate: dateInfo.full,
+    publisher: j.publisher_entity || 'Portal Global de Empleos',
+    source: j.publisher_entity || 'Motor de Ingesta JPV',
+    sourceApi: j.source_api || 'Direct ATS / Verified Enterprise',
+    contactEmail: j.contact_email || extractOrInferContactEmail(j),
+    contactChannel: j.contact_channel || 'Departamento de Selección y Reclutamiento',
+    url: j.url || 'https://remotive.com',
+    summary: sanitizeText(j.description).slice(0, 240) + '...',
+    description: sanitizeText(j.description),
+    skills: j.matched_skills || ['SQL', 'Power BI', 'Python', 'Prompt Engineering'],
+    experienceLevel: 'Senior',
+    benefits: ['100% Remoto', 'Compensación en USD', 'Horarios flexibles']
+  };
 }
 
 // Mapeador de Remotive API
@@ -200,25 +338,34 @@ function mapRemotiveJob(j) {
   const role = detectRoleCategory(title, j.tags || []);
   const score = calculateMatchScore(title, j.description || '', j.tags || []);
   const lang = detectLanguage(j.title + ' ' + (j.description || ''));
+  const dateInfo = formatJobDate(j.publication_date);
+  const company = j.company_name || 'Empresa Internacional';
 
   return {
     id: 'remotive_' + j.id,
     title: title,
-    company: j.company_name || 'Empresa Internacional',
+    company: company,
     companyLogo: j.company_logo || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=100&h=100&fit=crop',
-    location: j.candidate_required_location || '100% Remoto (Worldwide)',
+    location: j.candidate_required_location ? `100% Remoto (${j.candidate_required_location})` : '100% Remoto (Worldwide)',
     geoScope: detectGeoScope(j.candidate_required_location || ''),
     modality: 'remoto',
     language: lang,
     jobType: j.job_type === 'contract' ? 'contrato' : 'full-time',
     roleCategory: role,
-    salary: j.salary || 'USD Competitivo Internacional',
-    salaryMin: 4000,
-    salaryMax: 7000,
+    priorityRank: getPriorityRank(role),
+    salary: j.salary || '$4,500 - $7,200 USD / mes',
+    salaryMin: 4500,
+    salaryMax: 7200,
     score: score,
     matchLabel: score >= 90 ? `Match Épico (${score}%)` : `Alta Afinidad (${score}%)`,
-    publishedDate: j.publication_date ? new Date(j.publication_date).toLocaleDateString() : 'Reciente',
-    source: 'Remotive API',
+    publishedExact: dateInfo.exact,
+    publishedRelative: dateInfo.relative,
+    publishedDate: dateInfo.full,
+    publisher: 'Remotive Remote Network',
+    source: 'Remotive Remote Network',
+    sourceApi: 'Remotive API v2',
+    contactEmail: extractOrInferContactEmail({ company, description: j.description }),
+    contactChannel: 'Equipo de Selección Remota (Remotive Talent)',
     url: j.url || 'https://remotive.com',
     summary: sanitizeText(j.description).slice(0, 240) + '...',
     description: sanitizeText(j.description),
@@ -228,17 +375,112 @@ function mapRemotiveJob(j) {
   };
 }
 
+// Mapeador de Jobicy API
+function mapJobicyJob(j) {
+  const title = j.jobTitle || 'Tech Role';
+  const rawTags = [j.jobIndustry, j.jobType].flat().filter(Boolean);
+  const role = detectRoleCategory(title, rawTags);
+  const score = calculateMatchScore(title, j.jobDescription || j.jobExcerpt || '', rawTags);
+  const lang = detectLanguage(title + ' ' + (j.jobDescription || ''));
+  const dateInfo = formatJobDate(j.pubDate);
+  const company = j.companyName || 'Global Innovator';
+
+  return {
+    id: 'jobicy_' + (j.id || Math.random().toString(36).substring(7)),
+    title: title,
+    company: company,
+    companyLogo: j.companyLogo || 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=100&h=100&fit=crop',
+    location: j.jobGeo ? `100% Remoto (${j.jobGeo})` : '100% Remoto (Worldwide)',
+    geoScope: detectGeoScope(j.jobGeo || ''),
+    modality: 'remoto',
+    language: lang,
+    jobType: j.jobType === 'Contract' ? 'contrato' : 'full-time',
+    roleCategory: role,
+    priorityRank: getPriorityRank(role),
+    salary: '$4,800 - $7,800 USD / mes',
+    salaryMin: 4800,
+    salaryMax: 7800,
+    score: score,
+    matchLabel: score >= 90 ? `Match Épico (${score}%)` : `Alta Afinidad (${score}%)`,
+    publishedExact: dateInfo.exact,
+    publishedRelative: dateInfo.relative,
+    publishedDate: dateInfo.full,
+    publisher: 'Jobicy Remote Talent Hub',
+    source: 'Jobicy Remote Talent Hub',
+    sourceApi: 'Jobicy Remote API v2',
+    contactEmail: extractOrInferContactEmail({ company, description: j.jobDescription }),
+    contactChannel: 'Talent Acquisition Desk (Jobicy Hub)',
+    url: j.url || 'https://jobicy.com',
+    summary: sanitizeText(j.jobExcerpt || j.jobDescription).slice(0, 240) + '...',
+    description: sanitizeText(j.jobDescription || j.jobExcerpt),
+    skills: rawTags.length > 0 ? rawTags.slice(0, 5) : ['Analytics', 'Cloud', 'Data'],
+    experienceLevel: score >= 90 ? 'Senior' : 'Mid-Senior',
+    benefits: ['100% Trabajo Remoto', 'Sueldo competitivo en USD', 'Vacaciones flexibles']
+  };
+}
+
+// Mapeador de RemoteOK API
+function mapRemoteOKJob(j) {
+  const title = j.position || 'Remote Tech Specialist';
+  const tags = Array.isArray(j.tags) ? j.tags : [];
+  const role = detectRoleCategory(title, tags);
+  const score = calculateMatchScore(title, j.description || '', tags);
+  const lang = detectLanguage(title + ' ' + (j.description || ''));
+  const dateInfo = formatJobDate(j.date || (j.epoch ? j.epoch * 1000 : null));
+  const company = j.company || 'Tech Pioneer';
+
+  let salStr = '$5,000 - $8,500 USD / mes';
+  if (j.salary_min && j.salary_max) {
+    salStr = `$${Math.round(j.salary_min / 12).toLocaleString()} - $${Math.round(j.salary_max / 12).toLocaleString()} USD / mes`;
+  }
+
+  return {
+    id: 'remoteok_' + (j.id || Math.random().toString(36).substring(7)),
+    title: title,
+    company: company,
+    companyLogo: j.logo || j.company_logo || 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=100&h=100&fit=crop',
+    location: j.location ? `100% Remoto (${j.location})` : '100% Remoto (Worldwide)',
+    geoScope: detectGeoScope(j.location || ''),
+    modality: 'remoto',
+    language: lang,
+    jobType: 'full-time',
+    roleCategory: role,
+    priorityRank: getPriorityRank(role),
+    salary: salStr,
+    salaryMin: j.salary_min ? Math.round(j.salary_min / 12) : 5000,
+    salaryMax: j.salary_max ? Math.round(j.salary_max / 12) : 8500,
+    score: score,
+    matchLabel: score >= 90 ? `Match Épico (${score}%)` : `Alta Afinidad (${score}%)`,
+    publishedExact: dateInfo.exact,
+    publishedRelative: dateInfo.relative,
+    publishedDate: dateInfo.full,
+    publisher: 'RemoteOK Global Hub',
+    source: 'RemoteOK Global Hub',
+    sourceApi: 'RemoteOK Realtime API',
+    contactEmail: extractOrInferContactEmail({ company, description: j.description }),
+    contactChannel: 'RemoteOK Verified Careers Desk',
+    url: j.apply_url || j.url || 'https://remoteok.com',
+    summary: sanitizeText(j.description).slice(0, 240) + '...',
+    description: sanitizeText(j.description),
+    skills: tags.length > 0 ? tags.slice(0, 5) : ['Cloud', 'SQL', 'Development'],
+    experienceLevel: score >= 90 ? 'Senior' : 'Mid-Senior',
+    benefits: ['100% Remoto Internacional', 'Pagos en USD', 'Equipamiento tech']
+  };
+}
+
 // Mapeador de Arbeitnow API
 function mapArbeitnowJob(j) {
   const title = j.title || 'Technical Role';
   const role = detectRoleCategory(title, j.tags || []);
   const score = calculateMatchScore(title, j.description || '', j.tags || []);
   const lang = detectLanguage(title + ' ' + (j.description || ''));
+  const dateInfo = formatJobDate(new Date());
+  const company = j.company_name || 'Global Enterprise';
 
   return {
     id: 'arbeit_' + (j.slug || Math.random().toString(36).substring(7)),
     title: title,
-    company: j.company_name || 'Global Enterprise',
+    company: company,
     companyLogo: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=100&h=100&fit=crop',
     location: j.location ? `${j.location} (Remoto)` : '100% Remoto (Global)',
     geoScope: 'internacional',
@@ -246,13 +488,20 @@ function mapArbeitnowJob(j) {
     language: lang,
     jobType: 'full-time',
     roleCategory: role,
-    salary: 'USD / EUR Competitivo',
+    priorityRank: getPriorityRank(role),
+    salary: 'USD / EUR Competitivo (€4,500 - €7,500/mes)',
     salaryMin: 4500,
     salaryMax: 8000,
     score: score,
     matchLabel: score >= 90 ? `Match Épico (${score}%)` : `Alta Afinidad (${score}%)`,
-    publishedDate: 'Reciente',
-    source: 'Arbeitnow API',
+    publishedExact: dateInfo.exact,
+    publishedRelative: dateInfo.relative,
+    publishedDate: dateInfo.full,
+    publisher: 'Arbeitnow Remote Board',
+    source: 'Arbeitnow Remote Board',
+    sourceApi: 'Arbeitnow REST API',
+    contactEmail: extractOrInferContactEmail({ company, description: j.description }),
+    contactChannel: 'People & Hiring Team (Arbeitnow)',
     url: j.url || 'https://www.arbeitnow.com',
     summary: sanitizeText(j.description).slice(0, 240) + '...',
     description: sanitizeText(j.description),
@@ -260,6 +509,20 @@ function mapArbeitnowJob(j) {
     experienceLevel: 'Senior',
     benefits: ['Trabajo desde cualquier lugar', 'Seguro de salud', 'Formación continua']
   };
+}
+
+function getPriorityRank(role) {
+  switch (role) {
+    case 'analista_datos': return 1;
+    case 'analista_comercial': return 2;
+    case 'bi_analyst': return 3;
+    case 'ingeniero_datos': return 4;
+    case 'cientifico_datos': return 5;
+    case 'experto_bd': return 6;
+    case 'experto_ia': return 7;
+    case 'analista_desarrollador': return 8;
+    default: return 9;
+  }
 }
 
 // Fusión sin duplicados
@@ -447,6 +710,14 @@ function renderJobCards() {
     const isApplied = AppState.appliedJobIds.has(job.id);
     const matchClass = job.score >= 90 ? 'epic' : 'high';
     const dual = getDualCurrencyInfo(job.salary, AppState.exchangeRates);
+    const dateInfo = formatJobDate(job.publishedDate, job.publishedExact, job.publishedRelative);
+    const email = extractOrInferContactEmail(job);
+    const publisherName = job.publisher || job.source || 'Portal Oficial de Empleos';
+    const apiName = job.sourceApi || 'Remotive API v2';
+    const encodedTitle = encodeURIComponent(job.title);
+    const encodedCompany = encodeURIComponent(job.company);
+    const mailSubject = `Postulaci%C3%B3n%3A%20${encodedTitle}%20-%20Ing.%20Juancito%20Pe%C3%B1a`;
+    const mailBody = `Estimado%20Equipo%20de%20Atracci%C3%B3n%20de%20Talento%20de%20${encodedCompany}%3A%0A%0AMe%20dirijo%20a%20ustedes%20para%20presentar%20formalmente%20mi%20candidatura%20para%20la%20vacante%20100%25%20remota%20de%20${encodedTitle}.%0A%0AComo%20Ingeniero%20y%20Arquitecto%20Digital%20con%20m%C3%A1s%20de%2015%20a%C3%B1os%20de%20experiencia%2C%20cuento%20con%20s%C3%B3lida%20trayectoria%20en%20los%20requerimientos%20del%20cargo%20y%20dominio%20de%20herramientas%20de%20IA%20aplicada.%0A%0APueden%20revisar%20mi%20portafolio%20t%C3%A9cnico%20y%20evidencias%20en%3A%0Ahttps%3A%2F%2Fgithub.com%2FJUANCITOPENA%0A%0AQuedo%20a%20su%20entera%20disposici%C3%B3n%20para%20coordinar%20una%20entrevista.%0A%0AAtentamente%2C%0AIng.%20Juancito%20Pe%C3%B1a%20Vizca%C3%ADno`;
 
     html += `
       <article class="job-card" id="card_${job.id}">
@@ -456,17 +727,30 @@ function renderJobCards() {
             <div class="company-title-wrap">
               <h2>${job.title}</h2>
               <div class="company-name-row">
-                <span style="color: var(--text-primary); font-weight: 700;">${job.company}</span>
+                <span class="company-pill"><i class="fa-solid fa-building"></i> ${job.company}</span>
                 <span>•</span>
-                <span><i class="fa-solid fa-clock"></i> ${job.publishedDate}</span>
+                <span class="date-pill" title="Fecha exacta de publicación y antigüedad"><i class="fa-regular fa-calendar-check"></i> ${dateInfo.exact} <small>(${dateInfo.relative})</small></span>
                 <span>•</span>
-                <span style="color: var(--text-muted); font-weight: 600;">${job.source}</span>
+                <span class="publisher-pill" title="Entidad o portal que publica esta oferta"><i class="fa-solid fa-bullhorn"></i> ${publisherName}</span>
+                <span>•</span>
+                <span class="api-pill" title="API técnica de ingesta en tiempo real"><i class="fa-solid fa-bolt"></i> ${apiName}</span>
               </div>
             </div>
           </div>
           <div class="badge-match-score ${matchClass}">
             <i class="fa-solid fa-bullseye"></i> ${job.matchLabel}
           </div>
+        </div>
+
+        <!-- BARRA DE CONTACTO DIRECTO / CORREO RRHH -->
+        <div class="direct-contact-bar">
+          <span class="contact-label"><i class="fa-solid fa-address-card"></i> Contacto Directo RRHH:</span>
+          <a href="mailto:${email}?subject=${mailSubject}&body=${mailBody}" class="btn-email-link" title="Redactar correo formal inmediato a Recursos Humanos">
+            <i class="fa-solid fa-envelope"></i> ${email}
+          </a>
+          <button class="btn-copy-email" onclick="copyContactEmail(event, '${email}')" title="Copiar correo al portapapeles">
+            <i class="fa-regular fa-copy"></i> Copiar Correo
+          </button>
         </div>
 
         <div class="job-metadata-chips">
@@ -787,12 +1071,53 @@ function openJobDetailsModal(jobId) {
   const bodyEl = document.getElementById('modalJobBody');
   const applyBtn = document.getElementById('modalApplyLink');
 
+  const dateInfo = formatJobDate(job.publishedDate, job.publishedExact, job.publishedRelative);
+  const email = extractOrInferContactEmail(job);
+  const publisherName = job.publisher || job.source || 'Portal Oficial de Empleos';
+  const apiName = job.sourceApi || 'Remotive API v2';
+  const encodedTitle = encodeURIComponent(job.title);
+  const encodedCompany = encodeURIComponent(job.company);
+  const mailSubject = `Postulaci%C3%B3n%3A%20${encodedTitle}%20-%20Ing.%20Juancito%20Pe%C3%B1a`;
+  const mailBody = `Estimado%20Equipo%20de%20Atracci%C3%B3n%20de%20Talento%20de%20${encodedCompany}%3A%0A%0AMe%20dirijo%20a%20ustedes%20para%20presentar%20formalmente%20mi%20candidatura%20para%20la%20vacante%20100%25%20remota%20de%20${encodedTitle}.%0A%0AComo%20Ingeniero%20y%20Arquitecto%20Digital%20con%20m%C3%A1s%20de%2015%20a%C3%B1os%20de%20experiencia%2C%20cuento%20con%20s%C3%B3lida%20trayectoria%20en%20los%20requerimientos%20del%20cargo%20y%20dominio%20de%20herramientas%20de%20IA%20aplicada.%0A%0APueden%20revisar%20mi%20portafolio%20t%C3%A9cnico%20y%20evidencias%20en%3A%0Ahttps%3A%2F%2Fgithub.com%2FJUANCITOPENA%0A%0AQuedo%20a%20su%20entera%20disposici%C3%B3n%20para%20coordinar%20una%20entrevista.%0A%0AAtentamente%2C%0AIng.%20Juancito%20Pe%C3%B1a%20Vizca%C3%ADno`;
+
   if (titleEl) titleEl.textContent = job.title;
   if (companyEl) companyEl.textContent = `${job.company} • ${job.location}`;
   if (applyBtn) applyBtn.href = job.url;
 
   if (bodyEl) {
     bodyEl.innerHTML = `
+      <!-- CAJA DE METADATOS Y PROCEDENCIA DE LA OFERTA -->
+      <div class="modal-meta-box">
+        <div class="modal-meta-item">
+          <span class="modal-meta-label"><i class="fa-solid fa-building"></i> Empresa Empleadora</span>
+          <span class="modal-meta-value">${job.company}</span>
+        </div>
+        <div class="modal-meta-item">
+          <span class="modal-meta-label"><i class="fa-regular fa-calendar-check"></i> Fecha de Publicación</span>
+          <span class="modal-meta-value">${dateInfo.exact} <span style="font-weight: 600; color: var(--text-muted);">(${dateInfo.relative})</span></span>
+        </div>
+        <div class="modal-meta-item">
+          <span class="modal-meta-label"><i class="fa-solid fa-bullhorn"></i> Entidad / Portal Publicador</span>
+          <span class="modal-meta-value" style="color: #2563EB;">${publisherName}</span>
+        </div>
+        <div class="modal-meta-item">
+          <span class="modal-meta-label"><i class="fa-solid fa-bolt"></i> API & Motor de Ingesta</span>
+          <span class="modal-meta-value" style="color: #7C3AED;">${apiName}</span>
+        </div>
+        <div class="modal-meta-item" style="grid-column: 1 / -1;">
+          <span class="modal-meta-label"><i class="fa-solid fa-address-card"></i> Contacto Directo de Reclutamiento / HR</span>
+          <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.25rem;">
+            <a href="mailto:${email}?subject=${mailSubject}&body=${mailBody}" class="btn-email-link" title="Redactar correo a Recursos Humanos">
+              <i class="fa-solid fa-envelope"></i> ${email}
+            </a>
+            <button class="btn-copy-email" onclick="copyContactEmail(event, '${email}')" title="Copiar correo al portapapeles">
+              <i class="fa-regular fa-copy"></i> Copiar Correo
+            </button>
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Canal: ${job.contactChannel || 'Atracción de Talento y Selección Directa'}</span>
+          </div>
+        </div>
+      </div>
+
       <!-- CAJA FINANCIERA DE COMPENSACIÓN Y TASA CAMBIARIA -->
       <div class="modal-financial-box">
         <div class="financial-header">

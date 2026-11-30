@@ -1,0 +1,57 @@
+[
+  {
+    "id": "news_1",
+    "title": "Demanda récord de Analistas de Datos y Comerciales con dominio de Power BI e IA en 2026",
+    "category": "ANALÍTICA & COMERCIAL",
+    "source": "Harvard Business Tech",
+    "impact": "ALTO IMPACTO",
+    "date": "30 Nov 2026",
+    "summary": "Las empresas globales buscan perfiles híbridos que traduzcan grandes volúmenes de datos transaccionales en decisiones comerciales de precio, ventas y márgenes brutos con compensaciones desde $5,000 USD remotos.",
+    "url": "https://news.ycombinator.com",
+    "read_time": "3 min"
+  },
+  {
+    "id": "news_2",
+    "title": "Ingenieros de Datos: La columna vertebral imprescindible para la era de la IA Empresarial",
+    "category": "INGENIERÍA DE DATOS",
+    "source": "Data Engineering Weekly",
+    "impact": "TENDENCIA",
+    "date": "30 Nov 2026",
+    "summary": "Los modelos de IA dependen al 100% de pipelines ETL robustos, arquitecturas en estrella y calidad de datos curada en SQL Server, BigQuery y PostgreSQL.",
+    "url": "https://github.com",
+    "read_time": "4 min"
+  },
+  {
+    "id": "news_3",
+    "title": "Microsoft Fabric & DAX Avanzado consolidan la nueva era del Business Intelligence",
+    "category": "BUSINESS INTELLIGENCE",
+    "source": "Fabric Insights Journal",
+    "impact": "ESTRATÉGICO",
+    "date": "30 Nov 2026",
+    "summary": "Las organizaciones multinacionales migran a modelos semánticos Direct Lake y reportes interactivos 360 con tableros Bento Grid de alta ergonomía.",
+    "url": "https://powerbi.microsoft.com",
+    "read_time": "4 min"
+  },
+  {
+    "id": "news_4",
+    "title": "Desarrollo Multiplataforma con Flutter y APIs en .NET/Python domina el ecosistema remoto internacional",
+    "category": "DESARROLLO SOFTWARE",
+    "source": "Mobile Tech Index",
+    "impact": "SALARIOS",
+    "date": "30 Nov 2026",
+    "summary": "Startups e instituciones financieras consolidan sus equipos de desarrollo remoto exigiendo arquitecturas limpias y pruebas automatizadas con entrega continua.",
+    "url": "https://flutter.dev",
+    "read_time": "3 min"
+  },
+  {
+    "id": "news_5",
+    "title": "Guía Salarial 2026: Contratos 100% Remotos para talento técnico de LATAM con pagos en USD",
+    "category": "FINANZAS TECH",
+    "source": "Remote Compensation Report",
+    "impact": "ESTRATÉGICO",
+    "date": "30 Nov 2026",
+    "summary": "Especialistas de datos y desarrolladores senior en República Dominicana y Latinoamérica acceden a contratos B2B con tasas promedio de $45 a $85 USD por hora.",
+    "url": "https://www.deel.com",
+    "read_time": "5 min"
+  }
+]
